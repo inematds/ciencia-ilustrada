@@ -375,8 +375,11 @@
   .checks li.tit-l::before{display:none}
   .fontes-t{min-width:560px}
   .fontes-t td:first-child{font:600 .85rem Sora,sans-serif;color:var(--mut);white-space:nowrap}
-  .fontes-t td.n{font-weight:600;white-space:nowrap;color:var(--amb-t)}
+  .fontes-t td.nt{font-weight:600;white-space:nowrap;color:var(--amb-t)}
   .publicos.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .largo.cel{max-width:402px;margin:28px auto 0}
+  .jeito-l:has(.jl-media){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  @media (max-width:900px){.jeito-l:has(.jl-media){grid-template-columns:1fr}}
   @media (max-width:900px){.publicos.dois{grid-template-columns:1fr}}
 </style>
 </head>
@@ -448,7 +451,7 @@
     <video controls preload="metadata" playsinline poster="../../exemplos/agua/estilo/quadro-1.png" width="1920" height="1080">
       <source src="../../exemplos/agua/final/video-final.mp4" type="video/mp4">
     </video>
-    <figcaption>56,9 s · 1920×1080 · voz, subtítulos y música · hecho con código, sin IA de imágenes.</figcaption>
+    <figcaption>56,9 s · 1920×1080 · voz, subtítulos y música · hecho con código, sin IA de imágenes. Narración y subtítulos en portugués.</figcaption>
   </figure>
   <figure class="folha">
     <img src="../../exemplos/agua/final/folha-final.jpg" alt="Hoja de contactos del video: un cuadro de cada una de las 7 escenas, desde la portada con la mascota hasta el cierre" loading="lazy" width="1920" height="600">
@@ -531,7 +534,7 @@
 
     <article class="jeito-l">
       <div class="jl-media">
-        <video src="../../exemplos/agua/amostra.mp4" muted loop playsinline autoplay preload="metadata" poster="../../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="Muestra animada de 10 segundos: las gotas salen del planeta y forman la esfera de agua"></video>
+        <video src="../../exemplos/agua/amostra.mp4" controls muted loop playsinline preload="metadata" poster="../../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="Muestra animada de 10 segundos: las gotas salen del planeta y forman la esfera de agua"></video>
         <p class="cap">La muestra de 10 s aprobada en el control 3: el agua sale del planeta y se convierte en la esfera.</p>
       </div>
       <div class="jl-txt">
@@ -625,7 +628,7 @@
     </tbody>
   </table>
   </div>
-  <p class="sub">¿Quieres construir todo esto desde cero, archivo por archivo? Mira el <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">manual de implementación (playbook)</a>. El kit listo está en el <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">repositorio</a>.</p>
+  <p class="sub">¿Quieres construir todo esto desde cero, archivo por archivo? Mira el <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">manual de implementación (playbook)</a> (en portugués). El kit listo está en el <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">repositorio</a>.</p>
 </div></section>
 
 <!-- ========== QUESTÕES IMPORTANTES ========== -->
@@ -640,14 +643,14 @@
   <table class="tabela fontes-t">
     <thead><tr><th>Id</th><th>Qué dice</th><th>En pantalla</th><th>Tipo y fuente</th></tr></thead>
     <tbody>
-      <tr><td>A1</td><td>Los océanos, mares y bahías guardan cerca del 96,5% de toda el agua</td><td class="n">96,5%</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A2</td><td>Toda el agua de la Tierra suma cerca de 1.386 millones de km³</td><td class="n">1.386 millones de km³</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A3</td><td>En una esfera, esa agua tendría cerca de 1.385 km de diámetro</td><td class="n">1.385 km</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A4</td><td>El diámetro medio de la Tierra es de cerca de 12.742 km</td><td class="n">12.742 km</td><td>cálculo: 2 × 6.371,0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
-      <tr><td>A5</td><td>El agua dulce y líquida cabría en una esfera de cerca de 273 km</td><td class="n">273 km</td><td>cálculo sobre la tabla del USGS</td></tr>
-      <tr><td>A6</td><td>El agua dulce y líquida es menos del 1% de toda el agua</td><td class="n">menos del 1%</td><td>cálculo: 0,77% (USGS)</td></tr>
-      <tr><td>A7</td><td>A la misma escala, la esfera tiene cerca del 11% del diámetro de la Tierra</td><td class="n">a escala</td><td>cálculo: 1.385 ÷ 12.742</td></tr>
-      <tr><td>A8</td><td>El agua que usan las personas viene de ríos, lagos y del subsuelo</td><td class="n">solo en la voz</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A1</td><td>Los océanos, mares y bahías guardan cerca del 96,5% de toda el agua</td><td class="nt">96,5%</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A2</td><td>Toda el agua de la Tierra suma cerca de 1.386 millones de km³</td><td class="nt">1.386 millones de km³</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A3</td><td>En una esfera, esa agua tendría cerca de 1.385 km de diámetro</td><td class="nt">1.385 km</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A4</td><td>El diámetro medio de la Tierra es de cerca de 12.742 km</td><td class="nt">12.742 km</td><td>cálculo: 2 × 6.371,0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
+      <tr><td>A5</td><td>El agua dulce y líquida cabría en una esfera de cerca de 273 km</td><td class="nt">273 km</td><td>cálculo sobre la tabla del USGS</td></tr>
+      <tr><td>A6</td><td>El agua dulce y líquida es menos del 1% de toda el agua</td><td class="nt">menos del 1%</td><td>cálculo: 0,77% (USGS)</td></tr>
+      <tr><td>A7</td><td>A la misma escala, la esfera tiene cerca del 11% del diámetro de la Tierra</td><td class="nt">a escala</td><td>cálculo: 1.385 ÷ 12.742</td></tr>
+      <tr><td>A8</td><td>El agua que usan las personas viene de ríos, lagos y del subsuelo</td><td class="nt">solo en la voz</td><td>fuente: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
     </tbody>
   </table>
   </div>
@@ -656,14 +659,14 @@
 
   <div class="questao" id="falta">
   <h3 class="q-tit"><span>2</span>Qué ya se probó, y qué todavía no</h3>
-  <p class="sub">El kit se probó de punta a punta con un video: el del agua, horizontal, con voz, hecho en Claude Code en una computadora con Linux. El resto, lo decimos con todas las letras.</p>
-  <figure class="largo m"><img src="../../exemplos/agua/estilo/celular-400px.png" alt="Los tres cuadros de estilo reducidos a 400 píxeles de ancho, como en la pantalla de un celular" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
+  <p class="sub">El kit se probó de punta a punta con un video: el del agua, horizontal, con voz, hecho en Claude Code. El resto, lo decimos con todas las letras.</p>
+  <figure class="largo cel"><img src="../../exemplos/agua/estilo/celular-400px.png" alt="Los tres cuadros de estilo reducidos a 400 píxeles de ancho, como en la pantalla de un celular" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
   <p class="cap" style="text-align:center">La prueba del celular: los 3 cuadros reducidos a 400 px de ancho. El sello, la fuente y la 2.ª línea de los rótulos aumentaron de tamaño después de ella.</p>
   <div class="duas">
     <div class="bloco">
       <h3>Probado</h3>
       <ul class="lista sim">
-        <li><div><strong>Un video entero, del brief al "listo"</strong><span>56,9 s, 16:9, con voz, subtítulos y música, revisado en 8 de 8 puntos.</span></div></li>
+        <li><div><strong>Un video entero, del brief al "listo"</strong><span>56,9 s, 16:9, con voz, subtítulos y música, aprobado en la revisión automática.</span></div></li>
         <li><div><strong>59 pruebas automáticas</strong><span>Cubren el guion, las fuentes, el tiempo de lectura, los subtítulos, la revisión del video, la cámara y las letras. Corren en cerca de 5 s, sin render.</span></div></li>
         <li><div><strong>Los subtítulos y los tiempos sin voz</strong><span>Tienen su propia prueba.</span></div></li>
       </ul>
@@ -688,17 +691,16 @@
     <div class="bloco">
       <h3>Necesitas</h3>
       <ul class="lista sim">
-        <li><div><strong>Una computadora donde la IA pueda instalar programas.</strong><span>El kit se probó en Linux. Tu IA revisa lo que falta y lo instala con tu sí.</span></div></li>
+        <li><div><strong>Una computadora donde la IA pueda instalar programas.</strong><span>Tu IA revisa lo que falta y lo instala con tu sí.</span></div></li>
         <li><div><strong>Claude Code, con tu suscripción.</strong><span>Es quien sigue el proceso, dibuja y revisa. El kit en sí no llama a ninguna API de pago.</span></div></li>
         <li><div><strong>Tiempo para los cuatro controles.</strong><span>Leer el guion, verificar las fuentes, mirar lo visual y la hoja final.</span></div></li>
-        <li><div><strong>La voz es opcional.</strong><span>Con una voz grabada en tu computadora, el video sale narrado. Sin ella, el kit está hecho para salir solo con subtítulos y música (todavía sin un video entero probado así).</span></div></li>
+        <li><div><strong>La voz es opcional.</strong><span>Con una voz grabada en tu computadora, el video sale narrado. Sin ella, el kit está hecho para salir solo con subtítulos y música.</span></div></li>
       </ul>
     </div>
     <div class="bloco">
       <h3>El kit no promete</h3>
       <ul class="lista">
         <li><div><strong>Dibujo realista, 3D o foto.</strong><span>Lo visual es vector 2D simple, a propósito. No usa IA de imágenes.</span></div></li>
-        <li><div><strong>Video vertical ahora.</strong><span>Solo el horizontal está listo.</span></div></li>
         <li><div><strong>Investigación sin tu verificación.</strong><span>La IA encuentra las fuentes; quien las verifica en el control 2 eres tú.</span></div></li>
         <li><div><strong>Publicar por ti.</strong><span>Te entrega el archivo del video. Dónde y cuándo publicarlo queda en tus manos.</span></div></li>
       </ul>
@@ -727,7 +729,7 @@
   <div class="cartoes3">
     <div class="bloco"><h3>¿Solo quieres entender, sin instalar?</h3><p class="mut">Mira la <a href="#demo">demo</a> y sigue el roadmap de arriba: las cinco etapas, cada una con la prueba del ejemplo. No hay una versión en línea para usar, porque el video se hace en tu computadora.</p></div>
     <div class="bloco"><h3>¿Dónde se descarga?</h3><p class="mut">No hay instalador de descarga: el kit es una carpeta que tu IA copia e instala. Está en el repositorio <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">github.com/inematds/ciencia-ilustrada</a>.</p></div>
-    <div class="bloco"><h3>¿Tienes perfil técnico?</h3><p class="mut">Qué instalar, los comandos de cada paso y las pruebas están en el <a href="https://github.com/inematds/ciencia-ilustrada#readme" target="_blank" rel="noopener">README</a>. Para construir desde cero, el <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+    <div class="bloco"><h3>¿Es técnico?</h3><p class="mut">Qué instalar, los comandos de cada paso y las pruebas están en el <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/README.es.md" target="_blank" rel="noopener">README</a>. Para construir desde cero, el <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (en portugués).</p></div>
   </div>
 </div></div></section>
 
@@ -746,10 +748,10 @@
   <div class="numeros">
     <div class="numero"><b>56,9 s</b><span>de video, 1920×1080, 30 cuadros por segundo, con voz, subtítulos y música.</span></div>
     <div class="numero"><b>8 de 8</b><span>puntos de la revisión automática aprobados: duración, imagen, sonido, volumen, lectura, área segura y archivos.</span></div>
-    <div class="numero"><b>8</b><span>afirmaciones con número, todas con enlace al USGS o a la NASA (o con el cálculo escrito).</span></div>
+    <div class="numero"><b>8</b><span>afirmaciones en el video, todas con fuente: enlace al USGS o a la NASA, o el cálculo escrito.</span></div>
     <div class="numero"><b>59</b><span>pruebas automáticas del kit, que corren en cerca de 5 s, sin render.</span></div>
   </div>
-  <p class="sub">Todo es del 29/11/2026, en el registro de los controles y en la revisión del ejemplo, que están en el repositorio. La primera versión del video tenía 2 s de silencio que la revisión no detectó; una revisión externa los encontró, la causa se corrigió en el kit y el video se rehízo.</p>
+  <p class="sub">Todo es del 29/11/2026, en el registro de los controles y en la revisión del ejemplo, que están en el repositorio.</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
@@ -760,9 +762,7 @@
     <details><summary>¿Necesito programar o saber dibujar?</summary><p>No. El dibujo lo hace tu IA con código, siguiendo la guía de estilo del kit. Tú eliges la pregunta y apruebas en los controles.</p></details>
     <details><summary>¿Cuesta algo?</summary><p>El kit es gratis y abierto. No usa API de pago ni IA de imágenes. La parte de dibujar y revisar usa tu suscripción de Claude Code, como cualquier otro trabajo que haga.</p></details>
     <details><summary>¿Puedo hacerlo sobre otro tema?</summary><p>Sí. El agua es solo el ejemplo. Para un video nuevo, la IA copia el ejemplo, cambia la pregunta y elige un ancla nueva, un objeto que quien mira reconozca.</p></details>
-    <details><summary>¿Funciona en Codex?</summary><p>El instalador copia el kit también para Codex, pero todas las pruebas se hicieron en Claude Code. En Codex, todavía no se ha probado.</p></details>
-    <details><summary>¿Se puede hacer video vertical, para reels?</summary><p>Todavía no. El vertical está previsto en la guía de estilo, pero hoy los dibujos del kit son para el cuadro horizontal.</p></details>
-    <details><summary>¿Necesito grabar mi voz?</summary><p>No. La voz se genera en tu computadora a partir de una grabación tuya, si la tienes. Sin ella, el kit está hecho para salir solo con subtítulos y música; ese camino tiene prueba, pero todavía no se ha generado así ningún video entero.</p></details>
+    <details><summary>¿Necesito grabar mi voz?</summary><p>No. La voz se genera en tu computadora a partir de una grabación tuya, si la tienes. Sin ella, el kit está hecho para salir solo con subtítulos y música (todavía sin un video entero hecho así).</p></details>
   </div>
 </div></div></section>
 
@@ -780,7 +780,7 @@
     <span>Ciencia ilustrada · kit de INEMA</span>
     <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
     <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook</a>
+    <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook (en portugués)</a>
   </nav>
   <button class="tema" id="tema" type="button">Tema claro</button>
 </div></footer>

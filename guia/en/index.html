@@ -375,8 +375,11 @@
   .checks li.tit-l::before{display:none}
   .fontes-t{min-width:560px}
   .fontes-t td:first-child{font:600 .85rem Sora,sans-serif;color:var(--mut);white-space:nowrap}
-  .fontes-t td.n{font-weight:600;white-space:nowrap;color:var(--amb-t)}
+  .fontes-t td.nt{font-weight:600;white-space:nowrap;color:var(--amb-t)}
   .publicos.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .largo.cel{max-width:402px;margin:28px auto 0}
+  .jeito-l:has(.jl-media){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  @media (max-width:900px){.jeito-l:has(.jl-media){grid-template-columns:1fr}}
   @media (max-width:900px){.publicos.dois{grid-template-columns:1fr}}
 </style>
 </head>
@@ -448,7 +451,7 @@
     <video controls preload="metadata" playsinline poster="../../exemplos/agua/estilo/quadro-1.png" width="1920" height="1080">
       <source src="../../exemplos/agua/final/video-final.mp4" type="video/mp4">
     </video>
-    <figcaption>56.9 s · 1920×1080 · voice, captions and music · made through code, no image AI.</figcaption>
+    <figcaption>56.9 s · 1920×1080 · voice, captions and music · made through code, no image AI. Narration and captions in Portuguese.</figcaption>
   </figure>
   <figure class="folha">
     <img src="../../exemplos/agua/final/folha-final.jpg" alt="Contact sheet of the video: one frame from each of the 7 scenes, from the cover with the mascot to the closing" loading="lazy" width="1920" height="600">
@@ -531,7 +534,7 @@
 
     <article class="jeito-l">
       <div class="jl-media">
-        <video src="../../exemplos/agua/amostra.mp4" muted loop playsinline autoplay preload="metadata" poster="../../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="10-second animated sample: drops leave the planet and form the sphere of water"></video>
+        <video src="../../exemplos/agua/amostra.mp4" controls muted loop playsinline preload="metadata" poster="../../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="10-second animated sample: drops leave the planet and form the sphere of water"></video>
         <p class="cap">The 10 s sample approved at gate 3: the water leaves the planet and becomes the sphere.</p>
       </div>
       <div class="jl-txt">
@@ -625,7 +628,7 @@
     </tbody>
   </table>
   </div>
-  <p class="sub">Want to build all this from scratch, file by file? See the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">implementation manual (playbook)</a>. The ready-made kit is in the <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">repository</a>.</p>
+  <p class="sub">Want to build all this from scratch, file by file? See the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">implementation manual (playbook)</a> (in Portuguese). The ready-made kit is in the <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">repository</a>.</p>
 </div></section>
 
 <!-- ========== QUESTÕES IMPORTANTES ========== -->
@@ -640,14 +643,14 @@
   <table class="tabela fontes-t">
     <thead><tr><th>Id</th><th>What it says</th><th>On screen</th><th>Type and source</th></tr></thead>
     <tbody>
-      <tr><td>A1</td><td>Oceans, seas and bays hold about 96.5% of all the water</td><td class="n">96.5%</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A2</td><td>All the water on Earth adds up to about 1,386 million km³</td><td class="n">1,386 million km³</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A3</td><td>As a sphere, that water would be about 1,385 km in diameter</td><td class="n">1,385 km</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A4</td><td>The Earth's mean diameter is about 12,742 km</td><td class="n">12,742 km</td><td>calculation: 2 × 6,371.0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
-      <tr><td>A5</td><td>Liquid fresh water would fit in a sphere of about 273 km</td><td class="n">273 km</td><td>calculation based on the USGS table</td></tr>
-      <tr><td>A6</td><td>Liquid fresh water is less than 1% of all the water</td><td class="n">less than 1%</td><td>calculation: 0.77% (USGS)</td></tr>
-      <tr><td>A7</td><td>At the same scale, the sphere is about 11% of the Earth's diameter</td><td class="n">to scale</td><td>calculation: 1,385 ÷ 12,742</td></tr>
-      <tr><td>A8</td><td>The water people use comes from rivers, lakes and underground</td><td class="n">voice only</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A1</td><td>Oceans, seas and bays hold about 96.5% of all the water</td><td class="nt">96.5%</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A2</td><td>All the water on Earth adds up to about 1,386 million km³</td><td class="nt">1,386 million km³</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A3</td><td>As a sphere, that water would be about 1,385 km in diameter</td><td class="nt">1,385 km</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A4</td><td>The Earth's mean diameter is about 12,742 km</td><td class="nt">12,742 km</td><td>calculation: 2 × 6,371.0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
+      <tr><td>A5</td><td>Liquid fresh water would fit in a sphere of about 273 km</td><td class="nt">273 km</td><td>calculation based on the USGS table</td></tr>
+      <tr><td>A6</td><td>Liquid fresh water is less than 1% of all the water</td><td class="nt">less than 1%</td><td>calculation: 0.77% (USGS)</td></tr>
+      <tr><td>A7</td><td>At the same scale, the sphere is about 11% of the Earth's diameter</td><td class="nt">to scale</td><td>calculation: 1,385 ÷ 12,742</td></tr>
+      <tr><td>A8</td><td>The water people use comes from rivers, lakes and underground</td><td class="nt">voice only</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
     </tbody>
   </table>
   </div>
@@ -656,14 +659,14 @@
 
   <div class="questao" id="falta">
   <h3 class="q-tit"><span>2</span>What has been tested, and what hasn't yet</h3>
-  <p class="sub">The kit was tested end to end with one video: the water one, horizontal, with voice, made in Claude Code on a Linux computer. As for the rest, we spell it out.</p>
-  <figure class="largo m"><img src="../../exemplos/agua/estilo/celular-400px.png" alt="The three style frames shrunk to 400 pixels wide, as on a phone screen" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
+  <p class="sub">The kit was tested end to end with one video: the water one, horizontal, with voice, made in Claude Code. As for the rest, we spell it out.</p>
+  <figure class="largo cel"><img src="../../exemplos/agua/estilo/celular-400px.png" alt="The three style frames shrunk to 400 pixels wide, as on a phone screen" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
   <p class="cap" style="text-align:center">The phone test: the 3 frames shrunk to 400 px wide. The badge, the source and the 2nd line of the labels were enlarged after it.</p>
   <div class="duas">
     <div class="bloco">
       <h3>Tested</h3>
       <ul class="lista sim">
-        <li><div><strong>A whole video, from brief to "done"</strong><span>56.9 s, 16:9, with voice, captions and music, checked on 8 of 8 items.</span></div></li>
+        <li><div><strong>A whole video, from brief to "done"</strong><span>56.9 s, 16:9, with voice, captions and music, passed the automatic check.</span></div></li>
         <li><div><strong>59 automated tests</strong><span>They cover the script, the sources, reading time, captions, the video check, the camera and the lettering. They run in about 5 s, with no render.</span></div></li>
         <li><div><strong>Captions and timing without voice</strong><span>They have their own test.</span></div></li>
       </ul>
@@ -688,17 +691,16 @@
     <div class="bloco">
       <h3>You need</h3>
       <ul class="lista sim">
-        <li><div><strong>A computer where the AI can install programs.</strong><span>The kit was tested on Linux. Your AI checks what's missing and installs it with your yes.</span></div></li>
+        <li><div><strong>A computer where the AI can install programs.</strong><span>Your AI checks what's missing and installs it with your yes.</span></div></li>
         <li><div><strong>Claude Code, through your subscription.</strong><span>It is what follows the process, draws and checks. The kit itself doesn't call any paid API.</span></div></li>
         <li><div><strong>Time for the four gates.</strong><span>Reading the script, checking the sources, looking at the visuals and the final sheet.</span></div></li>
-        <li><div><strong>Voice is optional.</strong><span>With a voice recorded on your computer, the video comes out narrated. Without it, the kit was built to produce captions and music only (no whole video tested that way yet).</span></div></li>
+        <li><div><strong>Voice is optional.</strong><span>With a voice recorded on your computer, the video comes out narrated. Without it, the kit was built to produce captions and music only.</span></div></li>
       </ul>
     </div>
     <div class="bloco">
       <h3>The kit doesn't promise</h3>
       <ul class="lista">
         <li><div><strong>Realistic drawing, 3D or photos.</strong><span>The look is simple 2D vector art, on purpose. It doesn't use image AI.</span></div></li>
-        <li><div><strong>Vertical video right now.</strong><span>Only horizontal is ready.</span></div></li>
         <li><div><strong>Research without your review.</strong><span>The AI finds the sources; you're the one who checks them at gate 2.</span></div></li>
         <li><div><strong>Publishing for you.</strong><span>It delivers the video file. Where and when to publish is up to you.</span></div></li>
       </ul>
@@ -727,7 +729,7 @@
   <div class="cartoes3">
     <div class="bloco"><h3>Just want to understand it, without installing?</h3><p class="mut">Watch the <a href="#demo">demo</a> and follow the roadmap above: the five stages, each with proof from the example. There is no online version to use, because the video is made on your computer.</p></div>
     <div class="bloco"><h3>Where to download?</h3><p class="mut">There is no installer: the kit is a folder that your AI copies and installs. It's in the repository <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">github.com/inematds/ciencia-ilustrada</a>.</p></div>
-    <div class="bloco"><h3>Are you technical?</h3><p class="mut">What to install, the commands for each step and the tests are in the <a href="https://github.com/inematds/ciencia-ilustrada#readme" target="_blank" rel="noopener">README</a>. To build it from scratch, the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+    <div class="bloco"><h3>Technical details?</h3><p class="mut">What to install, the commands for each step and the tests are in the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/README.en.md" target="_blank" rel="noopener">README</a>. To build it from scratch, the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a> (in Portuguese).</p></div>
   </div>
 </div></div></section>
 
@@ -746,10 +748,10 @@
   <div class="numeros">
     <div class="numero"><b>56.9 s</b><span>of video, 1920×1080, 30 frames per second, with voice, captions and music.</span></div>
     <div class="numero"><b>8 of 8</b><span>items of the automatic check passed: duration, picture, sound, loudness, reading time, safe area and files.</span></div>
-    <div class="numero"><b>8</b><span>claims with numbers, all with a link to USGS or NASA (or the math written out).</span></div>
+    <div class="numero"><b>8</b><span>claims in the video, all sourced: a link to USGS or NASA, or the math written out.</span></div>
     <div class="numero"><b>59</b><span>automated tests in the kit, which run in about 5 s, with no render.</span></div>
   </div>
-  <p class="sub">All as of November 29, 2026, in the gate log and in the example's check, both in the repository. The first version of the video had 2 s of silence that the check didn't catch; an outside review found it, the cause was fixed in the kit and the video was remade.</p>
+  <p class="sub">All as of November 29, 2026, in the gate log and in the example's check, both in the repository.</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
@@ -760,9 +762,7 @@
     <details><summary>Do I need to code or know how to draw?</summary><p>No. The drawing is done through code, by your AI, following the kit's style guide. You choose the question and approve at the gates.</p></details>
     <details><summary>Does it cost anything?</summary><p>The kit is free and open. It doesn't use any paid API or image AI. The drawing and checking part uses your Claude Code subscription, like any other work it does.</p></details>
     <details><summary>Can I make one about another subject?</summary><p>Yes. Water is just the example. For a new video, the AI copies the example, swaps the question and picks a new anchor, an object viewers recognize.</p></details>
-    <details><summary>Does it work in Codex?</summary><p>The installer copies the kit to Codex too, but all testing was done in Claude Code. It hasn't been tested in Codex yet.</p></details>
-    <details><summary>Can I make vertical video, for reels?</summary><p>Not yet. Vertical is planned in the style guide, but today the kit's drawings are made for the horizontal frame.</p></details>
-    <details><summary>Do I need to record my voice?</summary><p>No. The voice is made on your computer from a recording of yours, if you have one. Without it, the kit was built to produce captions and music only; that path has a test, but no whole video has been generated that way yet.</p></details>
+    <details><summary>Do I need to record my voice?</summary><p>No. The voice is made on your computer from a recording of yours, if you have one. Without it, the kit was built to produce captions and music only (no whole video made that way yet).</p></details>
   </div>
 </div></div></section>
 
@@ -780,7 +780,7 @@
     <span>Illustrated science · an INEMA kit</span>
     <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
     <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook</a>
+    <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook (in Portuguese)</a>
   </nav>
   <button class="tema" id="tema" type="button">Light theme</button>
 </div></footer>

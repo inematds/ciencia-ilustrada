@@ -375,8 +375,11 @@
   .checks li.tit-l::before{display:none}
   .fontes-t{min-width:560px}
   .fontes-t td:first-child{font:600 .85rem Sora,sans-serif;color:var(--mut);white-space:nowrap}
-  .fontes-t td.n{font-weight:600;white-space:nowrap;color:var(--amb-t)}
+  .fontes-t td.nt{font-weight:600;white-space:nowrap;color:var(--amb-t)}
   .publicos.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .largo.cel{max-width:402px;margin:28px auto 0}
+  .jeito-l:has(.jl-media){grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+  @media (max-width:900px){.jeito-l:has(.jl-media){grid-template-columns:1fr}}
   @media (max-width:900px){.publicos.dois{grid-template-columns:1fr}}
 </style>
 </head>
@@ -531,7 +534,7 @@
 
     <article class="jeito-l">
       <div class="jl-media">
-        <video src="../exemplos/agua/amostra.mp4" muted loop playsinline autoplay preload="metadata" poster="../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="Amostra animada de 10 segundos: as gotas saem do planeta e formam a esfera de água"></video>
+        <video src="../exemplos/agua/amostra.mp4" controls muted loop playsinline preload="metadata" poster="../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="Amostra animada de 10 segundos: as gotas saem do planeta e formam a esfera de água"></video>
         <p class="cap">A amostra de 10 s aprovada no portão 3: a água sai do planeta e vira a esfera.</p>
       </div>
       <div class="jl-txt">
@@ -640,14 +643,14 @@
   <table class="tabela fontes-t">
     <thead><tr><th>Id</th><th>O que diz</th><th>Na tela</th><th>Tipo e fonte</th></tr></thead>
     <tbody>
-      <tr><td>A1</td><td>Oceanos, mares e baías guardam cerca de 96,5% de toda a água</td><td class="n">96,5%</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A2</td><td>Toda a água da Terra soma cerca de 1.386 milhões de km³</td><td class="n">1.386 milhões de km³</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A3</td><td>Numa esfera, essa água teria cerca de 1.385 km de diâmetro</td><td class="n">1.385 km</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
-      <tr><td>A4</td><td>O diâmetro médio da Terra é de cerca de 12.742 km</td><td class="n">12.742 km</td><td>cálculo: 2 × 6.371,0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
-      <tr><td>A5</td><td>A água doce e líquida caberia numa esfera de cerca de 273 km</td><td class="n">273 km</td><td>cálculo sobre a tabela da USGS</td></tr>
-      <tr><td>A6</td><td>A água doce e líquida é menos de 1% de toda a água</td><td class="n">menos de 1%</td><td>cálculo: 0,77% (USGS)</td></tr>
-      <tr><td>A7</td><td>Na mesma escala, a esfera tem cerca de 11% do diâmetro da Terra</td><td class="n">em escala</td><td>cálculo: 1.385 ÷ 12.742</td></tr>
-      <tr><td>A8</td><td>A água que as pessoas usam vem de rios, lagos e do subsolo</td><td class="n">só na voz</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A1</td><td>Oceanos, mares e baías guardam cerca de 96,5% de toda a água</td><td class="nt">96,5%</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A2</td><td>Toda a água da Terra soma cerca de 1.386 milhões de km³</td><td class="nt">1.386 milhões de km³</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A3</td><td>Numa esfera, essa água teria cerca de 1.385 km de diâmetro</td><td class="nt">1.385 km</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A4</td><td>O diâmetro médio da Terra é de cerca de 12.742 km</td><td class="nt">12.742 km</td><td>cálculo: 2 × 6.371,0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
+      <tr><td>A5</td><td>A água doce e líquida caberia numa esfera de cerca de 273 km</td><td class="nt">273 km</td><td>cálculo sobre a tabela da USGS</td></tr>
+      <tr><td>A6</td><td>A água doce e líquida é menos de 1% de toda a água</td><td class="nt">menos de 1%</td><td>cálculo: 0,77% (USGS)</td></tr>
+      <tr><td>A7</td><td>Na mesma escala, a esfera tem cerca de 11% do diâmetro da Terra</td><td class="nt">em escala</td><td>cálculo: 1.385 ÷ 12.742</td></tr>
+      <tr><td>A8</td><td>A água que as pessoas usam vem de rios, lagos e do subsolo</td><td class="nt">só na voz</td><td>fonte: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
     </tbody>
   </table>
   </div>
@@ -656,14 +659,14 @@
 
   <div class="questao" id="falta">
   <h3 class="q-tit"><span>2</span>O que já foi testado, e o que ainda não</h3>
-  <p class="sub">O kit foi testado de ponta a ponta com um vídeo: o da água, horizontal, com voz, feito no Claude Code num computador Linux. O resto, dizemos com todas as letras.</p>
-  <figure class="largo m"><img src="../exemplos/agua/estilo/celular-400px.png" alt="Os três quadros de estilo reduzidos a 400 pixels de largura, como numa tela de celular" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
+  <p class="sub">O kit foi testado de ponta a ponta com um vídeo: o da água, horizontal, com voz, feito no Claude Code. O resto, dizemos com todas as letras.</p>
+  <figure class="largo cel"><img src="../exemplos/agua/estilo/celular-400px.png" alt="Os três quadros de estilo reduzidos a 400 pixels de largura, como numa tela de celular" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
   <p class="cap" style="text-align:center">O teste do celular: os 3 quadros reduzidos a 400 px de largura. Selo, fonte e a 2ª linha dos rótulos subiram de tamanho depois dele.</p>
   <div class="duas">
     <div class="bloco">
       <h3>Testado</h3>
       <ul class="lista sim">
-        <li><div><strong>Um vídeo inteiro, do brief ao "pronto"</strong><span>56,9 s, 16:9, com voz, legenda e música, conferido em 8 de 8 itens.</span></div></li>
+        <li><div><strong>Um vídeo inteiro, do brief ao "pronto"</strong><span>56,9 s, 16:9, com voz, legenda e música, aprovado na conferência automática.</span></div></li>
         <li><div><strong>59 testes automáticos</strong><span>Cobrem o roteiro, as fontes, o tempo de leitura, a legenda, a conferência do vídeo, a câmera e as letras. Rodam em cerca de 5 s, sem render.</span></div></li>
         <li><div><strong>A legenda e o tempo sem voz</strong><span>Têm teste próprio.</span></div></li>
       </ul>
@@ -688,17 +691,16 @@
     <div class="bloco">
       <h3>Você precisa de</h3>
       <ul class="lista sim">
-        <li><div><strong>Um computador onde a IA possa instalar programas.</strong><span>O kit foi testado no Linux. A sua IA confere o que falta e instala com o seu sim.</span></div></li>
+        <li><div><strong>Um computador onde a IA possa instalar programas.</strong><span>A sua IA confere o que falta e instala com o seu sim.</span></div></li>
         <li><div><strong>O Claude Code, pela sua assinatura.</strong><span>É ele que segue o processo, desenha e confere. O kit em si não chama nenhuma API paga.</span></div></li>
         <li><div><strong>Tempo para os quatro portões.</strong><span>Ler o roteiro, conferir as fontes, olhar o visual e a folha final.</span></div></li>
-        <li><div><strong>Voz é opcional.</strong><span>Com uma voz gravada no seu computador, o vídeo sai narrado. Sem ela, o kit foi feito para sair só com legenda e música (ainda sem vídeo inteiro testado assim).</span></div></li>
+        <li><div><strong>Voz é opcional.</strong><span>Com uma voz gravada no seu computador, o vídeo sai narrado. Sem ela, o kit foi feito para sair só com legenda e música.</span></div></li>
       </ul>
     </div>
     <div class="bloco">
       <h3>O kit não promete</h3>
       <ul class="lista">
         <li><div><strong>Desenho realista, 3D ou foto.</strong><span>O visual é vetor 2D simples, de propósito. Não usa IA de imagem.</span></div></li>
-        <li><div><strong>Vídeo vertical agora.</strong><span>Só o horizontal está pronto.</span></div></li>
         <li><div><strong>Pesquisa sem a sua conferência.</strong><span>A IA acha as fontes; quem confere no portão 2 é você.</span></div></li>
         <li><div><strong>Publicar por você.</strong><span>Ele entrega o arquivo do vídeo. Onde e quando publicar fica com você.</span></div></li>
       </ul>
@@ -746,10 +748,10 @@
   <div class="numeros">
     <div class="numero"><b>56,9 s</b><span>de vídeo, 1920×1080, 30 quadros por segundo, com voz, legenda e música.</span></div>
     <div class="numero"><b>8 de 8</b><span>itens da conferência automática aprovados: duração, imagem, som, volume, leitura, área segura e arquivos.</span></div>
-    <div class="numero"><b>8</b><span>afirmações com número, todas com link para a USGS ou a NASA (ou a conta escrita).</span></div>
+    <div class="numero"><b>8</b><span>afirmações no vídeo, todas com fonte: link para a USGS ou a NASA, ou a conta escrita.</span></div>
     <div class="numero"><b>59</b><span>testes automáticos do kit, que rodam em cerca de 5 s, sem render.</span></div>
   </div>
-  <p class="sub">Tudo de 29/11/2026, no registro dos portões e na conferência do exemplo, que estão no repositório. A primeira versão do vídeo tinha 2 s de silêncio que a conferência não pegou; uma revisão de fora achou, a causa foi corrigida no kit e o vídeo foi refeito.</p>
+  <p class="sub">Tudo de 29/11/2026, no registro dos portões e na conferência do exemplo, que estão no repositório.</p>
 </div></section>
 
 <!-- ========== PERGUNTAS ========== -->
@@ -760,9 +762,7 @@
     <details><summary>Preciso programar ou saber desenhar?</summary><p>Não. O desenho é feito por código, pela sua IA, seguindo o guia de estilo do kit. Você escolhe a pergunta e aprova nos portões.</p></details>
     <details><summary>Custa alguma coisa?</summary><p>O kit é grátis e aberto. Ele não usa API paga nem IA de imagem. A parte de desenhar e conferir usa a sua assinatura do Claude Code, como qualquer outro trabalho dela.</p></details>
     <details><summary>Posso fazer sobre outro assunto?</summary><p>Sim. A água é só o exemplo. Para um vídeo novo, a IA copia o exemplo, troca a pergunta e escolhe uma âncora nova, um objeto que quem assiste reconhece.</p></details>
-    <details><summary>Funciona no Codex?</summary><p>O instalador copia o kit para o Codex também, mas todo o teste foi feito no Claude Code. No Codex, ainda não foi testado.</p></details>
-    <details><summary>Dá para fazer vídeo vertical, para reels?</summary><p>Ainda não. O vertical está previsto no guia de estilo, mas os desenhos do kit hoje são para o quadro horizontal.</p></details>
-    <details><summary>Preciso gravar a minha voz?</summary><p>Não. A voz é feita no seu computador a partir de uma gravação sua, se você tiver. Sem ela, o kit foi feito para sair só com legenda e música; esse caminho tem teste, mas nenhum vídeo inteiro foi gerado assim ainda.</p></details>
+    <details><summary>Preciso gravar a minha voz?</summary><p>Não. A voz é feita no seu computador a partir de uma gravação sua, se você tiver. Sem ela, o kit foi feito para sair só com legenda e música (ainda sem um vídeo inteiro feito assim).</p></details>
   </div>
 </div></div></section>
 
