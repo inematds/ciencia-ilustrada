@@ -33,3 +33,13 @@ Neste exemplo não havia uma pessoa nos portões: quem construiu o kit julgou ca
   a esfera para no tamanho em escala, sem quique.
 - `checar-leitura.mjs`: achou "represa" 1,4 s (precisa 1,5 s) → segurada até `afaste+0.5`; depois 28 textos, 0 curtos.
 - Decisão: **APROVADO** para o render completo.
+
+## Portão 4 — render completo + conferência (29/11/2026)
+- `python3 ferramentas/render.py --projeto exemplos/agua`: 5 trechos de 12 s (cada um com `systemd-run -p MemoryMax=12G` +
+  `timeout`, na fila `fila-vaga render`), imagem emendada sem o som dos trechos, som final posto uma vez. 46 s no total.
+- `python3 ferramentas/conferir.py --projeto exemplos/agua` → **PRONTO** (8 de 8 itens; ver `final/conferencia.json`):
+  58,01 s · 1920×1080 · 30 fps (1740 quadros) · −13,9 LUFS, pico −1,3 dBTP · 28 textos com tempo de leitura ·
+  53 caixas de texto dentro da área segura · nenhum arquivo faltando.
+- `final/folha-final.jpg` (um quadro do meio de cada cena, tirado do MP4) olhada: as 7 cenas aparecem na ordem do
+  storyboard, cada uma com o selo certo (esquemático ou em escala) e a fonte nas cenas com número.
+- Decisão: **PRONTO**.
