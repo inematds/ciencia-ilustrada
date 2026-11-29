@@ -1,5 +1,13 @@
 # Ciência ilustrada
 
+[![Ciência ilustrada](guia/assets/banner.jpg)](https://inematds.github.io/ciencia-ilustrada/guia/)
+
+**🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
+
+📖 **Guia (landing + como começar): https://inematds.github.io/ciencia-ilustrada/guia/**
+
+## O que é
+
 Kit aberto para transformar uma pergunta de ciência ("Quanta água existe na Terra?") num **vídeo explicativo ilustrado
 em vetor 2D**, com um mascote próprio, a escala crescendo a partir de uma âncora que você reconhece, números com fonte
 na tela, sua voz e legenda. Tudo é feito por código (HyperFrames) no seu computador: sem IA de imagem, sem API paga.
@@ -67,6 +75,7 @@ bash testar.sh          # = python3 -m unittest discover -s tests -v
 - **Vertical 9:16**: o brief aceita `formato: "9:16"` e o `ESTILO.md` descreve o layout, mas a biblioteca e o exemplo
   são 16:9 (posições em px para 1920×1080). Ainda não implementado nem testado.
 - Vídeo só com legenda (`montar.py --sem-voz`): o relógio e a legenda têm teste; um vídeo inteiro sem voz ainda não foi renderizado.
+- **Codex**: o `instalar.sh` copia a skill para `~/.codex/skills`, mas o processo inteiro só foi testado no Claude Code.
 
 ## Requisitos
 

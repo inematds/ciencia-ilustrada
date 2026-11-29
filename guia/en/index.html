@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<!--
+  Guia (EN) do kit "Ciência ilustrada". Versões: en/ e es/. Números: seção #prova (exemplo da água, 29/11/2026),
+  exemplos/agua/PORTOES.md, exemplos/agua/final/conferencia.json e README (59 testes).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Illustrated science — you ask the question, the kit draws the answer</title>
+<meta name="description" content="Free kit from INEMA. Your science question becomes a 2D illustrated video, with a mascot, scale built from a familiar object, a sourced number on screen, voice and captions. Made with code on your computer, with four approval gates.">
+<meta property="og:title" content="Illustrated science — free kit from INEMA">
+<meta property="og:description" content="You ask the question. The kit draws the answer. Every number has a source. Free at inema.club, right on the web.">
+<meta property="og:image" content="https://inematds.github.io/ciencia-ilustrada/guia/assets/banner-en.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/ciencia-ilustrada/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/ciencia-ilustrada/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/ciencia-ilustrada/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206;      /* amarelo como preenchimento + letra sobre ele */
+    --amb-t:#FACC15;                      /* amarelo como letra: só no escuro */
+    --link:#FACC15; --foco:#FACC15;
+    --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo: só a marca e o idioma */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO: o teste dos 5 segundos acontece aqui */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:48px;align-items:center;padding-top:40px;padding-bottom:56px}
+  .hero h1{letter-spacing:-.03em}
+  .nome{display:inline-block;font:800 .9375rem/1.2 Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px}
+  body.light .nome{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .25em}
+  .manchete{display:block;font-size:clamp(2.3rem,5.2vw,3.6rem);font-weight:800;line-height:1.04}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.09rem,1.5vw,1.22rem);line-height:1.55;margin-top:18px;max-width:33em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem;color:var(--txt)}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em;color:var(--txt)}
+
+  /* caixa de imagem que ainda não existe */
+  .ph{margin:0;border:1.5px dashed var(--dash);border-radius:16px;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(127,127,150,.07) 14px 28px),var(--bg2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;padding:18px;color:var(--mut)}
+  .ph svg{width:26px;height:26px}
+  .ph b{font:600 .8125rem/1.35 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--txt)}
+  .ph span{font-size:.9rem;line-height:1.4;max-width:26em}
+  .antesdepois{padding:0;aspect-ratio:4/3;position:relative;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:0;overflow:hidden}
+  .antesdepois .lado{display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:16px;text-align:left}
+  .antesdepois .lado + .lado{border-left:1.5px dashed var(--dash);background:rgba(250,204,21,.06)}
+  .antesdepois .rot{font:800 .8125rem Sora,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--txt)}
+  .antesdepois .lado span{font-size:.9rem;max-width:none}
+  .antesdepois .selo{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);width:max-content;max-width:86%;display:flex;flex-direction:column;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--dash);border-radius:12px;padding:12px 16px}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:38em}
+
+  /* passos: todos com a mesma forma */
+  .passos{margin-top:34px;display:grid;gap:16px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+  .passo > *{min-width:0}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:92px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.vigia{background:var(--fill);border-color:var(--fill);color:var(--tinta)}   /* o programa do kit */
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}            /* a IA: outra peça, outra cor */
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+  .ph-passo{aspect-ratio:4/3}
+  .dica{grid-column:1/-1;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px}
+  .dica b{font-family:Sora,sans-serif;font-weight:600}
+
+  /* vídeos: dois curtos, em pé */
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,230px));gap:16px;margin-top:26px}
+  .ph-short{aspect-ratio:9/16;padding:14px}
+
+  /* precisa / não faz */
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:30px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .depois{margin-top:18px;color:var(--mut);font-size:.97rem;display:grid;gap:6px}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  /* fecho */
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:34px;padding-top:34px;padding-bottom:48px}
+    .antesdepois{aspect-ratio:16/10}
+    .passo{grid-template-columns:1fr;gap:18px}
+    .ph-passo{aspect-ratio:16/9}
+    .duas{grid-template-columns:1fr}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .nome{margin-bottom:12px;font-size:.875rem}
+    .antesdepois{aspect-ratio:4/3} .antesdepois .selo{top:30%}
+    .lead{margin-top:16px}
+    .cta{margin-top:20px} .cta .btn{flex:1 1 auto}
+    .fatos{margin-top:20px}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .tag{margin-top:0}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .ph-short{padding:10px}
+    .pedido-barra .btn{width:100%}
+  }
+  /* ===== v2 completo: o que voltou ===== */
+  :root{--azul:#3B9EFF}
+  body.light{--azul:#0b63c4}
+  .topo .wrap{flex-wrap:wrap}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut);font-weight:600}
+  .menu a:hover{color:var(--txt)}
+  /* nome forte: VIGIA grande em azul (regra V11 do banner) + o nome do kit */
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .vigia{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(1.1rem,2vw,1.35rem)/1.1 Sora,sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{font-size:clamp(2.1rem,4.6vw,3.2rem)}
+  .banner{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .banner img,.largo img,.pub img{display:block;width:100%;height:auto}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+  /* passos sem imagem: uma coluna */
+  .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .passo{grid-template-columns:1fr;display:block}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  /* três jeitos */
+  .jeitos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+  .jeito{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:10px}
+  .jeito:first-child{border-color:var(--fill)}
+  .jeito .num{font:600 .75rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jeito h3{font-size:1.35rem;font-weight:800}
+  .jeito .bom{font-weight:600}
+  .jeito p{font-size:.97rem}
+  .jeito .origem{margin-top:auto;color:var(--mut);font-size:.88rem}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash);color:var(--txt)}
+  .tabela-wrap{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;color:var(--mut);white-space:nowrap}
+  /* silêncio / bilhete */
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .mut{color:var(--mut);font-size:.97rem}
+  .partes{margin:12px 0 0;padding-left:1.3em;display:grid;gap:8px}
+  .bloco .lista{margin:8px 0 12px}
+  /* vídeos */
+  .videos{grid-template-columns:repeat(2,minmax(0,260px))}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+  /* prova */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.2rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+  #prova .sub{margin-top:20px;max-width:52em;font-size:.93rem}
+  @media (max-width:900px){
+    .publicos,.jeitos{grid-template-columns:1fr}
+    .passos{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+  }
+  @media (max-width:480px){
+    .numeros{grid-template-columns:1fr}
+    .videos{grid-template-columns:1fr 1fr}
+  }
+  .largo.m{max-width:760px}
+  /* topo: a imagem da direita ocupa a altura do texto, sem flutuar */
+  .hero .wrap{align-items:stretch}
+  .hero-img{display:flex}
+  .hero-img img{width:100%;height:100%;object-fit:cover}
+  .largo.topo-sec{margin:0 0 40px}
+  @media (max-width:900px){ .hero-img img{height:auto;aspect-ratio:3/2} }
+  .diag{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:14px 10px 6px;position:relative}
+  .diag svg{width:100%;height:auto;display:block}
+  .diag .ctl{display:flex;justify-content:space-between;align-items:center;padding:4px 8px 8px;font:600 .78rem Sora;color:var(--mut)}
+  .diag .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora;cursor:pointer}
+  .diag .ctl button:focus-visible{outline:2px solid var(--amb);outline-offset:2px}
+  .nd rect{fill:var(--nd);stroke:var(--line);stroke-width:1.5;transition:fill .35s,stroke .35s}
+  .nd.on rect{fill:var(--ndon);stroke:var(--amb)}
+  .nd.wait rect{stroke:var(--amb);stroke-dasharray:6 5}
+  .nd .t{font:700 15px Sora,sans-serif;fill:var(--txt)}
+  .nd .s{font:400 12.5px Inter,sans-serif;fill:var(--mut)}
+  .lnk{stroke:var(--mut);stroke-width:2;opacity:.45;stroke-dasharray:3 5}
+  .lb{font:600 11.5px Sora,sans-serif;fill:var(--mut)}
+  .ping{font:700 12px Sora,sans-serif;fill:var(--amb)}
+  body.light .ping{fill:#854d0e}
+  .tok{fill:var(--amb)} body.light .tok{fill:#EAB308}
+  .ring{fill:none;stroke:var(--amb);stroke-width:2;opacity:0}
+  .falha{font:600 11.5px Sora,sans-serif;fill:var(--bad)}  /* v2.2: duas imagens à direita no topo (banner ao lado do título, hero ao lado do botão) */
+  :root{--amb:#FACC15;--bad:#F0918A;--nd:#1b1b24;--ndon:#2a2410}
+  body.light{--amb:#a16207;--bad:#A83426;--nd:#ffffff;--ndon:#FEF9C3}
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:center}
+  .h-top{grid-area:top}.h-bot{grid-area:bot}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+  .h-bot .lead{margin-top:0}
+  /* fluxo do vigia ao lado dos 4 passos */
+  .fluxo{display:grid;grid-template-columns:340px minmax(0,1fr);gap:24px;margin-top:30px;align-items:start}
+  .fluxo-diag{position:sticky;top:16px}
+  .fluxo .passos{margin-top:0;grid-template-columns:1fr}
+  .legenda{color:var(--mut);font-size:.85rem;margin-top:8px;text-align:center}
+  .jeito .diag{margin-bottom:6px}
+  .ver-fluxo{font:600 .85rem Sora,sans-serif;text-decoration:none}
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1"}
+    .fluxo{grid-template-columns:1fr}
+    .fluxo-diag{position:static;max-width:380px;margin:0 auto;width:100%}
+  }
+  /* v2.3 */
+  .hero .wrap{align-items:start}
+  .h-top .lead{margin-top:18px}
+  .h-bot{align-self:start}
+  .hero .f1{align-self:start}
+  .hero .f2{align-self:center}
+  .fluxo-baixo{max-width:420px;margin:26px auto 0}
+  .passos{grid-template-columns:1fr !important;max-width:860px}
+  .kicker{font:800 .8rem Sora,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--amb-t);margin-bottom:10px}
+  .kicker-s{font:700 .78rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:10px;text-align:center}
+  .diags3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .questao .sub{margin-top:12px}
+  @media (max-width:900px){
+    .diags3{grid-template-columns:1fr;max-width:420px;margin:0 auto}
+  }
+  /* v2.4: respiro */
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+  .largo.topo-sec{margin:0}
+  #jeitos .jeitos{gap:24px;margin-top:32px}
+  #jeitos .tabela-wrap{margin-top:48px}
+  #jeitos .kicker-s{margin-top:56px !important;margin-bottom:16px}
+  #jeitos .diags3{gap:24px}
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+  /* v2.5 */
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:340px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .origem{color:var(--mut);font-size:.9rem}
+  .jl-txt .analogia{margin-top:4px}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+  @media (max-width:900px){.jeito-l{grid-template-columns:1fr}.jl-diag{max-width:380px;width:100%;margin:0 auto}}
+</style>
+<style>
+  /* ciência ilustrada: ajustes sobre o padrão v2 */
+  .hero .f2{align-self:start}
+  .manchete{font-size:clamp(1.7rem,3.6vw,2.5rem)}
+  @media (max-width:480px){.manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}}
+  .marcao .nm{font:800 clamp(1.9rem,4.2vw,2.7rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .demo{margin:28px 0 0}
+  .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
+  .demo figcaption,.cap{color:var(--mut);font-size:.9rem;margin-top:10px}
+  .folha{margin:26px 0 0}
+  .folha img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+  .jl-media{min-width:0}
+  .jl-media img,.jl-media video{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:var(--bg2)}
+  .jl-media .cap{text-align:left}
+  .checks{list-style:none;margin:0;padding:18px;display:grid;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px}
+  .checks li{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+  .checks li::before{content:"\2713";flex:none;width:22px;height:22px;border-radius:6px;background:var(--fill);color:var(--tinta);font:800 .8rem/22px Sora,sans-serif;text-align:center}
+  .checks .tit{font:800 1rem Sora,sans-serif;display:block;margin-bottom:2px}
+  .checks li.tit-l::before{display:none}
+  .fontes-t{min-width:560px}
+  .fontes-t td:first-child{font:600 .85rem Sora,sans-serif;color:var(--mut);white-space:nowrap}
+  .fontes-t td.n{font-weight:600;white-space:nowrap;color:var(--amb-t)}
+  .publicos.dois{grid-template-columns:repeat(2,minmax(0,1fr))}
+  @media (max-width:900px){.publicos.dois{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Sections">
+    <a href="#demo">Demo</a><a href="#roadmap">Roadmap</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a>
+  </nav>
+  <span class="lang" aria-label="Language">
+    <a href="../">PT</a>
+    <a class="on" href="./" aria-current="true">EN</a>
+    <a href="../es/">ES</a>
+  </span>
+</div></div>
+
+<!-- ========== TOPO ========== -->
+<header class="hero" id="top"><div class="wrap">
+  <div class="h-top">
+    <h1>
+      <span class="marcao"><span class="nm">Illustrated science</span> <span class="esp">Explainer video kit</span></span><span class="vh">: </span>
+      <span class="manchete"><span class="l">You ask the question.</span> <span class="l">The kit draws the answer.</span> <span class="l"><em>Every number is sourced.</em></span></span>
+    </h1>
+    <p class="lead">Explaining science with slides and loose numbers wears viewers out, and one wrong number sinks the whole video. With illustrated science, you paste a prompt into your AI and approve at four gates. The kit draws the scale starting from an object you know, with a mascot, voice and captions, and delivers the video already checked.</p>
+  </div>
+  <figure class="f2"><img src="../assets/banner-en.jpg" alt="Illustrated science: your question becomes a drawn video" width="1400" height="788"></figure>
+  <div class="h-bot">
+    <div class="cta">
+      <a class="btn" href="#comecar">Copy the prompt and start
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7"/></svg></a>
+      <a class="btn ghost" href="#demo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"/></svg>Watch the demo</a>
+    </div>
+    <ul class="fatos">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Free and open kit. No coding and no drawing: you paste a prompt and approve.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Runs on your computer, through code: no image AI and no paid API.</span></li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Measured: the 56.9 s demo passed all 8 items of the automatic check.</span></li>
+    </ul>
+  </div>
+  <figure class="f1"><img src="../assets/hero.jpg" alt="A glass of water in the foreground and, in the background, the Earth and a small sphere of water" width="1100" height="734"></figure>
+</div></header>
+
+<main>
+
+<!-- ========== EM UMA FRASE ========== -->
+<section id="resumo"><div class="wrap"><div class="col">
+  <p class="kicker">In one sentence</p>
+  <p class="frase"><strong>You want to explain a science question with a drawing people understand at first glance, and without a single made-up number.</strong> Illustrated science is a free kit that does this through code on your computer: your AI (Claude Code) follows the kit's process and stops whenever it needs your yes. What defines the kit:</p>
+  <ul class="tres-j">
+    <li><b>an illustrated 2D world</b>, with its own mascot, Pipo;</li>
+    <li><b>anchored scale</b>: the camera pulls back from an object you know to the size of the planet;</li>
+    <li><b>sourced numbers</b>: every number on screen has a link to where it came from;</li>
+    <li><b>four gates</b>: nothing moves forward without your approval.</li>
+  </ul>
+  <p class="mut">The output is a horizontal (16:9) video with voice, captions and music. Vertical video is not ready yet.</p>
+</div></div></section>
+
+<!-- ========== A DEMO ========== -->
+<section id="demo"><div class="wrap">
+  <p class="kicker">The demo</p>
+  <h2>How much water is there on Earth? The video the kit made</h2>
+  <p class="sub">This is the kit's model video, with no editing afterwards. The mascot's glass is the anchor: the camera pulls back to the house, the city and the planet, and at the end all the water becomes a ball next to the Earth, in the right proportion.</p>
+  <figure class="demo">
+    <video controls preload="metadata" playsinline poster="../../exemplos/agua/estilo/quadro-1.png" width="1920" height="1080">
+      <source src="../../exemplos/agua/final/video-final.mp4" type="video/mp4">
+    </video>
+    <figcaption>56.9 s · 1920×1080 · voice, captions and music · made through code, no image AI.</figcaption>
+  </figure>
+  <figure class="folha">
+    <img src="../../exemplos/agua/final/folha-final.jpg" alt="Contact sheet of the video: one frame from each of the 7 scenes, from the cover with the mascot to the closing" loading="lazy" width="1920" height="600">
+    <figcaption class="cap">The contact sheet: one frame from the middle of each scene, taken from the finished video. This is what you look at at the last gate.</figcaption>
+  </figure>
+</div></section>
+
+<!-- ========== PARA QUEM ========== -->
+<section id="quem"><div class="wrap">
+  <p class="kicker">Who it's for</p>
+  <h2>It's for you if…</h2>
+  <div class="publicos dois">
+    <article class="pub"><img class="quem-img" src="../assets/quem-criador.jpg" alt="A content creator looks at an illustrated video with a planet on a monitor" loading="lazy" width="760" height="506">
+      <h3>You create science or curiosity content</h3>
+      <p>You want videos with a look of their own, clean drawings and your voice, without hiring an illustrator and without coding. After the first one, the next video uses the same style and only swaps the question.</p>
+      <p class="usa">Uses: <b>the mascot, the voice and the ready-made style</b></p></article>
+    <article class="pub"><img class="quem-img" src="../assets/quem-professor.jpg" alt="A teacher shows an illustrated video with a glass of water and a planet on a laptop" loading="lazy" width="760" height="506">
+      <h3>You teach and need the right number</h3>
+      <p>You want to show the true scale (the size of the water next to the planet) and be able to answer "where did that number come from?" with the link to the source.</p>
+      <p class="usa">Uses: <b>anchored scale and on-screen sources</b></p></article>
+  </div>
+</div></section>
+
+<!-- ========== COMO FUNCIONA ========== -->
+<section id="passos"><div class="wrap">
+  <figure class="largo topo-sec"><img src="../assets/banner-grade-en.jpg" alt="From question to checked video: style, approval gates, anchored scale, sourced numbers, render and check" loading="lazy" width="1400" height="788"></figure>
+  <hr class="risco">
+  <p class="kicker">How it works</p>
+  <h2>How it works, in 4 steps</h2>
+  <p class="sub">You only work at the gates: read, approve or ask for a change. The AI and the kit's programs do the rest.</p>
+  <div class="passos">
+    <article class="passo">
+      <header><span class="n">1</span><h3>You state the question</h3></header>
+      <div class="quem"><span class="tag">You</span><p>Choose the question, who the video is for and whether it will have voice or just captions.</p></div>
+      <div class="quem"><span class="tag ia">The AI</span><p>Writes the script, one sentence per beat, and the list of scenes with what is seen and what moves.</p></div>
+      <p class="porque"><span>Why</span>Changing the script costs one sentence. Changing the finished video costs the video.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">2</span><h3>You approve the script and the sources</h3></header>
+      <div class="quem"><span class="tag ia">The AI</span><p>Finds the source for each number, with the link. When it does a calculation itself, it writes the calculation alongside.</p></div>
+      <div class="quem"><span class="tag prog">The program</span><p>Rejects the video if any number on screen has no source.</p></div>
+      <p class="porque"><span>Why</span>One wrong number makes viewers doubt everything else.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">3</span><h3>You approve the visuals</h3></header>
+      <div class="quem"><span class="tag prog">The program</span><p>Records the voice on your computer, syncs the captions to the spoken word and makes the music.</p></div>
+      <div class="quem"><span class="tag ia">The AI</span><p>Draws the scenes, shows 3 frames and a 10 s animated sample, and checks that everything is readable on a phone screen.</p></div>
+      <p class="porque"><span>Why</span>Fixing things here takes minutes. After the whole video is done, it takes another render.</p>
+    </article>
+    <article class="passo">
+      <header><span class="n">4</span><h3>You say "done"</h3></header>
+      <div class="quem"><span class="tag prog">The program</span><p>Assembles the whole video and checks duration, picture, sound, reading time and whether the text stayed inside the screen.</p></div>
+      <div class="quem"><span class="tag">You</span><p>Look at the sheet with one frame from each scene and say "done", or ask for changes.</p></div>
+      <p class="porque"><span>Why</span>"Done" only counts once the check has passed. Until then, the video doesn't go out.</p>
+    </article>
+  </div>
+</div></section>
+
+<!-- ========== ROADMAP: o que entender, em 5 etapas ========== -->
+<section id="roadmap"><div class="wrap">
+  <p class="kicker">Roadmap</p>
+  <h2>What to understand, in 5 stages</h2>
+  <p class="sub">To make a good video with the kit, it pays to understand these five ideas, in this order. Each one comes with proof taken from the water example.</p>
+  <div class="jeitos-l">
+
+    <article class="jeito-l">
+      <div class="jl-media">
+        <img src="../../exemplos/agua/estilo/quadro-2.png" alt="The house scene: clear sky, a house with a water tank, the mascot at the window and the schematic, not to scale badge" loading="lazy" width="1920" height="1080">
+        <p class="cap">Style frame 2 of 3: the house, at 12.6 s.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Stage 1</p>
+        <h3>The style</h3>
+        <p class="bom">A daytime world, drawn in 2D, the same in every video.</p>
+        <p>Rounded shapes, flat colors, rounded lettering and the mascot Pipo, who opens and closes the video and provides the human measure. Pipo reacts; the drawing does the explaining. Planet scenes move to a blue-gray space. The kit's style guide sets every color and every font size.</p>
+        <p class="analogia"><b>Like in everyday life:</b> a team uniform. The match changes, the shirt stays the same, and people recognize it from afar.</p>
+        <ul class="chips"><li>minimum font: 32 px</li><li>no glow or neon</li><li>one yellow highlight per frame</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-media">
+        <video src="../../exemplos/agua/amostra.mp4" muted loop playsinline autoplay preload="metadata" poster="../../exemplos/agua/estilo/quadro-3.png" width="1920" height="1080" aria-label="10-second animated sample: drops leave the planet and form the sphere of water"></video>
+        <p class="cap">The 10 s sample approved at gate 3: the water leaves the planet and becomes the sphere.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Stage 2</p>
+        <h3>The gates</h3>
+        <p class="bom">Four points where nothing moves forward without your yes.</p>
+        <p>Gate 1: script and scenes. Gate 2: the sources. Gate 3: the visuals (3 frames, the sample and phone readability). Gate 4: the finished video. Every decision is written down in a log, with what was seen and fixed.</p>
+        <p>In the water example, the first round of gate 3 was rejected on 4 points: a label touched the badge, the end card went past the margin, the caption repeated the title and a shadow looked like a stripe. Everything was fixed before the render.</p>
+        <p class="analogia"><b>Like in everyday life:</b> a building site that only pours the slab after the engineer signs off on the formwork. Taking apart the formwork is easy; taking apart the slab isn't.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-diag">
+<div class="diag" data-diag>
+<div class="ctl"><span data-rot>The camera only pulls back</span><button type="button" data-btn>Pause</button></div>
+<svg viewBox="0 0 360 620" role="img" aria-label="Scale diagram: from the mascot's glass to the house, the city, the planet, the sphere with all the water and the small ball of fresh water">
+<line class="lnk" x1="30" y1="76" x2="30" y2="574"/>
+<text class="lb" x="46" y="104">the camera pulls back</text>
+<text class="lb" x="46" y="304">cut to another scene</text>
+<g class="nd" data-dwell="1000" transform="translate(30,20)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">1 · The mascot's glass</text><text class="s" x="16" y="43">the anchor: everyone knows it</text></g>
+<g class="nd" data-dwell="900" transform="translate(30,120)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">2 · The house and the city</text><text class="s" x="16" y="43">water tank, river and reservoir</text></g>
+<g class="nd" data-dwell="1200" transform="translate(30,220)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">3 · The planet</text><text class="s" x="16" y="43">96.5% of the water in the oceans</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,330)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">4 · All the water in a ball</text><text class="s" x="16" y="43">1,385 km, next to the Earth</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,430)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">5 · Liquid fresh water</text><text class="s" x="16" y="43">a small ball 273 km across</text></g>
+<g class="nd" data-dwell="1300" transform="translate(30,530)"><rect width="300" height="56" rx="12"/><text class="t" x="16" y="24">6 · Back to the glass</text><text class="s" x="16" y="43">the mascot and the closing</text></g>
+<text class="ping" x="180" y="612" text-anchor="middle" data-ping></text>
+<circle class="ring" r="20"/><circle class="tok" r="9"/>
+</svg>
+</div>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Stage 3</p>
+        <h3>Anchored scale</h3>
+        <p class="bom">Something enormous only makes sense next to something familiar.</p>
+        <p>The video starts on an object you recognize (in the example, the mascot's glass) and the camera keeps pulling away, always backwards, one move per image. To see something up close, it cuts to another scene. A scene drawn out of proportion carries the "schematic, not to scale" badge; a scene in the right proportion carries "to scale".</p>
+        <p class="analogia"><b>Like in everyday life:</b> the map on your phone. You start from the blue dot where you are and zoom out until you see the city, the country and the world, without losing your point of reference.</p>
+        <ul class="chips"><li>the camera never zooms in and out on the same image</li><li>scale badge on every scene</li></ul>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-media">
+        <img src="../../exemplos/agua/estilo/quadro-3.png" alt="The dry Earth next to a small blue sphere: Earth 12,742 km, sphere 1,385 km, to scale badge and the source USGS and NASA in the corner" loading="lazy" width="1920" height="1080">
+        <p class="cap">Style frame 3 of 3: to scale, with the source in the corner.</p>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Stage 4</p>
+        <h3>The sources</h3>
+        <p class="bom">Without a source, the number doesn't get in, neither on screen nor in the voice.</p>
+        <p>Each number has a line in a list: what it says, how it appears on screen, the link and the type. "Source" when the number comes from the page; "calculation" when it's our own math on numbers from the source, with the math written out. The source appears in the corner of the frame.</p>
+        <p>In the example, the numbers come from the USGS (the United States Geological Survey) page and NASA's Earth fact sheet, read on November 29, 2026. How many liters a glass holds or how much water a city uses was left out: there was no reliable source.</p>
+        <p class="analogia"><b>Like in everyday life:</b> an itemized receipt. The total only counts because every item is listed.</p>
+      </div>
+    </article>
+
+    <article class="jeito-l">
+      <div class="jl-media">
+        <ul class="checks">
+          <li class="tit-l"><span class="tit">Water video check: 8 of 8</span></li>
+          <li>Correct duration: 56.9 s</li>
+          <li>Picture: 1920×1080</li>
+          <li>30 frames per second (1,707 frames)</li>
+          <li>Audio track present</li>
+          <li>Standard loudness: −14.0 LUFS, peak −1.4 dB</li>
+          <li>No missing files</li>
+          <li>28 texts with enough time to read</li>
+          <li>53 text boxes inside the safe area</li>
+        </ul>
+      </div>
+      <div class="jl-txt">
+        <p class="num">Stage 5</p>
+        <h3>The render and the check</h3>
+        <p class="bom">The video is assembled in segments and is only "done" if it passes the check.</p>
+        <p>Rendering is the computer generating the video frame by frame from the drawing. The kit does this in pieces, with a memory limit, and adds the sound once at the end. Then a program checks eight items and a sheet shows one frame from each scene, also at phone size.</p>
+        <p>The check doesn't replace your own eyes. In the example, an outside review found 2 s of silence that the check didn't catch. The cause was fixed in the kit and the video was remade.</p>
+        <p class="analogia"><b>Like in everyday life:</b> a car inspection. The machine measures brakes and headlights; you still take it for a spin before hitting the road.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>Stage</th><th>The question it answers</th><th>The proof in the water example</th></tr></thead>
+    <tbody>
+      <tr><th>1 · Style</th><td>How does the video always keep the same look?</td><td>the 3 style frames</td></tr>
+      <tr><th>2 · Gates</th><td>Where do I decide?</td><td>4 logged gates, 4 defects fixed at gate 3</td></tr>
+      <tr><th>3 · Anchored scale</th><td>How do you show what is too big?</td><td>from the glass to the ball of water, 1,385 km next to the Earth</td></tr>
+      <tr><th>4 · Sources</th><td>Where does each number come from?</td><td>8 claims, all with links (USGS and NASA)</td></tr>
+      <tr><th>5 · Render and check</th><td>How do I know it's done?</td><td>8 of 8 items and the contact sheet</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="sub">Want to build all this from scratch, file by file? See the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">implementation manual (playbook)</a>. The ready-made kit is in the <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">repository</a>.</p>
+</div></section>
+
+<!-- ========== QUESTÕES IMPORTANTES ========== -->
+<section id="importantes"><div class="wrap">
+  <p class="kicker">Important questions</p>
+  <h2>Two questions before you make yours</h2>
+
+  <div class="questao" id="numeros">
+  <h3 class="q-tit"><span>1</span>What if a number is wrong?</h3>
+  <p class="sub">The kit doesn't trust the AI's memory. The AI opens the source page, checks the value as of that day and writes down the link. A program rejects the video if any number on screen isn't on the list. And you check the list at gate 2. This is the list from the water example:</p>
+  <div class="tabela-wrap">
+  <table class="tabela fontes-t">
+    <thead><tr><th>Id</th><th>What it says</th><th>On screen</th><th>Type and source</th></tr></thead>
+    <tbody>
+      <tr><td>A1</td><td>Oceans, seas and bays hold about 96.5% of all the water</td><td class="n">96.5%</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A2</td><td>All the water on Earth adds up to about 1,386 million km³</td><td class="n">1,386 million km³</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A3</td><td>As a sphere, that water would be about 1,385 km in diameter</td><td class="n">1,385 km</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+      <tr><td>A4</td><td>The Earth's mean diameter is about 12,742 km</td><td class="n">12,742 km</td><td>calculation: 2 × 6,371.0 km (<a href="https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html" target="_blank" rel="noopener">NASA</a>)</td></tr>
+      <tr><td>A5</td><td>Liquid fresh water would fit in a sphere of about 273 km</td><td class="n">273 km</td><td>calculation based on the USGS table</td></tr>
+      <tr><td>A6</td><td>Liquid fresh water is less than 1% of all the water</td><td class="n">less than 1%</td><td>calculation: 0.77% (USGS)</td></tr>
+      <tr><td>A7</td><td>At the same scale, the sphere is about 11% of the Earth's diameter</td><td class="n">to scale</td><td>calculation: 1,385 ÷ 12,742</td></tr>
+      <tr><td>A8</td><td>The water people use comes from rivers, lakes and underground</td><td class="n">voice only</td><td>source: <a href="https://www.usgs.gov/special-topics/water-science-school/science/how-much-water-there-earth" target="_blank" rel="noopener">USGS</a></td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="analogia"><b>Like in everyday life:</b> a medicine leaflet. Every number has an origin, and anyone who wants to can check it.</p>
+  </div>
+
+  <div class="questao" id="falta">
+  <h3 class="q-tit"><span>2</span>What has been tested, and what hasn't yet</h3>
+  <p class="sub">The kit was tested end to end with one video: the water one, horizontal, with voice, made in Claude Code on a Linux computer. As for the rest, we spell it out.</p>
+  <figure class="largo m"><img src="../../exemplos/agua/estilo/celular-400px.png" alt="The three style frames shrunk to 400 pixels wide, as on a phone screen" loading="lazy" width="400" height="675" style="max-width:400px;margin:0 auto"></figure>
+  <p class="cap" style="text-align:center">The phone test: the 3 frames shrunk to 400 px wide. The badge, the source and the 2nd line of the labels were enlarged after it.</p>
+  <div class="duas">
+    <div class="bloco">
+      <h3>Tested</h3>
+      <ul class="lista sim">
+        <li><div><strong>A whole video, from brief to "done"</strong><span>56.9 s, 16:9, with voice, captions and music, checked on 8 of 8 items.</span></div></li>
+        <li><div><strong>59 automated tests</strong><span>They cover the script, the sources, reading time, captions, the video check, the camera and the lettering. They run in about 5 s, with no render.</span></div></li>
+        <li><div><strong>Captions and timing without voice</strong><span>They have their own test.</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>Not yet</h3>
+      <ul class="lista">
+        <li><div><strong>Vertical video (9:16)</strong><span>The brief accepts it and the style guide describes it, but the kit's drawings are made for the horizontal frame. It is neither done nor tested.</span></div></li>
+        <li><div><strong>A whole video with captions only</strong><span>Captions and timing without voice have a test, but no complete video without voice has been generated yet.</span></div></li>
+        <li><div><strong>Codex</strong><span>The installer copies the kit to Codex too, but the process has only been tested in Claude Code.</span></div></li>
+      </ul>
+    </div>
+  </div>
+  </div>
+</div></section>
+
+<!-- ========== ANTES DE INSTALAR ========== -->
+<section id="precisa"><div class="wrap">
+  <p class="kicker">Before installing</p>
+  <h2>What you need to have, and what the kit doesn't promise</h2>
+  <div class="duas">
+    <div class="bloco">
+      <h3>You need</h3>
+      <ul class="lista sim">
+        <li><div><strong>A computer where the AI can install programs.</strong><span>The kit was tested on Linux. Your AI checks what's missing and installs it with your yes.</span></div></li>
+        <li><div><strong>Claude Code, through your subscription.</strong><span>It is what follows the process, draws and checks. The kit itself doesn't call any paid API.</span></div></li>
+        <li><div><strong>Time for the four gates.</strong><span>Reading the script, checking the sources, looking at the visuals and the final sheet.</span></div></li>
+        <li><div><strong>Voice is optional.</strong><span>With a voice recorded on your computer, the video comes out narrated. Without it, the kit was built to produce captions and music only (no whole video tested that way yet).</span></div></li>
+      </ul>
+    </div>
+    <div class="bloco">
+      <h3>The kit doesn't promise</h3>
+      <ul class="lista">
+        <li><div><strong>Realistic drawing, 3D or photos.</strong><span>The look is simple 2D vector art, on purpose. It doesn't use image AI.</span></div></li>
+        <li><div><strong>Vertical video right now.</strong><span>Only horizontal is ready.</span></div></li>
+        <li><div><strong>Research without your review.</strong><span>The AI finds the sources; you're the one who checks them at gate 2.</span></div></li>
+        <li><div><strong>Publishing for you.</strong><span>It delivers the video file. Where and when to publish is up to you.</span></div></li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<!-- ========== NA PRÁTICA ========== -->
+<section id="comecar"><div class="wrap"><div class="col">
+  <p class="kicker">In practice</p>
+  <h2>To get started, paste this prompt into your AI</h2>
+  <ol class="tres">
+    <li><p>Open <a href="https://claude.com/product/claude-code" target="_blank" rel="noopener">Claude Code</a> in a folder where you want to keep your videos. It's an AI that works with files and runs programs on your computer, always asking for permission.</p></li>
+    <li><p>Paste the prompt. The AI reads the kit, asks what your science question is and explains the four gates.</p></li>
+    <li><p>Say yes only to what makes sense. At each gate, read, approve or ask for a change.</p></li>
+  </ol>
+  <div class="pedido">
+    <div class="pedido-barra">
+      <p>The text is for the AI. You don't need to understand it, just copy it.</p>
+      <button class="btn" id="copiar" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copiarTxt">Copy the prompt</span></button>
+    </div>
+<pre id="pedidoTxt">Read the repository https://github.com/inematds/ciencia-ilustrada: the README, the SKILL.md, the ESTILO.md and the water example in the exemplos/agua folder. Then ask me which science question I want to explain, who the video is for and whether it will have my voice or just captions. Explain to me, in plain language, the four gates where you will stop for my approval and what my computer needs to have. Don't install or change anything before I say yes. Once I say yes: install the kit, run its tests, write the script and the scene list for my video and stop at the first gate. Every number needs a source with a link that you opened and checked; if you can't find a source, leave the number out. The video is horizontal (16:9): vertical is not ready in the kit yet.</pre>
+  </div>
+  <span class="vh" id="aviso" role="status" aria-live="polite"></span>
+  <div class="cartoes3">
+    <div class="bloco"><h3>Just want to understand it, without installing?</h3><p class="mut">Watch the <a href="#demo">demo</a> and follow the roadmap above: the five stages, each with proof from the example. There is no online version to use, because the video is made on your computer.</p></div>
+    <div class="bloco"><h3>Where to download?</h3><p class="mut">There is no installer: the kit is a folder that your AI copies and installs. It's in the repository <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">github.com/inematds/ciencia-ilustrada</a>.</p></div>
+    <div class="bloco"><h3>Are you technical?</h3><p class="mut">What to install, the commands for each step and the tests are in the <a href="https://github.com/inematds/ciencia-ilustrada#readme" target="_blank" rel="noopener">README</a>. To build it from scratch, the <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+  </div>
+</div></div></section>
+
+<!-- ========== VÍDEOS ========== -->
+<section id="video"><div class="wrap">
+  <p class="kicker">Videos</p>
+  <h2>The kit's explainer video</h2>
+  <!-- VIDEO: entra o explicavideo do projeto quando publicado -->
+  <p class="sub">The explainer video is in production and will appear here once published. Meanwhile, the <a href="#demo">demo</a> above is the kit's actual output.</p>
+</div></section>
+
+<!-- ========== MEDIDO ========== -->
+<section id="prova"><div class="wrap">
+  <p class="kicker">Measured</p>
+  <h2>Measured on the water example</h2>
+  <div class="numeros">
+    <div class="numero"><b>56.9 s</b><span>of video, 1920×1080, 30 frames per second, with voice, captions and music.</span></div>
+    <div class="numero"><b>8 of 8</b><span>items of the automatic check passed: duration, picture, sound, loudness, reading time, safe area and files.</span></div>
+    <div class="numero"><b>8</b><span>claims with numbers, all with a link to USGS or NASA (or the math written out).</span></div>
+    <div class="numero"><b>59</b><span>automated tests in the kit, which run in about 5 s, with no render.</span></div>
+  </div>
+  <p class="sub">All as of November 29, 2026, in the gate log and in the example's check, both in the repository. The first version of the video had 2 s of silence that the check didn't catch; an outside review found it, the cause was fixed in the kit and the video was remade.</p>
+</div></section>
+
+<!-- ========== PERGUNTAS ========== -->
+<section id="perguntas"><div class="wrap"><div class="col">
+  <p class="kicker">FAQ</p>
+  <h2>Questions before you start</h2>
+  <div class="faq">
+    <details><summary>Do I need to code or know how to draw?</summary><p>No. The drawing is done through code, by your AI, following the kit's style guide. You choose the question and approve at the gates.</p></details>
+    <details><summary>Does it cost anything?</summary><p>The kit is free and open. It doesn't use any paid API or image AI. The drawing and checking part uses your Claude Code subscription, like any other work it does.</p></details>
+    <details><summary>Can I make one about another subject?</summary><p>Yes. Water is just the example. For a new video, the AI copies the example, swaps the question and picks a new anchor, an object viewers recognize.</p></details>
+    <details><summary>Does it work in Codex?</summary><p>The installer copies the kit to Codex too, but all testing was done in Claude Code. It hasn't been tested in Codex yet.</p></details>
+    <details><summary>Can I make vertical video, for reels?</summary><p>Not yet. Vertical is planned in the style guide, but today the kit's drawings are made for the horizontal frame.</p></details>
+    <details><summary>Do I need to record my voice?</summary><p>No. The voice is made on your computer from a recording of yours, if you have one. Without it, the kit was built to produce captions and music only; that path has a test, but no whole video has been generated that way yet.</p></details>
+  </div>
+</div></div></section>
+
+<!-- ========== FECHO ========== -->
+<section class="fecho"><div class="wrap">
+  <h2>What about you: which science question would you like to see drawn, with the right number beside it?</h2>
+  <p>The illustrated science kit is free at <a href="https://inema.club" target="_blank" rel="noopener">inema.club</a>, right on the web.</p>
+  <div class="cta"><a class="btn" href="#comecar">Go to the prompt</a></div>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Footer">
+    <span>Illustrated science · an INEMA kit</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/ciencia-ilustrada" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/inematds/ciencia-ilustrada/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">Playbook</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Light theme</button>
+</div></footer>
+
+<script>
+(function(){
+  /* tema: sai do topo e vai para o rodapé */
+  var K='ciencia-ilustrada-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? 'Dark theme' : 'Light theme'; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  /* copiar o pedido: cópia direta primeiro (funciona com a página aberta como arquivo), depois a área de transferência */
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent='Copied'; av.textContent='Request copied.'; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent='Select the text and copy'; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);   /* se o navegador não responder, deixa o texto selecionado */
+    }else{ falhou(); }
+  });
+})();
+</script>
+<script>
+/* Diagramas: um único loop rAF, pausado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MOVE=650, PAUSA_FIM=1600;
+  var LBL={pausar:'Pause',repetir:'Replay'};
+  var diags=[].slice.call(document.querySelectorAll('[data-diag]')).map(function(el){
+    var svg=el.querySelector('svg'),nds=[].slice.call(svg.querySelectorAll('.nd')),tok=svg.querySelector('.tok'),ring=svg.querySelector('.ring'),ping=svg.querySelector('[data-ping]'),btn=el.querySelector('[data-btn]');
+    var pts=nds.map(function(n){var m=/translate\(([\d.]+),([\d.]+)\)/.exec(n.getAttribute('transform'));return{x:+m[1],y:+m[2]+28,dw:+(n.getAttribute('data-dwell')||900),ck:(n.getAttribute('data-checks')||'').split('|').filter(Boolean),pref:n.getAttribute('data-pref')||''}});
+    var tl=[],acc=0;pts.forEach(function(p,i){if(i>0){tl.push({k:'m',a:i-1,b:i,t0:acc,t1:acc+MOVE});acc+=MOVE}tl.push({k:'d',i:i,t0:acc,t1:acc+p.dw});acc+=p.dw});
+    var d={el:el,nds:nds,tok:tok,ring:ring,ping:ping,btn:btn,pts:pts,tl:tl,total:acc+PAUSA_FIM,t:0,vis:false,play:!reduz,fim:false};
+    btn.onclick=function(){if(d.fim||reduz){d.t=0;d.fim=false;d.play=true}else d.play=!d.play;btn.textContent=d.play?LBL.pausar:LBL.repetir;if(reduz&&d.play)reduzFinal(d,true);kick()};
+    if(reduz){btn.textContent=LBL.repetir;reduzFinal(d)}else desenha(d,0);
+    return d});
+  function reduzFinal(d,toca){if(toca){d.play=true;return}var p=d.pts[d.pts.length-1];d.nds.forEach(function(n){n.classList.add('on')});d.tok.setAttribute('cx',p.x);d.tok.setAttribute('cy',p.y);d.ping.textContent='';d.play=false}
+  function ease(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2}
+  function desenha(d,t){
+    var seg=null;for(var i=0;i<d.tl.length;i++){if(t>=d.tl[i].t0&&t<d.tl[i].t1){seg=d.tl[i];break}}
+    var x,y,ativo,txt='',anel=0;
+    if(!seg){var p=d.pts[d.pts.length-1];x=p.x;y=p.y;ativo=d.pts.length-1}
+    else if(seg.k==='m'){var a=d.pts[seg.a],b=d.pts[seg.b],f=ease((t-seg.t0)/(seg.t1-seg.t0));x=a.x;y=a.y+(b.y-a.y)*f;ativo=seg.a}
+    else{var q=d.pts[seg.i];x=q.x;y=q.y;ativo=seg.i;if(q.ck.length){var fr=(t-seg.t0)/(seg.t1-seg.t0),k=Math.min(q.ck.length-1,Math.floor(fr*q.ck.length));txt=q.pref+' '+q.ck[k];anel=(fr*q.ck.length)%1}}
+    d.nds.forEach(function(n,j){n.classList.toggle('on',j<=ativo)});
+    d.tok.setAttribute('cx',x);d.tok.setAttribute('cy',y);
+    d.ring.setAttribute('cx',x);d.ring.setAttribute('cy',y);d.ring.setAttribute('r',10+anel*22);d.ring.style.opacity=anel?(1-anel)*.8:0;
+    d.ping.textContent=txt;
+  }
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){diags.forEach(function(d){if(d.el===e.target)d.vis=e.isIntersecting})});kick()},{threshold:.15}):null;
+  diags.forEach(function(d){if(io)io.observe(d.el);else d.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&diags.some(function(d){return d.vis&&d.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult);ult=now;var algum=false;
+    diags.forEach(function(d){if(!d.vis||!d.play)return;algum=true;d.t+=dt;if(d.t>=d.total){d.t=0}desenha(d,d.t)});
+    if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>
