@@ -1,7 +1,7 @@
 ---
 name: ciencia-ilustrada
 version: 1.0.0
-description: Pergunta de ciência ("Quanta água existe na Terra?") vira vídeo explicativo ILUSTRADO em vetor 2D, com mascote próprio (Pipo), zoom de escala com uma âncora reconhecível, números com fonte na tela, voz local e legenda, renderizado por código no HyperFrames (16:9 1920×1080 30 fps; 9:16 opcional). Tem portões de aprovação antes do render. Gatilho: "ciência ilustrada", "vídeo ilustrado de ciência", "explica com desenho e mascote", "vídeo de escala (do copo ao planeta)", "/ciencia-ilustrada".
+description: Pergunta de ciência ("Quanta água existe na Terra?") vira vídeo explicativo ILUSTRADO em vetor 2D, com mascote próprio (Pipo), zoom de escala com uma âncora reconhecível, números com fonte na tela, voz local e legenda, renderizado por código no HyperFrames (16:9 1920×1080 30 fps; 9:16 ainda não implementado). Tem portões de aprovação antes do render. Gatilho: "ciência ilustrada", "vídeo ilustrado de ciência", "explica com desenho e mascote", "vídeo de escala (do copo ao planeta)", "/ciencia-ilustrada".
 ---
 
 # ciencia-ilustrada
@@ -12,6 +12,15 @@ render e conferência. Nada aqui usa API paga nem IA de imagem/vídeo: o desenho
 
 Antes de desenhar, leia `ESTILO.md` (paleta, tipo, composição, animação e texto). Antes de escrever HTML do HyperFrames,
 leia as skills `hyperframes`, `hyperframes-core`, `hyperframes-cli` e `hyperframes-animation`.
+
+## Onde rodar os comandos
+
+Os comandos abaixo são relativos à pasta do kit. Com a skill instalada, rode a partir dela e aponte `--projeto` para a
+pasta do vídeo do usuário, por exemplo:
+`K=~/.claude/skills/ciencia-ilustrada; python3 $K/ferramentas/montar.py --projeto ~/videos/ceu-azul`
+(no Codex: `K=~/.codex/skills/ciencia-ilustrada`). O `preparar.py` copia `componentes/` para dentro da pasta do vídeo.
+
+Formato: **16:9 pronto**. 9:16 está no brief e no `ESTILO.md`, mas ainda não implementado na biblioteca: avise o usuário.
 
 ## O processo (portões obrigatórios: não pule nenhum 🧠)
 

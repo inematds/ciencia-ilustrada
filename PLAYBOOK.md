@@ -63,7 +63,7 @@ ciencia-ilustrada/
 
 ```bash
 mkdir -p exemplos/ceu-azul
-cp prompts/brief-exemplo.md /tmp/brief.md     # só para ler o modelo
+cp exemplos/agua/brief.yaml exemplos/ceu-azul/brief.yaml    # depois troque os campos (modelo comentado em prompts/brief-exemplo.md)
 ```
 
 No fim, a pasta do vídeo fica assim:
@@ -92,6 +92,7 @@ exemplos/ceu-azul/
 nucleo, por_que_importa, formato), `ancora`, `cta`.
 
 **roteiro.json** — blocos (= cenas) com frases. Cada frase: `id`, `texto` (o que a voz fala, número por extenso),
+`pausa_depois` (opcional: respiro maior depois dela, para a imagem acontecer),
 `tela` (o que a legenda mostra, número em algarismo), `destaques` (palavras em amarelo), `afirmacoes` (ids das fontes)
 e, se a frase já está escrita na tela, `"legenda": false`. Campos do topo: `id`, `voz`, `pausa`, `intervalo_blocos`,
 `atraso` (silêncio antes da 1ª fala), `cauda` (tempo depois da última), `dicionario` (como a voz deve ler uma palavra).

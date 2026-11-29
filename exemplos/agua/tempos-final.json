@@ -2,7 +2,7 @@
  "id": "agua",
  "atraso": 0.6,
  "cauda": 3.0,
- "fim": 58.01,
+ "fim": 56.9,
  "com_voz": true,
  "blocos": {
   "capa": [
@@ -15,23 +15,23 @@
   ],
   "cidade": [
    10.49,
-   17.518
+   16.403
   ],
   "oceanos": [
-   18.068,
-   24.038
+   16.953,
+   22.923
   ],
   "esfera": [
-   24.588,
-   37.688
+   23.473,
+   36.573
   ],
   "doce": [
-   38.238,
-   48.078
+   37.123,
+   46.963
   ],
   "fecho": [
-   48.628,
-   55.012
+   47.513,
+   53.897
   ]
  },
  "frases": {
@@ -49,51 +49,51 @@
   ],
   "casa1": [
    10.49,
-   14.518
+   12.46
   ],
   "cidade1": [
-   14.778,
-   17.338
+   13.663,
+   16.223
   ],
   "afaste": [
-   18.068,
-   18.788
+   16.953,
+   17.673
   ],
   "oceano1": [
-   19.218,
-   23.858
+   18.103,
+   22.743
   ],
   "junte": [
-   24.588,
-   31.548
+   23.473,
+   30.433
   ],
   "tamanho": [
-   31.978,
-   35.158
+   30.863,
+   34.043
   ],
   "soisso": [
-   35.588,
-   37.508
+   34.473,
+   36.393
   ],
   "doce1": [
-   38.238,
-   42.038
+   37.123,
+   40.923
   ],
   "doce2": [
-   42.468,
-   45.828
+   41.353,
+   44.713
   ],
   "doce3": [
-   46.258,
-   47.898
+   45.143,
+   46.783
   ],
   "fecho1": [
-   48.628,
-   50.748
+   47.513,
+   49.633
   ],
   "cta": [
-   51.112,
-   54.832
+   49.997,
+   53.717
   ]
  },
  "palavras": [
@@ -251,697 +251,697 @@
    "texto": "A",
    "frase": "casa1",
    "inicio": 10.49,
-   "fim": 10.59
+   "fim": 10.57
   },
   {
    "texto": "casa",
    "frase": "casa1",
-   "inicio": 10.59,
-   "fim": 10.87
+   "inicio": 10.57,
+   "fim": 10.93
   },
   {
    "texto": "puxa",
    "frase": "casa1",
-   "inicio": 10.87,
-   "fim": 11.35
+   "inicio": 10.93,
+   "fim": 11.47
   },
   {
    "texto": "da",
    "frase": "casa1",
-   "inicio": 11.35,
-   "fim": 11.49
+   "inicio": 11.47,
+   "fim": 11.59
   },
   {
    "texto": "caixa",
    "frase": "casa1",
-   "inicio": 11.49,
-   "fim": 11.87
+   "inicio": 11.59,
+   "fim": 11.97
   },
   {
    "texto": "d'água.",
    "frase": "casa1",
-   "inicio": 11.88,
-   "fim": 14.518
+   "inicio": 11.98,
+   "fim": 12.46
   },
   {
    "texto": "E",
    "frase": "cidade1",
-   "inicio": 14.778,
-   "fim": 14.878
+   "inicio": 13.663,
+   "fim": 13.763
   },
   {
    "texto": "a",
    "frase": "cidade1",
-   "inicio": 14.878,
-   "fim": 14.958
+   "inicio": 13.763,
+   "fim": 13.843
   },
   {
    "texto": "cidade",
    "frase": "cidade1",
-   "inicio": 14.958,
-   "fim": 15.358
+   "inicio": 13.843,
+   "fim": 14.243
   },
   {
    "texto": "puxa",
    "frase": "cidade1",
-   "inicio": 15.358,
-   "fim": 15.918
+   "inicio": 14.243,
+   "fim": 14.803
   },
   {
    "texto": "de",
    "frase": "cidade1",
-   "inicio": 15.918,
-   "fim": 16.098
+   "inicio": 14.803,
+   "fim": 14.983
   },
   {
    "texto": "rios",
    "frase": "cidade1",
-   "inicio": 16.098,
-   "fim": 16.498
+   "inicio": 14.983,
+   "fim": 15.383
   },
   {
    "texto": "e",
    "frase": "cidade1",
-   "inicio": 16.498,
-   "fim": 16.678
+   "inicio": 15.383,
+   "fim": 15.563
   },
   {
    "texto": "represas.",
    "frase": "cidade1",
-   "inicio": 16.678,
-   "fim": 17.338
+   "inicio": 15.563,
+   "fim": 16.223
   },
   {
    "texto": "Afaste",
    "frase": "afaste",
-   "inicio": 18.068,
-   "fim": 18.568
+   "inicio": 16.953,
+   "fim": 17.453
   },
   {
    "texto": "mais.",
    "frase": "afaste",
-   "inicio": 18.568,
-   "fim": 18.788
+   "inicio": 17.453,
+   "fim": 17.673
   },
   {
    "texto": "Os",
    "frase": "oceano1",
-   "inicio": 19.218,
-   "fim": 19.318
+   "inicio": 18.103,
+   "fim": 18.203
   },
   {
    "texto": "oceanos",
    "frase": "oceano1",
-   "inicio": 19.318,
-   "fim": 19.998
+   "inicio": 18.203,
+   "fim": 18.883
   },
   {
    "texto": "guardam",
    "frase": "oceano1",
-   "inicio": 19.998,
-   "fim": 20.478
+   "inicio": 18.883,
+   "fim": 19.363
   },
   {
    "texto": "cerca",
    "frase": "oceano1",
-   "inicio": 20.478,
-   "fim": 20.738
+   "inicio": 19.363,
+   "fim": 19.623
   },
   {
    "texto": "de",
    "frase": "oceano1",
-   "inicio": 20.738,
-   "fim": 20.938
+   "inicio": 19.623,
+   "fim": 19.823
   },
   {
    "texto": "noventa",
    "frase": "oceano1",
-   "inicio": 20.948,
-   "fim": 21.183
+   "inicio": 19.833,
+   "fim": 20.068
   },
   {
    "texto": "e",
    "frase": "oceano1",
-   "inicio": 21.203,
-   "fim": 21.437
+   "inicio": 20.088,
+   "fim": 20.322
   },
   {
    "texto": "seis",
    "frase": "oceano1",
-   "inicio": 21.457,
-   "fim": 21.691
+   "inicio": 20.342,
+   "fim": 20.576
   },
   {
    "texto": "e",
    "frase": "oceano1",
-   "inicio": 21.711,
-   "fim": 21.945
+   "inicio": 20.596,
+   "fim": 20.83
   },
   {
    "texto": "meio",
    "frase": "oceano1",
-   "inicio": 21.965,
-   "fim": 22.2
+   "inicio": 20.85,
+   "fim": 21.085
   },
   {
    "texto": "por",
    "frase": "oceano1",
-   "inicio": 22.22,
-   "fim": 22.454
+   "inicio": 21.105,
+   "fim": 21.339
   },
   {
    "texto": "cento",
    "frase": "oceano1",
-   "inicio": 22.474,
-   "fim": 22.708
+   "inicio": 21.359,
+   "fim": 21.593
   },
   {
    "texto": "de",
    "frase": "oceano1",
-   "inicio": 22.718,
-   "fim": 23.098
+   "inicio": 21.603,
+   "fim": 21.983
   },
   {
    "texto": "toda",
    "frase": "oceano1",
-   "inicio": 23.098,
-   "fim": 23.338
+   "inicio": 21.983,
+   "fim": 22.223
   },
   {
    "texto": "a",
    "frase": "oceano1",
-   "inicio": 23.338,
-   "fim": 23.518
+   "inicio": 22.223,
+   "fim": 22.403
   },
   {
    "texto": "água.",
    "frase": "oceano1",
-   "inicio": 23.518,
-   "fim": 23.858
+   "inicio": 22.403,
+   "fim": 22.743
   },
   {
    "texto": "Agora",
    "frase": "junte",
-   "inicio": 24.588,
-   "fim": 24.848
+   "inicio": 23.473,
+   "fim": 23.733
   },
   {
    "texto": "junte",
    "frase": "junte",
-   "inicio": 24.848,
-   "fim": 25.368
+   "inicio": 23.733,
+   "fim": 24.253
   },
   {
    "texto": "toda",
    "frase": "junte",
-   "inicio": 25.368,
-   "fim": 25.628
+   "inicio": 24.253,
+   "fim": 24.513
   },
   {
    "texto": "a",
    "frase": "junte",
-   "inicio": 25.628,
-   "fim": 25.808
+   "inicio": 24.513,
+   "fim": 24.693
   },
   {
    "texto": "água",
    "frase": "junte",
-   "inicio": 25.808,
-   "fim": 26.068
+   "inicio": 24.693,
+   "fim": 24.953
   },
   {
    "texto": "da",
    "frase": "junte",
-   "inicio": 26.068,
-   "fim": 26.208
+   "inicio": 24.953,
+   "fim": 25.093
   },
   {
    "texto": "Terra",
    "frase": "junte",
-   "inicio": 26.208,
-   "fim": 26.508
+   "inicio": 25.093,
+   "fim": 25.393
   },
   {
    "texto": "numa",
    "frase": "junte",
-   "inicio": 26.508,
-   "fim": 26.748
+   "inicio": 25.393,
+   "fim": 25.633
   },
   {
    "texto": "bola",
    "frase": "junte",
-   "inicio": 26.748,
-   "fim": 27.088
+   "inicio": 25.633,
+   "fim": 25.973
   },
   {
    "texto": "só:",
    "frase": "junte",
-   "inicio": 27.088,
-   "fim": 27.388
+   "inicio": 25.973,
+   "fim": 26.273
   },
   {
    "texto": "mar,",
    "frase": "junte",
-   "inicio": 27.568,
-   "fim": 28.248
+   "inicio": 26.453,
+   "fim": 27.133
   },
   {
    "texto": "gelo,",
    "frase": "junte",
-   "inicio": 28.428,
-   "fim": 29.168
+   "inicio": 27.313,
+   "fim": 28.053
   },
   {
    "texto": "rios,",
    "frase": "junte",
-   "inicio": 29.168,
-   "fim": 29.648
+   "inicio": 28.053,
+   "fim": 28.533
   },
   {
    "texto": "subsolo",
    "frase": "junte",
-   "inicio": 29.728,
-   "fim": 30.588
+   "inicio": 28.613,
+   "fim": 29.473
   },
   {
    "texto": "e",
    "frase": "junte",
-   "inicio": 30.588,
-   "fim": 30.848
+   "inicio": 29.473,
+   "fim": 29.733
   },
   {
    "texto": "o",
    "frase": "junte",
-   "inicio": 30.848,
-   "fim": 30.928
+   "inicio": 29.733,
+   "fim": 29.813
   },
   {
    "texto": "vapor",
    "frase": "junte",
-   "inicio": 30.908,
-   "fim": 31.128
+   "inicio": 29.793,
+   "fim": 30.013
   },
   {
    "texto": "do",
    "frase": "junte",
-   "inicio": 31.128,
-   "fim": 31.368
+   "inicio": 30.013,
+   "fim": 30.253
   },
   {
    "texto": "ar.",
    "frase": "junte",
-   "inicio": 31.368,
-   "fim": 31.548
+   "inicio": 30.253,
+   "fim": 30.433
   },
   {
    "texto": "Ela",
    "frase": "tamanho",
-   "inicio": 31.978,
-   "fim": 32.178
+   "inicio": 30.863,
+   "fim": 31.063
   },
   {
    "texto": "teria",
    "frase": "tamanho",
-   "inicio": 32.178,
-   "fim": 32.458
+   "inicio": 31.063,
+   "fim": 31.343
   },
   {
    "texto": "uns",
    "frase": "tamanho",
-   "inicio": 32.458,
-   "fim": 32.718
+   "inicio": 31.343,
+   "fim": 31.603
   },
   {
    "texto": "mil",
    "frase": "tamanho",
-   "inicio": 32.728,
-   "fim": 33.008
+   "inicio": 31.613,
+   "fim": 31.893
   },
   {
    "texto": "trezentos",
    "frase": "tamanho",
-   "inicio": 33.028,
-   "fim": 33.308
+   "inicio": 31.913,
+   "fim": 32.193
   },
   {
    "texto": "e",
    "frase": "tamanho",
-   "inicio": 33.328,
-   "fim": 33.608
+   "inicio": 32.213,
+   "fim": 32.493
   },
   {
    "texto": "oitenta",
    "frase": "tamanho",
-   "inicio": 33.628,
-   "fim": 33.908
+   "inicio": 32.513,
+   "fim": 32.793
   },
   {
    "texto": "e",
    "frase": "tamanho",
-   "inicio": 33.928,
-   "fim": 34.208
+   "inicio": 32.813,
+   "fim": 33.093
   },
   {
    "texto": "cinco",
    "frase": "tamanho",
-   "inicio": 34.228,
-   "fim": 34.508
+   "inicio": 33.113,
+   "fim": 33.393
   },
   {
    "texto": "quilômetros.",
    "frase": "tamanho",
-   "inicio": 34.518,
-   "fim": 35.158
+   "inicio": 33.403,
+   "fim": 34.043
   },
   {
    "texto": "Ao",
    "frase": "soisso",
-   "inicio": 35.588,
-   "fim": 35.728
+   "inicio": 34.473,
+   "fim": 34.613
   },
   {
    "texto": "lado",
    "frase": "soisso",
-   "inicio": 35.728,
-   "fim": 36.048
+   "inicio": 34.613,
+   "fim": 34.933
   },
   {
    "texto": "do",
    "frase": "soisso",
-   "inicio": 36.048,
-   "fim": 36.168
+   "inicio": 34.933,
+   "fim": 35.053
   },
   {
    "texto": "planeta,",
    "frase": "soisso",
-   "inicio": 36.168,
-   "fim": 36.488
+   "inicio": 35.053,
+   "fim": 35.373
   },
   {
    "texto": "é",
    "frase": "soisso",
-   "inicio": 36.488,
-   "fim": 36.988
+   "inicio": 35.373,
+   "fim": 35.873
   },
   {
    "texto": "só",
    "frase": "soisso",
-   "inicio": 36.988,
-   "fim": 37.208
+   "inicio": 35.873,
+   "fim": 36.093
   },
   {
    "texto": "isso.",
    "frase": "soisso",
-   "inicio": 37.208,
-   "fim": 37.508
+   "inicio": 36.093,
+   "fim": 36.393
   },
   {
    "texto": "E",
    "frase": "doce1",
-   "inicio": 38.238,
-   "fim": 38.358
+   "inicio": 37.123,
+   "fim": 37.243
   },
   {
    "texto": "a",
    "frase": "doce1",
-   "inicio": 38.358,
-   "fim": 38.438
+   "inicio": 37.243,
+   "fim": 37.323
   },
   {
    "texto": "água",
    "frase": "doce1",
-   "inicio": 38.438,
-   "fim": 38.758
+   "inicio": 37.323,
+   "fim": 37.643
   },
   {
    "texto": "doce",
    "frase": "doce1",
-   "inicio": 38.758,
-   "fim": 39.258
+   "inicio": 37.643,
+   "fim": 38.143
   },
   {
    "texto": "e",
    "frase": "doce1",
-   "inicio": 39.258,
-   "fim": 39.338
+   "inicio": 38.143,
+   "fim": 38.223
   },
   {
    "texto": "líquida,",
    "frase": "doce1",
-   "inicio": 39.278,
-   "fim": 39.798
+   "inicio": 38.163,
+   "fim": 38.683
   },
   {
    "texto": "de",
    "frase": "doce1",
-   "inicio": 39.798,
-   "fim": 40.098
+   "inicio": 38.683,
+   "fim": 38.983
   },
   {
    "texto": "rios,",
    "frase": "doce1",
-   "inicio": 40.098,
-   "fim": 40.598
+   "inicio": 38.983,
+   "fim": 39.483
   },
   {
    "texto": "lagos",
    "frase": "doce1",
-   "inicio": 40.618,
-   "fim": 41.298
+   "inicio": 39.503,
+   "fim": 40.183
   },
   {
    "texto": "e",
    "frase": "doce1",
-   "inicio": 41.298,
-   "fim": 41.418
+   "inicio": 40.183,
+   "fim": 40.303
   },
   {
    "texto": "do",
    "frase": "doce1",
-   "inicio": 41.418,
-   "fim": 41.538
+   "inicio": 40.303,
+   "fim": 40.423
   },
   {
    "texto": "subsolo?",
    "frase": "doce1",
-   "inicio": 41.538,
-   "fim": 42.038
+   "inicio": 40.423,
+   "fim": 40.923
   },
   {
    "texto": "Cabe",
    "frase": "doce2",
-   "inicio": 42.468,
-   "fim": 42.788
+   "inicio": 41.353,
+   "fim": 41.673
   },
   {
    "texto": "numa",
    "frase": "doce2",
-   "inicio": 42.788,
-   "fim": 42.988
+   "inicio": 41.673,
+   "fim": 41.873
   },
   {
    "texto": "bolinha",
    "frase": "doce2",
-   "inicio": 42.988,
-   "fim": 43.568
+   "inicio": 41.873,
+   "fim": 42.453
   },
   {
    "texto": "de",
    "frase": "doce2",
-   "inicio": 43.568,
-   "fim": 43.708
+   "inicio": 42.453,
+   "fim": 42.593
   },
   {
    "texto": "uns",
    "frase": "doce2",
-   "inicio": 43.708,
-   "fim": 43.828
+   "inicio": 42.593,
+   "fim": 42.713
   },
   {
    "texto": "duzentos",
    "frase": "doce2",
-   "inicio": 43.838,
-   "fim": 44.086
+   "inicio": 42.723,
+   "fim": 42.971
   },
   {
    "texto": "e",
    "frase": "doce2",
-   "inicio": 44.106,
-   "fim": 44.354
+   "inicio": 42.991,
+   "fim": 43.239
   },
   {
    "texto": "setenta",
    "frase": "doce2",
-   "inicio": 44.374,
-   "fim": 44.622
+   "inicio": 43.259,
+   "fim": 43.507
   },
   {
    "texto": "e",
    "frase": "doce2",
-   "inicio": 44.642,
-   "fim": 44.89
+   "inicio": 43.527,
+   "fim": 43.775
   },
   {
    "texto": "três",
    "frase": "doce2",
-   "inicio": 44.91,
-   "fim": 45.158
+   "inicio": 43.795,
+   "fim": 44.043
   },
   {
    "texto": "quilômetros.",
    "frase": "doce2",
-   "inicio": 45.168,
-   "fim": 45.828
+   "inicio": 44.053,
+   "fim": 44.713
   },
   {
    "texto": "Menos",
    "frase": "doce3",
-   "inicio": 46.258,
-   "fim": 46.738
+   "inicio": 45.143,
+   "fim": 45.623
   },
   {
    "texto": "de",
    "frase": "doce3",
-   "inicio": 46.738,
-   "fim": 46.838
+   "inicio": 45.623,
+   "fim": 45.723
   },
   {
    "texto": "um",
    "frase": "doce3",
-   "inicio": 46.848,
-   "fim": 46.982
+   "inicio": 45.733,
+   "fim": 45.867
   },
   {
    "texto": "por",
    "frase": "doce3",
-   "inicio": 47.002,
-   "fim": 47.135
+   "inicio": 45.887,
+   "fim": 46.02
   },
   {
    "texto": "cento",
    "frase": "doce3",
-   "inicio": 47.155,
-   "fim": 47.288
+   "inicio": 46.04,
+   "fim": 46.173
   },
   {
    "texto": "do",
    "frase": "doce3",
-   "inicio": 47.298,
-   "fim": 47.618
+   "inicio": 46.183,
+   "fim": 46.503
   },
   {
    "texto": "total.",
    "frase": "doce3",
-   "inicio": 47.618,
-   "fim": 47.898
+   "inicio": 46.503,
+   "fim": 46.783
   },
   {
    "texto": "É",
    "frase": "fecho1",
-   "inicio": 48.628,
-   "fim": 48.728
+   "inicio": 47.513,
+   "fim": 47.613
   },
   {
    "texto": "dela",
    "frase": "fecho1",
-   "inicio": 48.728,
-   "fim": 48.988
+   "inicio": 47.613,
+   "fim": 47.873
   },
   {
    "texto": "que",
    "frase": "fecho1",
-   "inicio": 48.988,
-   "fim": 49.128
+   "inicio": 47.873,
+   "fim": 48.013
   },
   {
    "texto": "sai",
    "frase": "fecho1",
-   "inicio": 49.128,
-   "fim": 49.428
+   "inicio": 48.013,
+   "fim": 48.313
   },
   {
    "texto": "a",
    "frase": "fecho1",
-   "inicio": 49.428,
-   "fim": 49.628
+   "inicio": 48.313,
+   "fim": 48.513
   },
   {
    "texto": "água",
    "frase": "fecho1",
-   "inicio": 49.628,
-   "fim": 49.908
+   "inicio": 48.513,
+   "fim": 48.793
   },
   {
    "texto": "do",
    "frase": "fecho1",
-   "inicio": 49.908,
-   "fim": 50.088
+   "inicio": 48.793,
+   "fim": 48.973
   },
   {
    "texto": "seu",
    "frase": "fecho1",
-   "inicio": 50.088,
-   "fim": 50.228
+   "inicio": 48.973,
+   "fim": 49.113
   },
   {
    "texto": "copo.",
    "frase": "fecho1",
-   "inicio": 50.228,
-   "fim": 50.748
+   "inicio": 49.113,
+   "fim": 49.633
   },
   {
    "texto": "Faça",
    "frase": "cta",
-   "inicio": 51.112,
-   "fim": 51.5
+   "inicio": 49.997,
+   "fim": 50.385
   },
   {
    "texto": "vídeos",
    "frase": "cta",
-   "inicio": 51.5,
-   "fim": 52.042
+   "inicio": 50.385,
+   "fim": 50.927
   },
   {
    "texto": "assim",
    "frase": "cta",
-   "inicio": 52.042,
-   "fim": 52.507
+   "inicio": 50.927,
+   "fim": 51.392
   },
   {
    "texto": "com",
    "frase": "cta",
-   "inicio": 52.507,
-   "fim": 52.818
+   "inicio": 51.392,
+   "fim": 51.702
   },
   {
    "texto": "o",
    "frase": "cta",
-   "inicio": 52.818,
-   "fim": 52.973
+   "inicio": 51.702,
+   "fim": 51.857
   },
   {
    "texto": "kit",
    "frase": "cta",
-   "inicio": 52.973,
-   "fim": 53.283
+   "inicio": 51.857,
+   "fim": 52.167
   },
   {
    "texto": "grátis",
    "frase": "cta",
-   "inicio": 53.283,
-   "fim": 53.825
+   "inicio": 52.167,
+   "fim": 52.71
   },
   {
    "texto": "no",
    "frase": "cta",
-   "inicio": 53.825,
-   "fim": 54.058
+   "inicio": 52.71,
+   "fim": 52.942
   },
   {
    "texto": "inema.club.",
    "frase": "cta",
-   "inicio": 54.058,
-   "fim": 54.833
+   "inicio": 52.942,
+   "fim": 53.717
   }
  ],
  "legenda": [
@@ -992,7 +992,7 @@
   },
   {
    "de": 10.43,
-   "ate": 14.698,
+   "ate": 12.66,
    "texto": "A casa puxa da caixa d'água.",
    "frase": "casa1",
    "destaques": [
@@ -1000,8 +1000,8 @@
    ]
   },
   {
-   "de": 14.718,
-   "ate": 15.858,
+   "de": 13.603,
+   "ate": 14.743,
    "texto": "E a cidade puxa",
    "frase": "cidade1",
    "destaques": [
@@ -1009,8 +1009,8 @@
    ]
   },
   {
-   "de": 15.858,
-   "ate": 17.538,
+   "de": 14.743,
+   "ate": 16.423,
    "texto": "de rios e represas.",
    "frase": "cidade1",
    "destaques": [
@@ -1018,15 +1018,15 @@
    ]
   },
   {
-   "de": 18.008,
-   "ate": 18.988,
+   "de": 16.893,
+   "ate": 17.873,
    "texto": "Afaste mais.",
    "frase": "afaste",
    "destaques": []
   },
   {
-   "de": 19.158,
-   "ate": 21.626,
+   "de": 18.043,
+   "ate": 20.511,
    "texto": "Os oceanos guardam cerca",
    "frase": "oceano1",
    "destaques": [
@@ -1034,8 +1034,8 @@
    ]
   },
   {
-   "de": 21.626,
-   "ate": 24.058,
+   "de": 20.511,
+   "ate": 22.943,
    "texto": "de 96,5% de toda a água.",
    "frase": "oceano1",
    "destaques": [
@@ -1043,8 +1043,8 @@
    ]
   },
   {
-   "de": 24.528,
-   "ate": 26.008,
+   "de": 23.413,
+   "ate": 24.893,
    "texto": "Agora junte toda a água",
    "frase": "junte",
    "destaques": [
@@ -1052,8 +1052,8 @@
    ]
   },
   {
-   "de": 26.008,
-   "ate": 27.508,
+   "de": 24.893,
+   "ate": 26.393,
    "texto": "da Terra numa bola só:",
    "frase": "junte",
    "destaques": [
@@ -1061,8 +1061,8 @@
    ]
   },
   {
-   "de": 27.508,
-   "ate": 29.668,
+   "de": 26.393,
+   "ate": 28.553,
    "texto": "mar, gelo, rios,",
    "frase": "junte",
    "destaques": [
@@ -1070,8 +1070,8 @@
    ]
   },
   {
-   "de": 29.668,
-   "ate": 31.748,
+   "de": 28.553,
+   "ate": 30.633,
    "texto": "subsolo e o vapor do ar.",
    "frase": "junte",
    "destaques": [
@@ -1079,8 +1079,8 @@
    ]
   },
   {
-   "de": 31.918,
-   "ate": 35.358,
+   "de": 30.803,
+   "ate": 34.243,
    "texto": "Ela teria uns 1.385 km.",
    "frase": "tamanho",
    "destaques": [
@@ -1088,8 +1088,8 @@
    ]
   },
   {
-   "de": 35.528,
-   "ate": 37.708,
+   "de": 34.413,
+   "ate": 36.593,
    "texto": "Ao lado do planeta, é só isso.",
    "frase": "soisso",
    "destaques": [
@@ -1097,8 +1097,8 @@
    ]
   },
   {
-   "de": 38.178,
-   "ate": 39.738,
+   "de": 37.063,
+   "ate": 38.623,
    "texto": "E a água doce e líquida,",
    "frase": "doce1",
    "destaques": [
@@ -1106,8 +1106,8 @@
    ]
   },
   {
-   "de": 39.738,
-   "ate": 42.238,
+   "de": 38.623,
+   "ate": 41.123,
    "texto": "de rios, lagos e do subsolo?",
    "frase": "doce1",
    "destaques": [
@@ -1115,8 +1115,8 @@
    ]
   },
   {
-   "de": 42.408,
-   "ate": 46.028,
+   "de": 41.293,
+   "ate": 44.913,
    "texto": "Cabe numa bolinha de uns 273 km.",
    "frase": "doce2",
    "destaques": [
@@ -1124,8 +1124,8 @@
    ]
   },
   {
-   "de": 46.198,
-   "ate": 48.098,
+   "de": 45.083,
+   "ate": 46.983,
    "texto": "Menos de 1% do total.",
    "frase": "doce3",
    "destaques": [
@@ -1133,8 +1133,8 @@
    ]
   },
   {
-   "de": 48.568,
-   "ate": 49.368,
+   "de": 47.453,
+   "ate": 48.253,
    "texto": "É dela que sai",
    "frase": "fecho1",
    "destaques": [
@@ -1142,8 +1142,8 @@
    ]
   },
   {
-   "de": 49.368,
-   "ate": 50.948,
+   "de": 48.253,
+   "ate": 49.833,
    "texto": "a água do seu copo.",
    "frase": "fecho1",
    "destaques": [
@@ -1151,8 +1151,8 @@
    ]
   },
   {
-   "de": 51.052,
-   "ate": 53.223,
+   "de": 49.937,
+   "ate": 52.107,
    "texto": "Faça vídeos assim com o kit",
    "frase": "cta",
    "destaques": [
@@ -1160,8 +1160,8 @@
    ]
   },
   {
-   "de": 53.223,
-   "ate": 55.033,
+   "de": 52.107,
+   "ate": 53.917,
    "texto": "grátis no inema.club.",
    "frase": "cta",
    "destaques": [

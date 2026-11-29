@@ -4,7 +4,7 @@
  "itens": {
   "duracao": {
    "ok": true,
-   "detalhe": "58.010 s (esperado 58.010 s ± 0,1)"
+   "detalhe": "56.900 s (esperado 56.900 s ± 0,1)"
   },
   "resolucao": {
    "ok": true,
@@ -12,15 +12,15 @@
   },
   "fps": {
    "ok": true,
-   "detalhe": "30.000 fps, 1740 quadros (esperado 30 fps, 1740 quadros)"
+   "detalhe": "30.000 fps, 1707 quadros (esperado 30 fps, 1707 quadros)"
   },
   "audio": {
    "ok": true,
-   "detalhe": "faixa de áudio presente; -13.9 LUFS"
+   "detalhe": "faixa de áudio presente; -14.0 LUFS"
   },
   "loudness": {
    "ok": true,
-   "detalhe": "-13.9 LUFS (alvo −14 ± 1,5), pico real -1.3 dBTP (≤ −1,0)"
+   "detalhe": "-14.0 LUFS (alvo −14 ± 1,5), pico real -1.4 dBTP (≤ −1,0)"
   },
   "assets": {
    "ok": true,

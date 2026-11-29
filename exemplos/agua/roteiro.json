@@ -16,7 +16,7 @@
       {"id": "copo1", "texto": "Comece pelo seu copo. Ele vem da torneira de casa.", "tela": "Comece pelo seu copo. Ele vem da torneira de casa.", "destaques": ["copo"]}
     ]},
     {"id": "cidade", "cena": "cidade", "frases": [
-      {"id": "casa1", "texto": "A casa puxa da caixa d'água.", "tela": "A casa puxa da caixa d'água.", "destaques": ["caixa"]},
+      {"id": "casa1", "texto": "A casa puxa da caixa d'água.", "tela": "A casa puxa da caixa d'água.", "destaques": ["caixa"], "pausa_depois": 1.1},
       {"id": "cidade1", "texto": "E a cidade puxa de rios e represas.", "tela": "E a cidade puxa de rios e represas.", "destaques": ["rios"]}
     ]},
     {"id": "oceanos", "cena": "oceanos", "frases": [

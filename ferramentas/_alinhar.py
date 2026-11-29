@@ -62,7 +62,9 @@ with open("/tmp/explicavideos-whisper.lock", "w") as lock:
             if times[i]: continue
             lo = max([k for k in known if k < i], default=None); hi = min([k for k in known if k > i], default=None)
             t0 = times[lo][1] if lo is not None else 0.0
-            t1 = times[hi][0] if hi is not None else dur
+            # palavra do fim sem par no Whisper (ex.: ele ouviu "d 'água" para "d'água"): não esticar até o fim do arquivo,
+            # senão a respiração/ruído que o TTS deixa no fim vira 2 s de silêncio no vídeo
+            t1 = times[hi][0] if hi is not None else min(dur, t0 + 0.45 * (len(want) - (lo if lo is not None else -1) - 1) + 0.05)
             n0 = lo if lo is not None else -1; n1 = hi if hi is not None else len(want)
             step = (t1 - t0) / max(1, n1 - n0 - 1)
             times[i] = [t0 + step * (i - n0 - 1) + 0.01, t0 + step * (i - n0) - 0.01]

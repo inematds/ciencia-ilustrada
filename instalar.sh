@@ -11,10 +11,10 @@ copiar() {  # copia o kit sem .git, renders, áudio intermediário e caches
   mkdir -p "$para"
   if command -v rsync >/dev/null; then
     rsync -a --delete --exclude '.git' --exclude '.hyperframes' --exclude '.render' --exclude 'node_modules' \
-      --exclude '__pycache__' --exclude '*.wav' --exclude 'cache/' "$de/" "$para/"
+      --exclude '__pycache__' --exclude 'voz.wav' --exclude 'cache/' "$de/" "$para/"
   else
     (cd "$de" && tar --exclude .git --exclude .hyperframes --exclude .render --exclude node_modules \
-      --exclude __pycache__ --exclude '*.wav' --exclude cache -cf - .) | (cd "$para" && tar -xf -)
+      --exclude __pycache__ --exclude voz.wav --exclude cache -cf - .) | (cd "$para" && tar -xf -)
   fi
 }
 

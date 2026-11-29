@@ -7,7 +7,7 @@ Uso:
 Saídas:
   DIR/js/tempos.js         window.TEMPOS = {fim, atraso, blocos:{id:[ini,fim]}, frases:{...}, palavras:[...], legenda:[...]}
   DIR/tempos-final.json    o mesmo, para as ferramentas (mezcla, render, conferir, folha)
-  DIR/index.html           a duração do root (data-duration) passa a ser o 'fim' (se o arquivo existir)
+  DIR/index.html           a duração do root e da trilha <audio> (data-duration) passa a ser o 'fim' (se existir)
 
 Legenda: até 7 palavras / 32 letras por vez, cortes equilibrados (pontuação, nunca depois de 'a', 'de', 'que'),
 de preferência >= 1,1 s na tela, presa à palavra falada.
@@ -134,6 +134,8 @@ def main():
     if idx.exists():
         h = idx.read_text()
         h2 = re.sub(r'(data-composition-id="main"[^>]*?data-duration=")([^"]*)(")', rf"\g<1>{d['fim']}\g<3>", h, count=1)
+        # a trilha (<audio>) dura o vídeo inteiro
+        h2 = re.sub(r'(<audio\b[^>]*?data-duration=")([^"]*)(")', rf"\g<1>{d['fim']}\g<3>", h2)
         if h2 != h:
             idx.write_text(h2)
     print(f"{rot['id']}: fim {d['fim']} s · {len(d['frases'])} frases · {len(d['legenda'])} grupos de legenda → js/tempos.js")

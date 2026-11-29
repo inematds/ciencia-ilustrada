@@ -16,7 +16,7 @@
 </style>
 </head>
 <body>
-<div id="root" data-composition-id="main" data-start="0" data-duration="58.01" data-width="1920" data-height="1080">
+<div id="root" data-composition-id="main" data-start="0" data-duration="56.9" data-width="1920" data-height="1080">
 
   <!-- ═════════ ARTE 1: o mundo da escala (copo → casa → cidade → planeta), uma câmera que só se afasta ═════════ -->
   <div id="arte-mundo" class="cena">
@@ -227,7 +227,7 @@
     <div id="leg"></div>
   </div>
 
-  <audio id="trilha" src="audio/final.wav" data-start="0" data-duration="58.01" data-track-index="9"></audio>
+  <audio id="trilha" src="audio/final.wav" data-start="0" data-duration="56.9" data-track-index="9"></audio>
 </div>
 
 <script src="js/tempos.js"></script>
@@ -269,7 +269,7 @@ CI.camera(tl, '#cam', [
 CI.mostrar(tl, '#selo-cidade', 'casa1-0.3', 'afaste-0.2');
 // a caixa d'água manda água pelo cano quando a fala diz "caixa"
 tl.to('#cano-casa-agua', { strokeDashoffset: 0, duration: 1.0, ease: 'power1.inOut' }, Q('casa1@caixa'));
-CI.mostrar(tl, '#r-caixa', 'casa1@caixa', 'cidade1-0.2'); CI.mostrar(tl, '#g-caixa', 'casa1@caixa', 'cidade1-0.2');
+CI.mostrar(tl, '#r-caixa', 'casa1@caixa', 'cidade1+0.05'); CI.mostrar(tl, '#g-caixa', 'casa1@caixa', 'cidade1+0.05');
 tl.to('#n1-fundo', { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, Q('cidade1+0.3'));
 // o rio corre até a cidade quando a fala diz "rios"
 tl.fromTo('#rio-corrente', { strokeDashoffset: 0 }, { strokeDashoffset: -440, duration: 3.0, ease: 'none', immediateRender: false }, Q('cidade1@rios-0.3'));

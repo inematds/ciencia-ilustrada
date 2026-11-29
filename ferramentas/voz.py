@@ -9,7 +9,7 @@ roteiro.json:
   {"id": "lancamento", "pausa": 0.2, "intervalo_blocos": 0.6,
    "voz": "nei",                                   (opcional: nome em VC_VOZES ou caminho .wav)
    "dicionario": [["INEMA", "inema"]],             (opcional: tela → fala)
-   "blocos": [{"id": "abertura", "frases": [{"id": "hook", "texto": "..."}]}]}
+   "blocos": [{"id": "abertura", "frases": [{"id": "hook", "texto": "...", "pausa_depois": 1.0}]}]}
 
 Como funciona:
   1. Cada frase vira uma fala no Chatterbox (inemavox, GPU) com a voz clonada (padrão: nei).
@@ -187,8 +187,9 @@ def main():
             lista.append(silencio(intervalo)); t += intervalo
         b0 = t
         for j, f in enumerate(b["frases"]):
-            if j:
-                lista.append(silencio(pausa)); t += pausa
+            if j:  # "pausa_depois" na frase anterior = respiro maior (tempo para a imagem acontecer)
+                pp = b["frases"][j - 1].get("pausa_depois", pausa)
+                lista.append(silencio(pp)); t += pp
             d = json.loads(arq(f).read_text())
             # corta a frase entre a 1ª e a última palavra ouvida: o Chatterbox às vezes deixa respiração ou
             # ruído de 1–3 s no fim, que viraria buraco entre as frases

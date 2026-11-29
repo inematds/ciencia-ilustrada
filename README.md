@@ -12,7 +12,7 @@ aprova o roteiro, aprova o visual e recebe o MP4 conferido.
 mascote**, escala com âncora e **portões de aprovação** antes do render caro.
 
 Veja o exemplo pronto: [`exemplos/agua/final/video-final.mp4`](exemplos/agua/final/video-final.mp4)
-(58 s, 1920×1080, voz + legenda + música) e a [folha de contato](exemplos/agua/final/folha-final.jpg).
+(57 s, 1920×1080, 3,4 MB, voz + legenda + música) e a [folha de contato](exemplos/agua/final/folha-final.jpg).
 
 ![folha de contato do exemplo](exemplos/agua/final/folha-final.jpg)
 
@@ -61,6 +61,12 @@ Manual da pasta vazia ao vídeo pronto: **[PLAYBOOK.md](PLAYBOOK.md)**.
 bash testar.sh          # = python3 -m unittest discover -s tests -v
 ```
 59 testes, sem render e sem GPU (~5 s). Os do `checar-leitura` precisam do Playwright com Chromium; sem ele, são pulados.
+
+## O que ainda não está pronto
+
+- **Vertical 9:16**: o brief aceita `formato: "9:16"` e o `ESTILO.md` descreve o layout, mas a biblioteca e o exemplo
+  são 16:9 (posições em px para 1920×1080). Ainda não implementado nem testado.
+- Vídeo só com legenda (`montar.py --sem-voz`): o relógio e a legenda têm teste; um vídeo inteiro sem voz ainda não foi renderizado.
 
 ## Requisitos
 

@@ -4,10 +4,11 @@
 node_modules/
 __pycache__/
 .pytest_cache/
-# áudio intermediário (a voz e a mistura saem de novo com voz.py e mezcla.py; o vídeo final já leva o som)
+# áudio intermediário (sai de novo com voz.py e mezcla.py). O audio/final.wav do exemplo FICA no git:
+# o index.html usa ele, e assim um clone novo já faz preview e render sem a voz local.
 exemplos/*/voz/*/cache/
 exemplos/*/voz/*/voz.wav
-exemplos/*/audio/*.wav
+exemplos/*/audio/mistura-*.wav
 # MP4 grande nunca entra no git (o vídeo final é comprimido para até 20 MB pelo render.py)
 exemplos/*/.render/
 *.mov
