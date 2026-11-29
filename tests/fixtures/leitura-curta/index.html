@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><title>teste: rótulo curto</title>
+<style>body{margin:0} .r{position:absolute;left:200px;top:200px;font:48px sans-serif;opacity:0}</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="3">
+  <div class="r" id="curto">pisca</div>
+</div>
+<script>
+// timeline mínimo (sem GSAP): "pisca" fica só 0,5 s na tela → o checar-leitura tem de dizer RUIM
+window.__timelines = window.__timelines || {};
+window.__timelines.main = { seek(t) { document.getElementById('curto').style.opacity = (t >= 1 && t < 1.5) ? 1 : 0; } };
+</script>
+</body></html>

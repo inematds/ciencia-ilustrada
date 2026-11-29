@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="UTF-8"><title>teste: rótulo com tempo</title>
+<style>body{margin:0} .r{position:absolute;left:200px;top:200px;font:48px sans-serif;opacity:0}</style></head>
+<body>
+<div id="root" data-composition-id="main" data-width="1920" data-height="1080" data-duration="4">
+  <div class="r" id="longo">tempo de sobra</div>
+</div>
+<script>
+// "tempo de sobra" fica 3 s na tela (precisa de 1,9 s) → passa
+window.__timelines = window.__timelines || {};
+window.__timelines.main = { seek(t) { document.getElementById('longo').style.opacity = (t >= 0.5 && t < 3.5) ? 1 : 0; } };
+</script>
+</body></html>
