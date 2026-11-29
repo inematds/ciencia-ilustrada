@@ -1,0 +1,35 @@
+# Registro dos portões — exemplo "agua"
+
+Neste exemplo não havia uma pessoa nos portões: quem construiu o kit julgou cada portão olhando os arquivos
+(as imagens foram abertas e vistas, não só geradas) e registrou a decisão aqui, com data.
+
+## Portão 1 — roteiro + storyboard (29/11/2026)
+- Arquivos: `roteiro.json` (7 blocos, 16 frases, ~130 palavras), `storyboard.md` (7 cenas).
+- Conferido: a 1ª frase é a pergunta do título (formato `pergunta` do bloco CHAMADA); sem "Imagine…/Neste vídeo…";
+  todo número da fala tem algarismo no campo `tela` e um id de afirmação; CTA "grátis no inema.club", sem pedir comentário;
+  a câmera só se afasta (copo → casa → cidade → planeta → esfera), sem aproximar a mesma imagem.
+- Ajuste antes de aprovar: a capa e a cena do copo passaram a ter o MESMO enquadramento (antes a cena do copo seria um
+  close, o que exigiria aproximar a câmera depois da capa).
+- Decisão: **APROVADO**.
+
+## Portão 2 — afirmações e fontes (29/11/2026)
+- `python3 ferramentas/validar_afirmacoes.py exemplos/agua` → "afirmações OK: todo número da tela tem fonte".
+- Os números vieram da página da USGS lida em 29/11/2026 (1.386 milhões de km³, esfera de 1.385 km, 96,5% nos oceanos)
+  e da ficha da NASA (raio médio 6.371,0 km). A esfera de água doce e líquida (273 km) e o "menos de 1%" são CÁLCULO
+  sobre a tabela da USGS, com a conta escrita. Nenhum número nas cenas copo/casa/cidade.
+- Decisão: **APROVADO**.
+
+## Portão 3 — três quadros de estilo + amostra animada (29/11/2026)
+- Quadros: `estilo/quadro-1.png` (capa, 2 s), `estilo/quadro-2.png` (casa, 12,5 s), `estilo/quadro-3.png` (esfera em escala, 36,8 s).
+  Amostra: `amostra.mp4` (24,4–34,4 s, a cena em que a água sai do planeta e vira a esfera).
+- Primeira rodada (prévia, não guardada) REPROVADA em 4 pontos, corrigidos um a um:
+  1. o rótulo "Terra: 12.742 km" encostava no selo de escala → selo encurtado para "em escala" e rótulo movido;
+  2. o cartão do CTA passava da área de ação (90%) à direita → movido para x = 1060;
+  3. a legenda repetia o título no quadro 0 → frase "abre" com `"legenda": false`;
+  4. um anel de sombra no planeta parecia uma faixa → retirado.
+- Celular (`estilo/celular-400px.png`, os 3 quadros reduzidos a 400 px): título, legenda e rótulos principais legíveis;
+  selo, fonte e a 2ª linha dos rótulos ficavam pequenos demais → subiram para 34 / 32 / 38 px no `tokens.css`/`base.css`.
+- Amostra olhada quadro a quadro (1 por segundo): as gotas saem ANTES do mar secar e da esfera crescer (causa → consequência),
+  a esfera para no tamanho em escala, sem quique.
+- `checar-leitura.mjs`: achou "represa" 1,4 s (precisa 1,5 s) → segurada até `afaste+0.5`; depois 28 textos, 0 curtos.
+- Decisão: **APROVADO** para o render completo.

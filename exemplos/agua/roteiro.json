@@ -1,0 +1,41 @@
+{
+  "id": "agua",
+  "idioma": "pt",
+  "voz": "nei",
+  "pausa": 0.25,
+  "intervalo_blocos": 0.55,
+  "atraso": 0.6,
+  "cauda": 3.0,
+  "dicionario": [["inema.club", "inema clube"]],
+  "blocos": [
+    {"id": "capa", "cena": "capa", "frases": [
+      {"id": "abre", "texto": "Quanta água existe na Terra?", "tela": "Quanta água existe na Terra?", "destaques": ["água"], "legenda": false},
+      {"id": "promessa", "texto": "Muita. Mas a parte que você bebe cabe numa bolinha.", "tela": "Muita. Mas a parte que você bebe cabe numa bolinha.", "destaques": ["bolinha"]}
+    ]},
+    {"id": "copo", "cena": "copo", "frases": [
+      {"id": "copo1", "texto": "Comece pelo seu copo. Ele vem da torneira de casa.", "tela": "Comece pelo seu copo. Ele vem da torneira de casa.", "destaques": ["copo"]}
+    ]},
+    {"id": "cidade", "cena": "cidade", "frases": [
+      {"id": "casa1", "texto": "A casa puxa da caixa d'água.", "tela": "A casa puxa da caixa d'água.", "destaques": ["caixa"]},
+      {"id": "cidade1", "texto": "E a cidade puxa de rios e represas.", "tela": "E a cidade puxa de rios e represas.", "destaques": ["rios"]}
+    ]},
+    {"id": "oceanos", "cena": "oceanos", "frases": [
+      {"id": "afaste", "texto": "Afaste mais.", "tela": "Afaste mais."},
+      {"id": "oceano1", "texto": "Os oceanos guardam cerca de noventa e seis e meio por cento de toda a água.", "tela": "Os oceanos guardam cerca de 96,5% de toda a água.", "destaques": ["96,5%"], "afirmacoes": ["A1"]}
+    ]},
+    {"id": "esfera", "cena": "esfera", "frases": [
+      {"id": "junte", "texto": "Agora junte toda a água da Terra numa bola só: mar, gelo, rios, subsolo e o vapor do ar.", "tela": "Agora junte toda a água da Terra numa bola só: mar, gelo, rios, subsolo e o vapor do ar.", "destaques": ["bola"], "afirmacoes": ["A2"]},
+      {"id": "tamanho", "texto": "Ela teria uns mil trezentos e oitenta e cinco quilômetros.", "tela": "Ela teria uns 1.385 km.", "destaques": ["1.385 km"], "afirmacoes": ["A3"]},
+      {"id": "soisso", "texto": "Ao lado do planeta, é só isso.", "tela": "Ao lado do planeta, é só isso.", "destaques": ["só"], "afirmacoes": ["A7"]}
+    ]},
+    {"id": "doce", "cena": "doce", "frases": [
+      {"id": "doce1", "texto": "E a água doce e líquida, de rios, lagos e do subsolo?", "tela": "E a água doce e líquida, de rios, lagos e do subsolo?", "destaques": ["doce"]},
+      {"id": "doce2", "texto": "Cabe numa bolinha de uns duzentos e setenta e três quilômetros.", "tela": "Cabe numa bolinha de uns 273 km.", "destaques": ["273 km"], "afirmacoes": ["A5"]},
+      {"id": "doce3", "texto": "Menos de um por cento do total.", "tela": "Menos de 1% do total.", "destaques": ["1%"], "afirmacoes": ["A6"]}
+    ]},
+    {"id": "fecho", "cena": "fecho", "frases": [
+      {"id": "fecho1", "texto": "É dela que sai a água do seu copo.", "tela": "É dela que sai a água do seu copo.", "destaques": ["copo"], "afirmacoes": ["A8"]},
+      {"id": "cta", "texto": "Faça vídeos assim com o kit grátis no inema.club.", "tela": "Faça vídeos assim com o kit grátis no inema.club.", "destaques": ["inema.club"]}
+    ]}
+  ]
+}

@@ -1,0 +1,25 @@
+# Brief do vídeo (passo 1). Confira com: python3 ferramentas/validar_brief.py exemplos/agua/brief.yaml
+id: agua
+pergunta: "Quanta água existe na Terra?"
+idioma: pt-BR
+duracao_s: 55            # alvo; a voz decide o valor final (aceito: 20 a 180)
+formato: "16:9"          # "16:9", "9:16" ou "ambos"
+audio: voz               # voz = narração + legenda · legenda = só legenda e música
+voz: nei                 # nome da voz local (arquivo nei.wav na pasta de vozes)
+musica: tranquila        # tranquila · nenhuma
+publico: "criador de conteúdo e professor, 30+, curioso, sem formação em ciência"
+
+# Bloco CHAMADA (regra INEMA): vem antes do roteiro
+chamada:
+  publico_ja_sabe: nao
+  dor_ou_desejo: desejo
+  quem: "você, que bebe água todo dia sem pensar de onde ela vem"
+  nucleo: "Toda a água da Terra cabe numa bola, e a parte que você bebe cabe numa bolinha bem menor. Vou mostrar o tamanho de cada uma."
+  por_que_importa: "A água parece sem fim na torneira, no mar e na chuva. A parte doce e líquida é menos de um por cento."
+  metodo: null
+  formato: pergunta
+
+# Âncora de escala: o objeto conhecido que fica na tela enquanto a câmera se afasta
+ancora: "o copo d'água do mascote"
+escala: ["copo", "casa", "cidade", "oceanos", "toda a água numa esfera", "a água doce e líquida"]
+cta: "grátis no inema.club"

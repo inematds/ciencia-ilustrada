@@ -1,0 +1,61 @@
+/* ciencia-ilustrada — tokens de cor e tipo (fonte única: ESTILO.md).
+   Toda cor da cena vem destas variáveis. Trocar a paleta = trocar só aqui. */
+@font-face { font-family: "Fredoka"; src: url("fontes/fredoka-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Fredoka"; src: url("fontes/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-style: normal; }
+@font-face { font-family: "Sora"; src: url("fontes/Sora.ttf") format("truetype"); font-weight: 100 800; font-style: normal; }
+
+:root {
+  /* dia (fundo claro) */
+  --ceu: #E3F1F4;
+  --ceu-2: #C6E2EA;
+  --chao: #CFE3B5;
+  --chao-2: #A9CB86;
+  --parede: #F6EBDD;
+  --parede-2: #E8D6C0;
+  --madeira: #C98B56;
+  --madeira-2: #A86C3D;
+
+  /* água */
+  --agua: #2A7BD8;
+  --agua-funda: #1B5DAE;
+  --agua-clara: #8CC8F2;
+  --agua-brilho: #E4F3FD;
+  --gelo: #F4FAFD;
+
+  /* terra e planeta */
+  --argila: #D9A066;
+  --argila-2: #B97A44;
+  --seco: #E6CFA8;
+  --mato: #7DB85A;
+  --mato-2: #5C9440;
+
+  /* espaço (fundo escuro só nas cenas de planeta) */
+  --espaco: #1F2B36;
+  --espaco-2: #2C3B47;
+  --estrela: #F4F1E6;
+
+  /* mascote Pipo */
+  --pipo: #9BD04B;
+  --pipo-2: #6FA52E;
+  --pipo-barriga: #D7EFA9;
+  --olho: #FFFFFF;
+  --pupila: #20303A;
+  --bochecha: #F2B9A0;
+
+  /* texto e marca */
+  --tinta: #20303A;
+  --tinta-2: #4A5E6A;
+  --papel: #FFFFFF;
+  --legenda-fundo: rgba(26, 38, 48, 0.86);
+  --acento: #FACC15;        /* amarelo INEMA: em fundo claro só como PREENCHIMENTO; letra amarela só em fundo escuro */
+  --acento-tinta: #1A1206;  /* letra sobre o amarelo */
+
+  /* tipo */
+  --f-rotulo: "Fredoka", system-ui, sans-serif;
+  --f-titulo: "Sora", "Fredoka", system-ui, sans-serif;
+  --t-titulo: 92px;
+  --t-rotulo: 46px;
+  --t-legenda: 60px;
+  --t-fonte: 32px;
+  --t-selo: 34px;
+}

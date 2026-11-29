@@ -1,0 +1,998 @@
+{
+ "id": "agua",
+ "duracao": 54.412,
+ "voz": "nei",
+ "pausa": 0.25,
+ "blocos": [
+  {
+   "id": "capa",
+   "inicio": 0.0,
+   "fim": 5.39
+  },
+  {
+   "id": "copo",
+   "inicio": 5.94,
+   "fim": 9.34
+  },
+  {
+   "id": "cidade",
+   "inicio": 9.89,
+   "fim": 16.918
+  },
+  {
+   "id": "oceanos",
+   "inicio": 17.468,
+   "fim": 23.438
+  },
+  {
+   "id": "esfera",
+   "inicio": 23.988,
+   "fim": 37.088
+  },
+  {
+   "id": "doce",
+   "inicio": 37.638,
+   "fim": 47.478
+  },
+  {
+   "id": "fecho",
+   "inicio": 48.028,
+   "fim": 54.412
+  }
+ ],
+ "frases": [
+  {
+   "id": "abre",
+   "bloco": "capa",
+   "texto": "Quanta água existe na Terra?",
+   "inicio": 0.0,
+   "fim": 1.56
+  },
+  {
+   "id": "promessa",
+   "bloco": "capa",
+   "texto": "Muita. Mas a parte que você bebe cabe numa bolinha.",
+   "inicio": 1.99,
+   "fim": 5.21
+  },
+  {
+   "id": "copo1",
+   "bloco": "copo",
+   "texto": "Comece pelo seu copo. Ele vem da torneira de casa.",
+   "inicio": 5.94,
+   "fim": 9.16
+  },
+  {
+   "id": "casa1",
+   "bloco": "cidade",
+   "texto": "A casa puxa da caixa d'água.",
+   "inicio": 9.89,
+   "fim": 13.918
+  },
+  {
+   "id": "cidade1",
+   "bloco": "cidade",
+   "texto": "E a cidade puxa de rios e represas.",
+   "inicio": 14.178,
+   "fim": 16.738
+  },
+  {
+   "id": "afaste",
+   "bloco": "oceanos",
+   "texto": "Afaste mais.",
+   "inicio": 17.468,
+   "fim": 18.188
+  },
+  {
+   "id": "oceano1",
+   "bloco": "oceanos",
+   "texto": "Os oceanos guardam cerca de noventa e seis e meio por cento de toda a água.",
+   "inicio": 18.618,
+   "fim": 23.258
+  },
+  {
+   "id": "junte",
+   "bloco": "esfera",
+   "texto": "Agora junte toda a água da Terra numa bola só: mar, gelo, rios, subsolo e o vapor do ar.",
+   "inicio": 23.988,
+   "fim": 30.948
+  },
+  {
+   "id": "tamanho",
+   "bloco": "esfera",
+   "texto": "Ela teria uns mil trezentos e oitenta e cinco quilômetros.",
+   "inicio": 31.378,
+   "fim": 34.558
+  },
+  {
+   "id": "soisso",
+   "bloco": "esfera",
+   "texto": "Ao lado do planeta, é só isso.",
+   "inicio": 34.988,
+   "fim": 36.908
+  },
+  {
+   "id": "doce1",
+   "bloco": "doce",
+   "texto": "E a água doce e líquida, de rios, lagos e do subsolo?",
+   "inicio": 37.638,
+   "fim": 41.438
+  },
+  {
+   "id": "doce2",
+   "bloco": "doce",
+   "texto": "Cabe numa bolinha de uns duzentos e setenta e três quilômetros.",
+   "inicio": 41.868,
+   "fim": 45.228
+  },
+  {
+   "id": "doce3",
+   "bloco": "doce",
+   "texto": "Menos de um por cento do total.",
+   "inicio": 45.658,
+   "fim": 47.298
+  },
+  {
+   "id": "fecho1",
+   "bloco": "fecho",
+   "texto": "É dela que sai a água do seu copo.",
+   "inicio": 48.028,
+   "fim": 50.148
+  },
+  {
+   "id": "cta",
+   "bloco": "fecho",
+   "texto": "Faça vídeos assim com o kit grátis no inema.club.",
+   "inicio": 50.512,
+   "fim": 54.232
+  }
+ ],
+ "palavras": [
+  {
+   "texto": "Quanta",
+   "inicio": 0.0,
+   "fim": 0.32,
+   "frase": "abre"
+  },
+  {
+   "texto": "água",
+   "inicio": 0.32,
+   "fim": 0.64,
+   "frase": "abre"
+  },
+  {
+   "texto": "existe",
+   "inicio": 0.64,
+   "fim": 0.98,
+   "frase": "abre"
+  },
+  {
+   "texto": "na",
+   "inicio": 0.98,
+   "fim": 1.32,
+   "frase": "abre"
+  },
+  {
+   "texto": "Terra?",
+   "inicio": 1.32,
+   "fim": 1.56,
+   "frase": "abre"
+  },
+  {
+   "texto": "Muita.",
+   "inicio": 1.99,
+   "fim": 2.53,
+   "frase": "promessa"
+  },
+  {
+   "texto": "Mas",
+   "inicio": 2.53,
+   "fim": 2.77,
+   "frase": "promessa"
+  },
+  {
+   "texto": "a",
+   "inicio": 2.77,
+   "fim": 2.89,
+   "frase": "promessa"
+  },
+  {
+   "texto": "parte",
+   "inicio": 2.89,
+   "fim": 3.23,
+   "frase": "promessa"
+  },
+  {
+   "texto": "que",
+   "inicio": 3.23,
+   "fim": 3.41,
+   "frase": "promessa"
+  },
+  {
+   "texto": "você",
+   "inicio": 3.41,
+   "fim": 3.65,
+   "frase": "promessa"
+  },
+  {
+   "texto": "bebe",
+   "inicio": 3.65,
+   "fim": 4.07,
+   "frase": "promessa"
+  },
+  {
+   "texto": "cabe",
+   "inicio": 4.07,
+   "fim": 4.29,
+   "frase": "promessa"
+  },
+  {
+   "texto": "numa",
+   "inicio": 4.29,
+   "fim": 4.61,
+   "frase": "promessa"
+  },
+  {
+   "texto": "bolinha.",
+   "inicio": 4.61,
+   "fim": 5.21,
+   "frase": "promessa"
+  },
+  {
+   "texto": "Comece",
+   "inicio": 5.94,
+   "fim": 6.4,
+   "frase": "copo1"
+  },
+  {
+   "texto": "pelo",
+   "inicio": 6.4,
+   "fim": 6.6,
+   "frase": "copo1"
+  },
+  {
+   "texto": "seu",
+   "inicio": 6.6,
+   "fim": 6.82,
+   "frase": "copo1"
+  },
+  {
+   "texto": "copo.",
+   "inicio": 6.82,
+   "fim": 7.4,
+   "frase": "copo1"
+  },
+  {
+   "texto": "Ele",
+   "inicio": 7.4,
+   "fim": 7.94,
+   "frase": "copo1"
+  },
+  {
+   "texto": "vem",
+   "inicio": 7.94,
+   "fim": 8.18,
+   "frase": "copo1"
+  },
+  {
+   "texto": "da",
+   "inicio": 8.18,
+   "fim": 8.32,
+   "frase": "copo1"
+  },
+  {
+   "texto": "torneira",
+   "inicio": 8.32,
+   "fim": 8.82,
+   "frase": "copo1"
+  },
+  {
+   "texto": "de",
+   "inicio": 8.82,
+   "fim": 8.92,
+   "frase": "copo1"
+  },
+  {
+   "texto": "casa.",
+   "inicio": 8.92,
+   "fim": 9.16,
+   "frase": "copo1"
+  },
+  {
+   "texto": "A",
+   "inicio": 9.89,
+   "fim": 9.99,
+   "frase": "casa1"
+  },
+  {
+   "texto": "casa",
+   "inicio": 9.99,
+   "fim": 10.27,
+   "frase": "casa1"
+  },
+  {
+   "texto": "puxa",
+   "inicio": 10.27,
+   "fim": 10.75,
+   "frase": "casa1"
+  },
+  {
+   "texto": "da",
+   "inicio": 10.75,
+   "fim": 10.89,
+   "frase": "casa1"
+  },
+  {
+   "texto": "caixa",
+   "inicio": 10.89,
+   "fim": 11.27,
+   "frase": "casa1"
+  },
+  {
+   "texto": "d'água.",
+   "inicio": 11.28,
+   "fim": 13.918,
+   "frase": "casa1"
+  },
+  {
+   "texto": "E",
+   "inicio": 14.178,
+   "fim": 14.278,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "a",
+   "inicio": 14.278,
+   "fim": 14.358,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "cidade",
+   "inicio": 14.358,
+   "fim": 14.758,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "puxa",
+   "inicio": 14.758,
+   "fim": 15.318,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "de",
+   "inicio": 15.318,
+   "fim": 15.498,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "rios",
+   "inicio": 15.498,
+   "fim": 15.898,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "e",
+   "inicio": 15.898,
+   "fim": 16.078,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "represas.",
+   "inicio": 16.078,
+   "fim": 16.738,
+   "frase": "cidade1"
+  },
+  {
+   "texto": "Afaste",
+   "inicio": 17.468,
+   "fim": 17.968,
+   "frase": "afaste"
+  },
+  {
+   "texto": "mais.",
+   "inicio": 17.968,
+   "fim": 18.188,
+   "frase": "afaste"
+  },
+  {
+   "texto": "Os",
+   "inicio": 18.618,
+   "fim": 18.718,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "oceanos",
+   "inicio": 18.718,
+   "fim": 19.398,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "guardam",
+   "inicio": 19.398,
+   "fim": 19.878,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "cerca",
+   "inicio": 19.878,
+   "fim": 20.138,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "de",
+   "inicio": 20.138,
+   "fim": 20.338,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "noventa",
+   "inicio": 20.348,
+   "fim": 20.583,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "e",
+   "inicio": 20.603,
+   "fim": 20.837,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "seis",
+   "inicio": 20.857,
+   "fim": 21.091,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "e",
+   "inicio": 21.111,
+   "fim": 21.345,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "meio",
+   "inicio": 21.365,
+   "fim": 21.6,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "por",
+   "inicio": 21.62,
+   "fim": 21.854,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "cento",
+   "inicio": 21.874,
+   "fim": 22.108,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "de",
+   "inicio": 22.118,
+   "fim": 22.498,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "toda",
+   "inicio": 22.498,
+   "fim": 22.738,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "a",
+   "inicio": 22.738,
+   "fim": 22.918,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "água.",
+   "inicio": 22.918,
+   "fim": 23.258,
+   "frase": "oceano1"
+  },
+  {
+   "texto": "Agora",
+   "inicio": 23.988,
+   "fim": 24.248,
+   "frase": "junte"
+  },
+  {
+   "texto": "junte",
+   "inicio": 24.248,
+   "fim": 24.768,
+   "frase": "junte"
+  },
+  {
+   "texto": "toda",
+   "inicio": 24.768,
+   "fim": 25.028,
+   "frase": "junte"
+  },
+  {
+   "texto": "a",
+   "inicio": 25.028,
+   "fim": 25.208,
+   "frase": "junte"
+  },
+  {
+   "texto": "água",
+   "inicio": 25.208,
+   "fim": 25.468,
+   "frase": "junte"
+  },
+  {
+   "texto": "da",
+   "inicio": 25.468,
+   "fim": 25.608,
+   "frase": "junte"
+  },
+  {
+   "texto": "Terra",
+   "inicio": 25.608,
+   "fim": 25.908,
+   "frase": "junte"
+  },
+  {
+   "texto": "numa",
+   "inicio": 25.908,
+   "fim": 26.148,
+   "frase": "junte"
+  },
+  {
+   "texto": "bola",
+   "inicio": 26.148,
+   "fim": 26.488,
+   "frase": "junte"
+  },
+  {
+   "texto": "só:",
+   "inicio": 26.488,
+   "fim": 26.788,
+   "frase": "junte"
+  },
+  {
+   "texto": "mar,",
+   "inicio": 26.968,
+   "fim": 27.648,
+   "frase": "junte"
+  },
+  {
+   "texto": "gelo,",
+   "inicio": 27.828,
+   "fim": 28.568,
+   "frase": "junte"
+  },
+  {
+   "texto": "rios,",
+   "inicio": 28.568,
+   "fim": 29.048,
+   "frase": "junte"
+  },
+  {
+   "texto": "subsolo",
+   "inicio": 29.128,
+   "fim": 29.988,
+   "frase": "junte"
+  },
+  {
+   "texto": "e",
+   "inicio": 29.988,
+   "fim": 30.248,
+   "frase": "junte"
+  },
+  {
+   "texto": "o",
+   "inicio": 30.248,
+   "fim": 30.328,
+   "frase": "junte"
+  },
+  {
+   "texto": "vapor",
+   "inicio": 30.308,
+   "fim": 30.528,
+   "frase": "junte"
+  },
+  {
+   "texto": "do",
+   "inicio": 30.528,
+   "fim": 30.768,
+   "frase": "junte"
+  },
+  {
+   "texto": "ar.",
+   "inicio": 30.768,
+   "fim": 30.948,
+   "frase": "junte"
+  },
+  {
+   "texto": "Ela",
+   "inicio": 31.378,
+   "fim": 31.578,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "teria",
+   "inicio": 31.578,
+   "fim": 31.858,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "uns",
+   "inicio": 31.858,
+   "fim": 32.118,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "mil",
+   "inicio": 32.128,
+   "fim": 32.408,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "trezentos",
+   "inicio": 32.428,
+   "fim": 32.708,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "e",
+   "inicio": 32.728,
+   "fim": 33.008,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "oitenta",
+   "inicio": 33.028,
+   "fim": 33.308,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "e",
+   "inicio": 33.328,
+   "fim": 33.608,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "cinco",
+   "inicio": 33.628,
+   "fim": 33.908,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "quilômetros.",
+   "inicio": 33.918,
+   "fim": 34.558,
+   "frase": "tamanho"
+  },
+  {
+   "texto": "Ao",
+   "inicio": 34.988,
+   "fim": 35.128,
+   "frase": "soisso"
+  },
+  {
+   "texto": "lado",
+   "inicio": 35.128,
+   "fim": 35.448,
+   "frase": "soisso"
+  },
+  {
+   "texto": "do",
+   "inicio": 35.448,
+   "fim": 35.568,
+   "frase": "soisso"
+  },
+  {
+   "texto": "planeta,",
+   "inicio": 35.568,
+   "fim": 35.888,
+   "frase": "soisso"
+  },
+  {
+   "texto": "é",
+   "inicio": 35.888,
+   "fim": 36.388,
+   "frase": "soisso"
+  },
+  {
+   "texto": "só",
+   "inicio": 36.388,
+   "fim": 36.608,
+   "frase": "soisso"
+  },
+  {
+   "texto": "isso.",
+   "inicio": 36.608,
+   "fim": 36.908,
+   "frase": "soisso"
+  },
+  {
+   "texto": "E",
+   "inicio": 37.638,
+   "fim": 37.758,
+   "frase": "doce1"
+  },
+  {
+   "texto": "a",
+   "inicio": 37.758,
+   "fim": 37.838,
+   "frase": "doce1"
+  },
+  {
+   "texto": "água",
+   "inicio": 37.838,
+   "fim": 38.158,
+   "frase": "doce1"
+  },
+  {
+   "texto": "doce",
+   "inicio": 38.158,
+   "fim": 38.658,
+   "frase": "doce1"
+  },
+  {
+   "texto": "e",
+   "inicio": 38.658,
+   "fim": 38.738,
+   "frase": "doce1"
+  },
+  {
+   "texto": "líquida,",
+   "inicio": 38.678,
+   "fim": 39.198,
+   "frase": "doce1"
+  },
+  {
+   "texto": "de",
+   "inicio": 39.198,
+   "fim": 39.498,
+   "frase": "doce1"
+  },
+  {
+   "texto": "rios,",
+   "inicio": 39.498,
+   "fim": 39.998,
+   "frase": "doce1"
+  },
+  {
+   "texto": "lagos",
+   "inicio": 40.018,
+   "fim": 40.698,
+   "frase": "doce1"
+  },
+  {
+   "texto": "e",
+   "inicio": 40.698,
+   "fim": 40.818,
+   "frase": "doce1"
+  },
+  {
+   "texto": "do",
+   "inicio": 40.818,
+   "fim": 40.938,
+   "frase": "doce1"
+  },
+  {
+   "texto": "subsolo?",
+   "inicio": 40.938,
+   "fim": 41.438,
+   "frase": "doce1"
+  },
+  {
+   "texto": "Cabe",
+   "inicio": 41.868,
+   "fim": 42.188,
+   "frase": "doce2"
+  },
+  {
+   "texto": "numa",
+   "inicio": 42.188,
+   "fim": 42.388,
+   "frase": "doce2"
+  },
+  {
+   "texto": "bolinha",
+   "inicio": 42.388,
+   "fim": 42.968,
+   "frase": "doce2"
+  },
+  {
+   "texto": "de",
+   "inicio": 42.968,
+   "fim": 43.108,
+   "frase": "doce2"
+  },
+  {
+   "texto": "uns",
+   "inicio": 43.108,
+   "fim": 43.228,
+   "frase": "doce2"
+  },
+  {
+   "texto": "duzentos",
+   "inicio": 43.238,
+   "fim": 43.486,
+   "frase": "doce2"
+  },
+  {
+   "texto": "e",
+   "inicio": 43.506,
+   "fim": 43.754,
+   "frase": "doce2"
+  },
+  {
+   "texto": "setenta",
+   "inicio": 43.774,
+   "fim": 44.022,
+   "frase": "doce2"
+  },
+  {
+   "texto": "e",
+   "inicio": 44.042,
+   "fim": 44.29,
+   "frase": "doce2"
+  },
+  {
+   "texto": "três",
+   "inicio": 44.31,
+   "fim": 44.558,
+   "frase": "doce2"
+  },
+  {
+   "texto": "quilômetros.",
+   "inicio": 44.568,
+   "fim": 45.228,
+   "frase": "doce2"
+  },
+  {
+   "texto": "Menos",
+   "inicio": 45.658,
+   "fim": 46.138,
+   "frase": "doce3"
+  },
+  {
+   "texto": "de",
+   "inicio": 46.138,
+   "fim": 46.238,
+   "frase": "doce3"
+  },
+  {
+   "texto": "um",
+   "inicio": 46.248,
+   "fim": 46.382,
+   "frase": "doce3"
+  },
+  {
+   "texto": "por",
+   "inicio": 46.402,
+   "fim": 46.535,
+   "frase": "doce3"
+  },
+  {
+   "texto": "cento",
+   "inicio": 46.555,
+   "fim": 46.688,
+   "frase": "doce3"
+  },
+  {
+   "texto": "do",
+   "inicio": 46.698,
+   "fim": 47.018,
+   "frase": "doce3"
+  },
+  {
+   "texto": "total.",
+   "inicio": 47.018,
+   "fim": 47.298,
+   "frase": "doce3"
+  },
+  {
+   "texto": "É",
+   "inicio": 48.028,
+   "fim": 48.128,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "dela",
+   "inicio": 48.128,
+   "fim": 48.388,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "que",
+   "inicio": 48.388,
+   "fim": 48.528,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "sai",
+   "inicio": 48.528,
+   "fim": 48.828,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "a",
+   "inicio": 48.828,
+   "fim": 49.028,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "água",
+   "inicio": 49.028,
+   "fim": 49.308,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "do",
+   "inicio": 49.308,
+   "fim": 49.488,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "seu",
+   "inicio": 49.488,
+   "fim": 49.628,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "copo.",
+   "inicio": 49.628,
+   "fim": 50.148,
+   "frase": "fecho1"
+  },
+  {
+   "texto": "Faça",
+   "inicio": 50.512,
+   "fim": 50.9,
+   "frase": "cta"
+  },
+  {
+   "texto": "vídeos",
+   "inicio": 50.9,
+   "fim": 51.442,
+   "frase": "cta"
+  },
+  {
+   "texto": "assim",
+   "inicio": 51.442,
+   "fim": 51.907,
+   "frase": "cta"
+  },
+  {
+   "texto": "com",
+   "inicio": 51.907,
+   "fim": 52.218,
+   "frase": "cta"
+  },
+  {
+   "texto": "o",
+   "inicio": 52.218,
+   "fim": 52.373,
+   "frase": "cta"
+  },
+  {
+   "texto": "kit",
+   "inicio": 52.373,
+   "fim": 52.683,
+   "frase": "cta"
+  },
+  {
+   "texto": "grátis",
+   "inicio": 52.683,
+   "fim": 53.225,
+   "frase": "cta"
+  },
+  {
+   "texto": "no",
+   "inicio": 53.225,
+   "fim": 53.458,
+   "frase": "cta"
+  },
+  {
+   "texto": "inema.club.",
+   "inicio": 53.458,
+   "fim": 54.233,
+   "frase": "cta"
+  }
+ ]
+}

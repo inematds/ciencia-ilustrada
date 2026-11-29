@@ -1,0 +1,50 @@
+/* ciencia-ilustrada — peças de tela (rótulo, legenda, selo, fonte, título, CTA).
+   Regras: ESTILO.md. Rótulos e legenda ficam na CAMADA DE TELA (#tela), fora da câmera: não mudam de tamanho com o zoom. */
+html, body { margin: 0; padding: 0; background: var(--ceu); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ceu); font-family: var(--f-rotulo); color: var(--tinta); }
+
+/* mundo (câmera) e cenas */
+.mundo { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cena { position: absolute; inset: 0; opacity: 0; }
+.cena svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+
+/* camada de tela: tudo o que é texto */
+#tela { position: absolute; inset: 0; pointer-events: none; }
+#tela svg.guias { position: absolute; inset: 0; width: 100%; height: 100%; }
+.guia { fill: none; stroke: var(--tinta-2); stroke-width: 4; stroke-linecap: round; opacity: 0; }
+.guia.claro { stroke: var(--estrela); }
+
+/* rótulo: curto, perto do objeto, pílula branca */
+.rotulo { position: absolute; opacity: 0; font: 700 var(--t-rotulo)/1.1 var(--f-rotulo); color: var(--tinta);
+  background: var(--papel); padding: 12px 24px 14px; border-radius: 999px; white-space: nowrap;
+  box-shadow: 0 4px 0 rgba(32, 48, 58, 0.16); }
+.rotulo small { display: block; font-weight: 400; font-size: 38px; color: var(--tinta-2); margin-top: 4px; }
+.rotulo.escuro { background: var(--espaco-2); color: var(--estrela); box-shadow: none; }
+.rotulo.escuro small { color: rgba(244, 241, 230, 0.78); }
+.rotulo .num { background: linear-gradient(transparent 58%, var(--acento) 58%); padding: 0 4px; }
+.rotulo.escuro .num { background: none; color: var(--acento); }
+.rotulo.bloco { white-space: normal; border-radius: 28px; text-align: left; }
+
+/* selo de escala: obrigatório em cena fora de escala */
+.selo { position: absolute; left: 132px; top: 96px; opacity: 0; font: 700 var(--t-selo)/1 var(--f-rotulo); color: var(--tinta-2);
+  border: 3px dashed var(--tinta-2); border-radius: 999px; padding: 10px 22px; background: rgba(255, 255, 255, 0.72); }
+.selo.escuro { color: var(--estrela); border-color: rgba(244, 241, 230, 0.7); background: rgba(31, 43, 54, 0.7); }
+
+/* linha de fonte: canto de baixo à direita, acima da legenda */
+.fonte { position: absolute; right: 132px; top: 96px; opacity: 0; font: 400 var(--t-fonte)/1 var(--f-rotulo); color: var(--tinta-2);
+  background: rgba(255, 255, 255, 0.72); padding: 10px 20px; border-radius: 999px; }
+.fonte.escuro { color: rgba(244, 241, 230, 0.86); background: rgba(31, 43, 54, 0.7); }
+
+/* legenda: separada dos rótulos, embaixo no centro, dentro da área segura de título (80%) */
+#leg { position: absolute; left: 0; right: 0; top: 862px; height: 96px; display: flex; justify-content: center; align-items: center; }
+#leg .grupo { position: absolute; opacity: 0; font: 700 var(--t-legenda)/1 var(--f-rotulo); color: #FFFFFF;
+  background: var(--legenda-fundo); padding: 14px 30px 18px; border-radius: 22px; white-space: nowrap; }
+#leg .grupo b { color: var(--acento); font-weight: 700; }
+
+/* título da capa e CTA */
+.titulo { position: absolute; left: 192px; top: 300px; width: 760px; opacity: 0; font: 800 var(--t-titulo)/1.04 var(--f-titulo);
+  color: var(--tinta); letter-spacing: -0.01em; }
+.titulo em { font-style: normal; background: linear-gradient(transparent 60%, var(--acento) 60%); padding: 0 6px; }
+.cta { position: absolute; opacity: 0; font: 800 64px/1.1 var(--f-titulo); color: var(--acento-tinta); background: var(--acento);
+  padding: 22px 40px 26px; border-radius: 26px; white-space: nowrap; }
+.cta small { display: block; font: 700 34px/1.2 var(--f-rotulo); color: var(--acento-tinta); margin-bottom: 6px; }

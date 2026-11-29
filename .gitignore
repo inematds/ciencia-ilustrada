@@ -1,0 +1,13 @@
+# gerado em cada máquina (refaz com os comandos do README)
+.hyperframes/
+.render/
+node_modules/
+__pycache__/
+.pytest_cache/
+# áudio intermediário (a voz e a mistura saem de novo com voz.py e mezcla.py; o vídeo final já leva o som)
+exemplos/*/voz/*/cache/
+exemplos/*/voz/*/voz.wav
+exemplos/*/audio/*.wav
+# MP4 grande nunca entra no git (o vídeo final é comprimido para até 20 MB pelo render.py)
+exemplos/*/.render/
+*.mov

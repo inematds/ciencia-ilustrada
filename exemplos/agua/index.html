@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Quanta água existe na Terra?</title>
+<script src="componentes/lib/gsap.min.js"></script>
+<link rel="stylesheet" href="componentes/tokens.css" />
+<link rel="stylesheet" href="componentes/base.css" />
+<style>
+@font-face { font-family: "Fredoka"; src: url("componentes/fontes/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Fredoka"; src: url("componentes/fontes/fredoka-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Sora"; src: url("componentes/fontes/Sora.ttf") format("truetype"); font-weight: 100 800; }
+.barra { margin-top: 12px; width: 420px; height: 22px; border-radius: 999px; background: rgba(244, 241, 230, 0.18); overflow: hidden; }
+.barra i { display: block; width: 96.5%; height: 100%; border-radius: 999px; background: var(--acento); transform-origin: left center; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="58.01" data-width="1920" data-height="1080">
+
+  <!-- ═════════ ARTE 1: o mundo da escala (copo → casa → cidade → planeta), uma câmera que só se afasta ═════════ -->
+  <div id="arte-mundo" class="cena">
+    <svg viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <clipPath id="clip-copo0"><path d="M1225 560 L1375 560 L1360 740 L1240 740 Z" /></clipPath>
+        <clipPath id="clip-planeta"><circle cx="960" cy="540" r="330" /></clipPath>
+      </defs>
+      <!-- espaço (atrás de tudo, fora da câmera) -->
+      <rect width="1920" height="1080" fill="var(--espaco)" />
+      <g id="estrelas-mundo" opacity="0"></g>
+
+      <g id="cam">
+        <!-- N3: o planeta (escala 1 no fim do afastamento) -->
+        <g id="planeta">
+          <g id="planeta-corpo">
+            <circle cx="960" cy="540" r="346" fill="none" stroke="var(--agua-clara)" stroke-width="12" opacity=".45" />
+            <circle id="oceanos" cx="960" cy="540" r="330" fill="var(--agua)" />
+            <g clip-path="url(#clip-planeta)">
+              <path class="terra" d="M860 470 C 900 400 1010 410 1060 450 C 1110 490 1090 570 1040 610 C 990 650 900 640 870 600 C 830 560 830 520 860 470 Z" fill="var(--mato)" />
+              <path class="terra" d="M700 330 C 760 290 840 300 850 350 C 860 400 800 420 760 430 C 720 440 660 400 700 330 Z" fill="var(--argila)" />
+              <path class="terra" d="M1120 300 C 1180 280 1250 320 1240 370 C 1230 420 1170 430 1130 400 C 1100 370 1080 320 1120 300 Z" fill="var(--mato-2)" />
+              <path class="terra" d="M1080 680 C 1130 660 1200 690 1190 740 C 1180 790 1110 800 1080 770 C 1050 740 1040 700 1080 680 Z" fill="var(--argila)" />
+              <path class="terra" d="M690 600 C 730 580 780 610 770 650 C 760 690 710 700 690 680 C 660 650 660 620 690 600 Z" fill="var(--mato-2)" />
+              <ellipse class="gelo" cx="960" cy="214" rx="170" ry="42" fill="var(--gelo)" />
+              <ellipse class="gelo" cx="960" cy="868" rx="190" ry="40" fill="var(--gelo)" />
+              <path d="M760 520 q 40 -18 80 0 M1100 520 q 50 -20 100 0 M900 760 q 40 -16 80 0" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none" opacity=".55" />
+              <path d="M1290 540 A 330 330 0 0 1 960 870 A 300 330 0 0 0 1290 540 Z" fill="rgba(20,30,40,.18)" />
+            </g>
+          </g>
+
+          <!-- N2: a cidade, desenhada 40× menor no meio do continente -->
+          <g id="n2" transform="translate(960 540) scale(0.025) translate(-960 -540)">
+            <g id="n2-fundo">
+              <rect width="1920" height="1080" fill="var(--ceu)" />
+              <rect y="596" width="1920" height="484" fill="var(--chao)" />
+            </g>
+            <g id="n2-cidade">
+              <!-- prédios -->
+              <rect x="170" y="420" width="120" height="176" rx="14" fill="var(--parede-2)" />
+              <rect x="310" y="350" width="150" height="246" rx="14" fill="var(--argila)" />
+              <rect x="480" y="440" width="110" height="156" rx="14" fill="var(--parede-2)" />
+              <rect x="610" y="380" width="130" height="216" rx="14" fill="var(--madeira)" />
+              <rect x="1150" y="400" width="130" height="196" rx="14" fill="var(--argila)" />
+              <rect x="1300" y="330" width="150" height="266" rx="14" fill="var(--parede-2)" />
+              <g fill="var(--agua-brilho)" opacity=".9">
+                <rect x="335" y="380" width="30" height="30" rx="6" /><rect x="395" y="380" width="30" height="30" rx="6" />
+                <rect x="335" y="440" width="30" height="30" rx="6" /><rect x="395" y="440" width="30" height="30" rx="6" />
+                <rect x="1325" y="360" width="30" height="30" rx="6" /><rect x="1390" y="360" width="30" height="30" rx="6" />
+                <rect x="1325" y="420" width="30" height="30" rx="6" /><rect x="1390" y="420" width="30" height="30" rx="6" />
+                <rect x="635" y="410" width="30" height="30" rx="6" /><rect x="1175" y="430" width="30" height="30" rx="6" />
+              </g>
+              <!-- represa: lago no morro, à direita -->
+              <path d="M1480 596 C 1560 470 1760 440 1920 470 L1920 596 Z" fill="var(--chao-2)" />
+              <path id="represa-lago" d="M1600 520 C 1660 480 1800 470 1880 500 C 1860 540 1700 556 1600 520 Z" fill="var(--agua)" />
+              <rect x="1586" y="506" width="22" height="70" rx="8" fill="var(--parede-2)" />
+              <!-- rio: atravessa o chão até a cidade -->
+              <path id="rio" d="M0 900 C 300 820 520 760 760 740 C 1000 720 1300 700 1600 620 L1640 650 C 1320 740 1020 770 780 790 C 540 810 320 880 0 980 Z" fill="var(--agua)" />
+              <path id="rio-corrente" d="M60 925 C 340 840 560 780 790 762 C 1030 744 1320 712 1610 640" fill="none" stroke="var(--agua-brilho)" stroke-width="10" stroke-linecap="round" stroke-dasharray="40 70" opacity=".9" />
+              <path id="cano-represa" d="M1597 560 C 1560 600 1500 640 1440 640 L1300 640" fill="none" stroke="var(--tinta-2)" stroke-width="10" stroke-linecap="round" opacity=".55" />
+              <!-- árvores -->
+              <g fill="var(--mato)"><circle cx="820" cy="560" r="40" /><circle cx="1100" cy="566" r="34" /><circle cx="120" cy="570" r="30" /></g>
+            </g>
+
+            <!-- N1: a casa, 5× menor no meio da cidade -->
+            <g id="n1" transform="translate(960 540) scale(0.2) translate(-960 -540)">
+              <g id="n1-fundo">
+                <rect width="1920" height="1080" fill="var(--ceu-2)" />
+                <rect y="820" width="1920" height="260" fill="var(--chao)" />
+                <g fill="var(--mato)"><circle cx="300" cy="740" r="110" /><circle cx="1640" cy="720" r="130" /><circle cx="1500" cy="780" r="70" /></g>
+                <rect x="290" y="760" width="22" height="70" fill="var(--madeira-2)" /><rect x="1630" y="760" width="22" height="70" fill="var(--madeira-2)" />
+              </g>
+              <g id="n1-casa">
+                <polygon points="520,310 960,90 1400,310" fill="var(--argila-2)" />
+                <rect x="560" y="300" width="800" height="520" rx="20" fill="var(--parede)" />
+                <rect x="1236" y="650" width="96" height="170" rx="14" fill="var(--madeira)" />
+                <!-- caixa d'água no telhado -->
+                <rect x="1112" y="196" width="18" height="40" fill="var(--tinta-2)" /><rect x="1190" y="196" width="18" height="40" fill="var(--tinta-2)" />
+                <rect id="caixa" x="1090" y="100" width="140" height="104" rx="22" fill="var(--agua-clara)" />
+                <rect x="1080" y="92" width="160" height="24" rx="12" fill="var(--agua-funda)" />
+                <path id="cano-casa" d="M1160 204 L1160 330 Q1160 360 1130 360 L1110 360 L1110 389" fill="none" stroke="var(--tinta-2)" stroke-width="14" stroke-linecap="round" />
+                <path id="cano-casa-agua" d="M1160 204 L1160 330 Q1160 360 1130 360 L1110 360 L1110 389" fill="none" stroke="var(--agua)" stroke-width="8" stroke-linecap="round" stroke-dasharray="260" stroke-dashoffset="260" />
+                <!-- janela grande: a cozinha (N0) aparece dentro dela -->
+                <rect x="704" y="389" width="512" height="302" rx="18" fill="var(--papel)" />
+              </g>
+
+              <!-- N0: a cozinha, 4× menor, exatamente no vão da janela (720..1200 × 405..675) -->
+              <g id="n0" transform="translate(960 540) scale(0.25) translate(-960 -540)">
+                <rect width="1920" height="1080" fill="var(--parede)" />
+                <rect y="400" width="1920" height="360" fill="var(--parede-2)" opacity=".55" />
+                <g stroke="#FFFFFF" stroke-width="4" opacity=".6"><path d="M0 520 H1920 M0 640 H1920" /><path d="M160 400 V760 M400 400 V760 M640 400 V760 M880 400 V760 M1120 400 V760 M1360 400 V760 M1600 400 V760 M1840 400 V760" /></g>
+                <rect y="740" width="1920" height="34" rx="10" fill="var(--madeira-2)" />
+                <rect y="770" width="1920" height="310" fill="var(--madeira)" />
+                <!-- torneira -->
+                <path d="M1440 742 L1440 470 Q1440 430 1400 430 L1330 430 Q1300 430 1300 460 L1300 500" fill="none" stroke="#9FB3BF" stroke-width="34" stroke-linecap="round" />
+                <rect x="1410" y="560" width="64" height="26" rx="13" fill="#7F96A3" />
+                <!-- copo com água -->
+                <g clip-path="url(#clip-copo0)"><rect id="agua-copo0" x="1200" y="700" width="200" height="60" fill="var(--agua-clara)" /></g>
+                <path d="M1225 560 L1375 560 L1360 740 L1240 740 Z" fill="rgba(255,255,255,.35)" stroke="#8FB9D3" stroke-width="7" stroke-linejoin="round" />
+                <path d="M1248 584 L1258 716" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".7" />
+                <path id="gota0" d="M1300 512 C 1316 540 1322 552 1322 562 A 22 22 0 0 1 1278 562 C 1278 552 1284 540 1300 512 Z" fill="var(--agua)" opacity="0" />
+                <!-- Pipo, o mascote -->
+                <g transform="translate(1470 372)"><g id="pipo0" data-mascote data-pose="parado" data-expressao="neutro"></g></g>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- esfera de toda a água (em escala com a Terra: 1.385 / 12.742) -->
+      <g id="fluxo-mundo"></g>
+      <circle id="esfera-toda" cx="1330" cy="540" r="0" fill="var(--agua)" />
+      <circle id="esfera-toda-brilho" cx="1320" cy="530" r="0" fill="var(--agua-brilho)" opacity=".55" />
+    </svg>
+  </div>
+
+  <!-- ═════════ ARTE 2: a bola de toda a água e a bolinha doce (em escala) ═════════ -->
+  <div id="arte-doce" class="cena">
+    <svg viewBox="0 0 1920 1080" aria-hidden="true">
+      <rect width="1920" height="1080" fill="var(--espaco)" />
+      <g id="estrelas-doce"></g>
+      <!-- a Terra, na mesma escala da bola grande (raio 210 / 0,1087 = 1.932) -->
+      <circle cx="200" cy="2620" r="1952" fill="none" stroke="var(--agua-clara)" stroke-width="14" opacity=".35" />
+      <circle cx="200" cy="2620" r="1932" fill="var(--seco)" />
+      <!-- bola grande -->
+      <circle cx="760" cy="440" r="210" fill="var(--agua)" />
+      <circle cx="700" cy="380" r="120" fill="var(--agua-brilho)" opacity=".22" />
+      <path d="M600 470 q 40 -20 80 0 t 80 0 t 80 0" fill="none" stroke="var(--agua-brilho)" stroke-width="10" stroke-linecap="round" opacity=".5" />
+      <g id="fluxo-doce"></g>
+      <!-- bolinha doce e líquida (273 / 1.385 do diâmetro da grande) -->
+      <circle id="esfera-doce" cx="1220" cy="440" r="0" fill="var(--agua-clara)" />
+      <circle id="esfera-doce-brilho" cx="1210" cy="430" r="0" fill="#FFFFFF" opacity=".6" />
+    </svg>
+  </div>
+
+  <!-- ═════════ ARTE 3: o fecho, de volta ao copo ═════════ -->
+  <div id="arte-fecho" class="cena">
+    <svg viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs><clipPath id="clip-copo3"><path d="M855 560 L1005 560 L990 740 L870 740 Z" /></clipPath></defs>
+      <rect width="1920" height="1080" fill="var(--ceu)" />
+      <rect y="740" width="1920" height="340" fill="var(--chao)" />
+      <circle cx="930" cy="210" r="46" fill="var(--agua-clara)" />
+      <circle cx="918" cy="198" r="14" fill="#FFFFFF" opacity=".7" />
+      <path id="gota3" d="M930 262 C 946 290 952 302 952 312 A 22 22 0 0 1 908 312 C 908 302 914 290 930 262 Z" fill="var(--agua-clara)" opacity="0" />
+      <g clip-path="url(#clip-copo3)"><rect id="agua-copo3" x="830" y="700" width="200" height="60" fill="var(--agua-clara)" /></g>
+      <path d="M855 560 L1005 560 L990 740 L870 740 Z" fill="rgba(255,255,255,.4)" stroke="#8FB9D3" stroke-width="7" stroke-linejoin="round" />
+      <g transform="translate(560 372)"><g id="pipo3" data-mascote data-pose="segurando" data-expressao="neutro"></g></g>
+    </svg>
+  </div>
+
+  <!-- ═════════ CAMADA DE TELA: textos (fora da câmera) ═════════ -->
+  <div id="tela">
+    <div id="cena-capa">
+      <div class="selo" id="selo-capa">esquemático — fora de escala</div>
+      <div class="titulo" id="titulo">Quanta água existe na <em>Terra?</em></div>
+    </div>
+
+    <div id="cena-copo">
+      <div class="selo" id="selo-copo">esquemático — fora de escala</div>
+      <svg class="guias" viewBox="0 0 1920 1080"><path id="g-torneira" class="guia" d="M1180 330 L1268 400" /><path id="g-copo" class="guia" d="M1100 650 L1210 650" /></svg>
+      <div class="rotulo" id="r-torneira" style="left: 900px; top: 270px">torneira</div>
+      <div class="rotulo" id="r-copo" style="left: 850px; top: 616px">seu copo</div>
+    </div>
+
+    <div id="cena-cidade">
+      <div class="selo" id="selo-cidade">esquemático — fora de escala</div>
+      <svg class="guias" viewBox="0 0 1920 1080"><path id="g-caixa" class="guia" d="M1300 150 L1240 150" /><path id="g-rio" class="guia" d="M470 820 L520 776" /><path id="g-represa" class="guia" d="M1700 400 L1720 480" /></svg>
+      <div class="rotulo" id="r-caixa" style="left: 1310px; top: 116px">caixa d'água</div>
+      <div class="rotulo" id="r-rio" style="left: 300px; top: 790px">rio</div>
+      <div class="rotulo" id="r-represa" style="left: 1560px; top: 320px">represa</div>
+    </div>
+
+    <div id="cena-oceanos">
+      <div class="selo escuro" id="selo-oceanos">esquemático — fora de escala</div>
+      <svg class="guias" viewBox="0 0 1920 1080"><circle id="pino" cx="960" cy="540" r="16" fill="var(--acento)" stroke="var(--espaco)" stroke-width="6" opacity="0" /><path id="g-pino" class="guia claro" d="M984 528 L1060 470" /></svg>
+      <div class="rotulo escuro" id="r-pino" style="left: 1060px; top: 420px">você está aqui</div>
+      <div class="rotulo escuro bloco" id="r-oceanos" style="left: 1340px; top: 560px"><span class="num">96,5%</span> de toda a água<small>está nos oceanos</small><div class="barra"><i id="barra-oceanos"></i></div></div>
+      <div class="fonte escuro" id="f-oceanos">Fonte: USGS</div>
+    </div>
+
+    <div id="cena-esfera">
+      <div class="selo escuro" id="selo-esfera">em escala</div>
+      <svg class="guias" viewBox="0 0 1920 1080">
+        <path id="g-terra" class="guia claro" d="M330 186 L990 186 M330 170 L330 202 M990 170 L990 202" />
+        <path id="g-diam" class="guia claro" d="M1294 470 L1366 470 M1294 458 L1294 482 M1366 458 L1366 482" />
+        <path id="g-toda" class="guia claro" d="M1330 600 L1330 640" />
+      </svg>
+      <div class="rotulo escuro" id="r-terra" style="left: 560px; top: 96px">Terra: <span class="num">12.742 km</span></div>
+      <div class="rotulo escuro" id="r-diam" style="left: 1220px; top: 380px"><span class="num">1.385 km</span></div>
+      <div class="rotulo escuro bloco" id="r-toda" style="left: 1150px; top: 650px">toda a água da Terra<small>1.386 milhões de km³</small></div>
+      <div class="fonte escuro" id="f-esfera">Fonte: USGS e NASA</div>
+    </div>
+
+    <div id="cena-doce">
+      <div class="selo escuro" id="selo-doce">em escala</div>
+      <svg class="guias" viewBox="0 0 1920 1080"><path id="g-dgrande" class="guia claro" d="M760 210 L760 226" /><path id="g-dpeq" class="guia claro" d="M1270 440 L1320 440" /></svg>
+      <div class="rotulo escuro" id="r-dgrande" style="left: 520px; top: 130px">toda a água: <span class="num">1.385 km</span></div>
+      <div class="rotulo escuro bloco" id="r-dpeq" style="left: 1330px; top: 380px">doce e líquida<small>esfera de 273 km</small></div>
+      <div class="rotulo escuro" id="r-menos" style="left: 1330px; top: 560px"><span class="num">menos de 1%</span> do total</div>
+      <div class="fonte escuro" id="f-doce">Fonte: USGS (conta nossa)</div>
+    </div>
+
+    <div id="cena-fecho">
+      <div class="selo" id="selo-fecho">esquemático — fora de escala</div>
+      <div class="cta" id="cta" style="left: 1060px; top: 380px"><small>Faça vídeos assim</small>grátis no inema.club</div>
+    </div>
+
+    <div id="leg"></div>
+  </div>
+
+  <audio id="trilha" src="audio/final.wav" data-start="0" data-duration="58.01" data-track-index="9"></audio>
+</div>
+
+<script src="js/tempos.js"></script>
+<script src="componentes/ci.js"></script>
+<script>
+window.__timelines = window.__timelines || {};
+const Q = CI.quando, tl = gsap.timeline({ paused: true });
+CI.montarMascotes();
+CI.estrelas(document.getElementById('estrelas-mundo'), 80, 11);
+CI.estrelas(document.getElementById('estrelas-doce'), 80, 23);
+
+// ── cenas (arte) ──
+CI.cena(tl, 'arte-mundo', 0, 'doce');
+CI.cena(tl, 'arte-doce', 'doce', 'fecho');
+CI.cena(tl, 'arte-fecho', 'fecho', null);
+
+// ── 0 · capa (quadro 0 completo) ──
+CI.mostrar(tl, '#titulo', 0, 'copo1-0.1');
+CI.mostrar(tl, '#selo-capa', 0, 'casa1-0.3');
+CI.piscar(tl, 'pipo0', [1.6, 4.4, 8.6]);
+CI.olhar(tl, 'pipo0', -12, 6, 'promessa');
+CI.expressao(tl, 'pipo0', 'surpreso', 'promessa@bolinha');
+
+// ── 1 · copo: a torneira abre → a gota cai → o copo enche ──
+tl.set('#gota0', { opacity: 1 }, Q('copo1+0.2'));
+tl.fromTo('#gota0', { y: 0 }, { y: 150, duration: 0.5, ease: 'power2.in', immediateRender: false }, Q('copo1+0.2'));
+tl.set('#gota0', { opacity: 0 }, Q('copo1+0.7'));
+tl.fromTo('#agua-copo0', { attr: { y: 700 } }, { attr: { y: 600 }, duration: 2.0, ease: 'power1.out', immediateRender: false }, Q('copo1+0.7'));
+CI.expressao(tl, 'pipo0', 'feliz', 'copo1+1.6');
+CI.mostrar(tl, '#r-torneira', 'copo1', 'copo1+2.2'); CI.mostrar(tl, '#g-torneira', 'copo1', 'copo1+2.2');
+CI.mostrar(tl, '#r-copo', 'copo1@copo', 'casa1-0.3'); CI.mostrar(tl, '#g-copo', 'copo1@copo', 'casa1-0.3');
+
+// ── 2 e 3 · a câmera se afasta: cozinha → casa → cidade → planeta (só afasta, a âncora fica no centro) ──
+CI.camera(tl, '#cam', [
+  { de: 'casa1-0.3', ate: 'casa1+1.7', escala: [800, 200], origem: [960, 540] },
+  { de: 'cidade1-0.2', ate: 'cidade1+1.4', escala: [200, 40], origem: [960, 540] },
+  { de: 'afaste-0.1', ate: 'oceano1+2.0', escala: [40, 1], origem: [960, 540] },
+]);
+CI.mostrar(tl, '#selo-cidade', 'casa1-0.3', 'afaste-0.2');
+// a caixa d'água manda água pelo cano quando a fala diz "caixa"
+tl.to('#cano-casa-agua', { strokeDashoffset: 0, duration: 1.0, ease: 'power1.inOut' }, Q('casa1@caixa'));
+CI.mostrar(tl, '#r-caixa', 'casa1@caixa', 'cidade1-0.2'); CI.mostrar(tl, '#g-caixa', 'casa1@caixa', 'cidade1-0.2');
+tl.to('#n1-fundo', { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, Q('cidade1+0.3'));
+// o rio corre até a cidade quando a fala diz "rios"
+tl.fromTo('#rio-corrente', { strokeDashoffset: 0 }, { strokeDashoffset: -440, duration: 3.0, ease: 'none', immediateRender: false }, Q('cidade1@rios-0.3'));
+CI.mostrar(tl, '#r-rio', 'cidade1@rios', 'afaste+0.5'); CI.mostrar(tl, '#g-rio', 'cidade1@rios', 'afaste+0.5');
+CI.mostrar(tl, '#r-represa', 'cidade1@represas', 'afaste+0.5'); CI.mostrar(tl, '#g-represa', 'cidade1@represas', 'afaste+0.5');
+tl.to('#n2-fundo', { opacity: 0, duration: 0.8, ease: 'sine.inOut' }, Q('afaste+0.1'));
+tl.to('#n2-cidade', { opacity: 0, duration: 0.6, ease: 'sine.inOut' }, Q('oceano1+0.2'));
+tl.to('#n1-casa', { opacity: 0, duration: 0.6, ease: 'sine.inOut' }, Q('oceano1+0.2'));
+tl.to('#n0', { opacity: 0, duration: 0.6, ease: 'sine.inOut' }, Q('oceano1+0.2'));
+tl.to('#estrelas-mundo', { opacity: 1, duration: 1.2, ease: 'sine.inOut' }, Q('oceano1'));
+
+// ── 4 · oceanos ──
+CI.mostrar(tl, '#selo-oceanos', 'afaste+0.6', 'junte-0.2');
+CI.mostrar(tl, '#pino', 'oceano1+0.5', 'junte-0.3'); CI.mostrar(tl, '#g-pino', 'oceano1+0.5', 'junte-0.3');
+CI.mostrar(tl, '#r-pino', 'oceano1+0.5', 'junte-0.3');
+CI.mostrar(tl, '#r-oceanos', 'oceano1@cerca-0.2', 'junte+1.0');
+tl.fromTo('#barra-oceanos', { scaleX: 0 }, { scaleX: 1, duration: 1.2, ease: 'power2.out', immediateRender: false }, Q('oceano1@cerca'));
+CI.mostrar(tl, '#f-oceanos', 'oceano1@cerca-0.2', 'junte+1.0');
+
+// ── 5 · toda a água numa esfera: as gotas saem → o mar seca → a esfera cresce ──
+tl.to('#planeta-corpo', { x: -300, duration: 1.2, ease: 'power2.inOut' }, Q('junte-0.2'));
+const caminhos = [
+  'M 640 400 C 840 200 1140 240 1320 520', 'M 560 560 C 800 420 1120 430 1318 538', 'M 700 760 C 900 820 1160 700 1322 556',
+  'M 760 300 C 960 140 1220 300 1330 520', 'M 520 700 C 760 900 1140 760 1316 552', 'M 820 640 C 980 560 1180 560 1314 545',
+];
+caminhos.forEach((d, i) => CI.fluxo(tl, document.getElementById('fluxo-mundo'), d, 6, Q('junte+1.0') + i * 0.12, Q('junte+5.6'), { semente: 5 + i, raio: 8 }));
+tl.to('#oceanos', { fill: CI.cor('--seco'), duration: 4.0, ease: 'sine.inOut' }, Q('junte+1.2'));
+tl.to('.gelo', { opacity: 0, duration: 3.0, ease: 'sine.inOut' }, Q('junte+1.6'));
+tl.fromTo('#esfera-toda', { attr: { r: 0 } }, { attr: { r: 36 }, duration: 4.2, ease: 'power1.out', immediateRender: false }, Q('junte+1.8'));
+tl.fromTo('#esfera-toda-brilho', { attr: { r: 0 } }, { attr: { r: 12 }, duration: 4.2, ease: 'power1.out', immediateRender: false }, Q('junte+1.8'));
+CI.mostrar(tl, '#selo-esfera', 'junte+0.2', 'doce-0.3');
+CI.mostrar(tl, '#r-toda', 'junte+3.2', 'doce-0.3'); CI.mostrar(tl, '#g-toda', 'junte+3.2', 'doce-0.3');
+CI.mostrar(tl, '#r-diam', 'tamanho@mil', 'doce-0.3'); CI.mostrar(tl, '#g-diam', 'tamanho@mil', 'doce-0.3');
+CI.mostrar(tl, '#r-terra', 'soisso-0.4', 'doce-0.3'); CI.mostrar(tl, '#g-terra', 'soisso-0.4', 'doce-0.3');
+CI.mostrar(tl, '#f-esfera', 'junte+3.2', 'doce-0.3');
+
+// ── 6 · a parte doce e líquida: as gotas saem da bola grande → formam a bolinha ──
+CI.mostrar(tl, '#selo-doce', 'doce', 'fecho-0.3');
+CI.mostrar(tl, '#r-dgrande', 'doce1-0.1', 'fecho-0.3'); CI.mostrar(tl, '#g-dgrande', 'doce1-0.1', 'fecho-0.3');
+['M 950 400 C 1040 330 1140 360 1214 432', 'M 960 470 C 1060 520 1150 500 1216 448', 'M 940 440 C 1060 430 1150 440 1212 440']
+  .forEach((d, i) => CI.fluxo(tl, document.getElementById('fluxo-doce'), d, 5, Q('doce1+0.9') + i * 0.15, Q('doce2+0.4'), { semente: 31 + i, raio: 7, cor: 'var(--agua-clara)' }));
+tl.fromTo('#esfera-doce', { attr: { r: 0 } }, { attr: { r: 41 }, duration: 1.8, ease: 'power1.out', immediateRender: false }, Q('doce1+1.6'));
+tl.fromTo('#esfera-doce-brilho', { attr: { r: 0 } }, { attr: { r: 12 }, duration: 1.8, ease: 'power1.out', immediateRender: false }, Q('doce1+1.6'));
+CI.mostrar(tl, '#r-dpeq', 'doce2@cabe', 'fecho-0.3'); CI.mostrar(tl, '#g-dpeq', 'doce2@cabe', 'fecho-0.3');
+CI.mostrar(tl, '#r-menos', 'doce3-0.3', 'fecho1+0.4');
+CI.mostrar(tl, '#f-doce', 'doce1-0.1', 'fecho-0.3');
+
+// ── 7 · fecho: uma gota da bolinha cai no copo → Pipo sorri → CTA ──
+CI.mostrar(tl, '#selo-fecho', 'fecho', null);
+tl.set('#gota3', { opacity: 1 }, Q('fecho1+0.3'));
+tl.fromTo('#gota3', { y: 0 }, { y: 360, duration: 0.7, ease: 'power2.in', immediateRender: false }, Q('fecho1+0.3'));
+tl.set('#gota3', { opacity: 0 }, Q('fecho1+1.0'));
+tl.fromTo('#agua-copo3', { attr: { y: 700 } }, { attr: { y: 600 }, duration: 1.6, ease: 'power1.out', immediateRender: false }, Q('fecho1+1.0'));
+CI.olhar(tl, 'pipo3', 10, -8, 'fecho1');
+CI.expressao(tl, 'pipo3', 'feliz', 'fecho1+1.2');
+CI.piscar(tl, 'pipo3', ['fecho1+2.4', 'cta+2.6']);
+CI.mostrar(tl, '#cta', 'cta-0.2', null, { sobe: 0 });
+
+CI.legenda(tl, '#leg');
+tl.set({}, {}, CI.T.fim);
+window.__timelines['main'] = tl;
+</script>
+</body>
+</html>
