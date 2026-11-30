@@ -363,6 +363,10 @@
   .demo{margin:28px 0 0}
   .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
   .demo figcaption,.cap{color:var(--mut);font-size:.9rem;margin-top:10px}
+  .grade-img{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+  .grade-img figure{margin:0}
+  .grade-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+  .grade-img figcaption{color:var(--mut);font-size:.88rem;margin-top:6px}
   .folha{margin:26px 0 0}
   .folha img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
   .jl-media{min-width:0}
@@ -392,7 +396,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Sections">
-    <a href="#demo">Demo</a><a href="#roadmap">Roadmap</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a>
+    <a href="#demo">Demo</a><a href="#estilos">Styles</a><a href="#roadmap">Roadmap</a><a href="#importantes">Questions</a><a href="#comecar">In practice</a><a href="#prova">Measured</a>
   </nav>
   <span class="lang" aria-label="Language">
     <a href="../">PT</a>
@@ -457,6 +461,39 @@
     <img src="../../exemplos/agua/final/folha-final.jpg" alt="Contact sheet of the video: one frame from each of the 7 scenes, from the cover with the mascot to the closing" loading="lazy" width="1920" height="600">
     <figcaption class="cap">The contact sheet: one frame from the middle of each scene, taken from the finished video. This is what you look at at the last gate.</figcaption>
   </figure>
+</div></section>
+
+<!-- ========== ESTILOS ========== -->
+<section id="estilos"><div class="wrap">
+  <p class="kicker">Other looks</p>
+  <h2>The same scene in 6 video styles and 5 image styles</h2>
+  <p class="sub">The look of the demo above is simple. So you can choose another one, we made the same scene (all of Earth's water in a sphere next to the planet, in the right proportion) in 6 video styles of 12 s each, plus 5 more as images only. The numbers and labels are always drawn in code, on top, so the data doesn't come out wrong.</p>
+  <figure class="demo">
+    <video src="../../exemplos/estilos/comparacao-6-estilos.mp4" controls muted loop playsinline preload="metadata" poster="../../exemplos/estilos/comparacao-poster.jpg" width="1920" height="1080" aria-label="The 6 video styles side by side, in a 3 by 2 grid, showing the same scene"></video>
+    <figcaption>The 6 styles side by side, 12 s. Click each one's name in the table to watch the sample in full screen.</figcaption>
+  </figure>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>#</th><th>Style</th><th>How it's made</th><th>What we thought</th><th>Cost</th></tr></thead>
+    <tbody>
+      <tr><th>04</th><td><a href="../../exemplos/estilos/04-hibrido-kling/amostra.mp4">Codex + Kling</a></td><td>AI video clips made from Codex images, numbers in code</td><td><b>the most beautiful</b>: photographic Earth and water in real droplets</td><td>75 Kling credits (2 clips)</td></tr>
+      <tr><th>03</th><td><a href="../../exemplos/estilos/03-ilustracao-parallax/amostra.mp4">Painted illustration + parallax</a></td><td>4 Codex paintings in layers, 2.5D camera</td><td><b>the most “documentary”</b>: the Earth dries up as the water leaves</td><td>free</td></tr>
+      <tr><th>01</th><td><a href="../../exemplos/estilos/01-vetor-camadas/amostra.mp4">Layered vector</a></td><td>code only: SVG, light, particles</td><td>the best of the code-only ones: real continents, day and night, particles</td><td>free</td></tr>
+      <tr><th>02</th><td><a href="../../exemplos/estilos/02-globo-3d/amostra.mp4">3D globe</a></td><td>Three.js, textures generated in code</td><td>true 3D, but the continents are made up</td><td>free</td></tr>
+      <tr><th>05</th><td><a href="../../exemplos/estilos/05-papel-recortado/amostra.mp4">Paper cutout</a></td><td>code: paper texture, shadow, 12 frames/s</td><td>charming, closes on a yellow card; the ball of water looks like stone</td><td>free</td></tr>
+      <tr><th>06</th><td><a href="../../exemplos/estilos/06-giz-desenhado/amostra.mp4">Chalk on blackboard</a></td><td>code: self-drawing strokes, chalk dust</td><td>good for teaching, but the ending is slow: the sentence is still being written</td><td>free</td></tr>
+      <tr><th>07–11</th><td>Image only (below)</td><td>Codex image_gen, one image per style</td><td>become video the same way as 04</td><td>free; about 75 Kling credits per 10 s of video</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grade-img">
+    <figure><img src="../../exemplos/estilos/imagens/07-cartoon-cinematic.jpg" alt="Earth in movie-style 3D animation, with a green mascot looking at the sphere of water" loading="lazy" width="1280" height="720"><figcaption>07 · Cinematic 3D cartoon: the best for a mascot.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/08-voxel-mascot.jpg" alt="Earth made of little cubes, with a cube-built mascot pointing at the sphere of water" loading="lazy" width="1280" height="720"><figcaption>08 · Voxel with mascot: strong and with an identity of its own.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/09-clay.jpg" alt="Earth made of clay, with a clay mascot holding a small cup" loading="lazy" width="1280" height="720"><figcaption>09 · Clay: close to the current mascot, much better.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/10-diorama.jpg" alt="Earth as a scale model on a wooden table, lit by a desk lamp" loading="lazy" width="1280" height="720"><figcaption>10 · Miniature diorama: the scale-model effect came out weak.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/11-motion-graphics.jpg" alt="3D Earth with grid lines and a blue glass sphere, graphite background" loading="lazy" width="1280" height="720"><figcaption>11 · 3D motion graphics: the best match for the INEMA standard.</figcaption></figure>
+  </div>
+  <p class="sub">Each folder in <code>exemplos/estilos/</code> has the sample, the frame sheet and a <code>NOTAS.md</code> with how it was made and the commands to redo it. Made on 30/11/2026.</p>
 </div></section>
 
 <!-- ========== PARA QUEM ========== -->

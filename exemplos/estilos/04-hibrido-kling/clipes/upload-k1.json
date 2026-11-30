@@ -1,0 +1,17 @@
+{
+  "ok": true,
+  "status": 200,
+  "body": {
+    "status": 200,
+    "result": 1,
+    "message": "",
+    "data": {
+      "url": "https://s15-kling.klingai.com/kimg/EMXN1y8qSQoGdXBsb2FkEg55bGFiLXN0dW50LXNncBovYWdlbnRfdXBsb2FkLzE3OTYwMTcxNjEvWWRVc3J2NkVkYi9rMS10ZXJyYS5wbmc.origin?x-kcdn-pid=112372",
+      "fileType": "image",
+      "fileSize": 1620806
+    },
+    "timestamp": 1796017162979,
+    "cost": 1054,
+    "url": "https://s15-kling.klingai.com/kimg/EMXN1y8qSQoGdXBsb2FkEg55bGFiLXN0dW50LXNncBovYWdlbnRfdXBsb2FkLzE3OTYwMTcxNjEvWWRVc3J2NkVkYi9rMS10ZXJyYS5wbmc.origin?x-kcdn-pid=112372"
+  }
+}

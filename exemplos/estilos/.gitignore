@@ -1,0 +1,11 @@
+# sobras de render e versões com marca d'água ficam fora do git
+render-bruto.mp4
+snaps/
+snaps2/
+snaps.json
+.render/
+build/
+logs/
+clipes/c1.mp4
+clipes/c2.mp4
+imagens/*.png

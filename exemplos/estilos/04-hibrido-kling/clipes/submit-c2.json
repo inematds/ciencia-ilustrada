@@ -1,0 +1,18 @@
+[kling] image_to_video -> model=kling-video-v2_6 (from who_am_i)
+[kling] who_am_i argument declaration: prompt(required), duration(default 5, allowed 5|10), imageCount(default 1, allowed 1|2|3|4), resolution(default 1080p, allowed 720p|1080p), enable_audio(default true, allowed true|false)
+[kling] who_am_i input declaration: first_image(required), tail_image
+[kling] Submit arguments: [{"name":"prompt","value":"Locked-off static camera, no zoom, no pan. The planet Earth stays the same size and position and keeps turning slowly. Thin glowing streams of liquid blue water rise from the Earth's oceans, stretch across space to the right and flow together, gathering into a small shimmering sphere of liquid water that wobbles and ripples as it fills. Tiny droplets sparkle along the streams. Realistic, cinematic, majestic."},{"name":"duration","value":"5"},{"name":"imageCount","value":"1"},{"name":"resolution","value":"1080p"},{"name":"enable_audio","value":"false"}]
+[kling] Submit inputs: [{"name":"first_image","inputType":"URL","url":"https://s15-kling.klingai.com/kimg/EMXN1y8qSQoGdXBsb2FkEg55bGFiLXN0dW50LXNncBovYWdlbnRfdXBsb2FkLzE3OTYwMTcxNjEvWWRVc3J2NkVkYi9rMS10ZXJyYS5wbmc.origin?x-kcdn-pid=112372"},{"name":"tail_image","inputType":"URL","url":"https://s15-kling.klingai.com/kimg/EMXN1y8qSAoGdXBsb2FkEg55bGFiLXN0dW50LXNncBouYWdlbnRfdXBsb2FkLzE3OTYwMTczMDYvcUp4MFdYRFkwWC9rMi1hZ3VhLnBuZw.origin?x-kcdn-pid=112372"}]
+{
+  "ok": true,
+  "status": 200,
+  "body": {
+    "generationId": "AcoGkc7WUQQvt9J0v8doHD5Kzdotst2owaQuHuoljYmzTuJgbrSB6ts3pkAqLb_BAT4bU82W",
+    "status": "QUEUING",
+    "model": "kling-video-v2_6",
+    "creditsConsumed": 25,
+    "message": "Generation submitted. Poll query_tasks with this generationId to get the result.",
+    "credits_consumed": 25,
+    "generation_id": "AcoGkc7WUQQvt9J0v8doHD5Kzdotst2owaQuHuoljYmzTuJgbrSB6ts3pkAqLb_BAT4bU82W"
+  }
+}

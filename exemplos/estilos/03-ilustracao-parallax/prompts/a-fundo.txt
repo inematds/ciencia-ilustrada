@@ -1,0 +1,4 @@
+Use sua ferramenta de geração de imagem (image_gen) para criar UMA imagem horizontal 16:9 e salve o PNG em /home/nmaldaner/projetos/ciencia-ilustrada/exemplos/estilos/03-ilustracao-parallax/img/a-fundo.png
+Cena: o espaço profundo como fundo de cena, SEM nenhum planeta, lua ou objeto grande. Nebulosas suaves em índigo e azul-petróleo, poeira cósmica, muitas estrelas pequenas de tamanhos variados, um brilho dourado difuso de sol entrando pela borda esquerda. O centro e o lado direito ficam mais escuros e calmos (ali vão entrar planetas depois).
+Estilo: ilustração pintada de livro ilustrado de ciência / concept art (pintura digital com textura de guache e pincel visível, luz quente dourada vinda da esquerda, sombras azul-violeta profundas, paleta índigo, azul-petróleo e dourado). Qualidade de capa de livro, muito detalhe. ABSOLUTAMENTE SEM texto, letras, números, logotipos, marcas d'água ou molduras.
+Ao terminar, responda só com o caminho do arquivo salvo.

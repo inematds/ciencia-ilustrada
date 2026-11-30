@@ -1,0 +1,50 @@
+[kling] Polling generation_id=ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q (up to 600s)...
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+2s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+6s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+9s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+12s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+16s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+19s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+22s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+26s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+29s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+32s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: RUNNING (+36s)
+[kling] ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q: COMPLETED (+39s)
+{
+  "ok": true,
+  "status": 200,
+  "body": {
+    "polled": true,
+    "timedOut": false,
+    "generations": [
+      {
+        "generationId": "ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q",
+        "status": "COMPLETED",
+        "result": {
+          "generationId": "ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q",
+          "status": "COMPLETED",
+          "createTime": 1796017174604,
+          "finishTime": 1796017237677,
+          "works": [
+            {
+              "status": "COMPLETED",
+              "contentType": "video",
+              "url": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/9abd4328b104744063b3858e1fd43485_c2pa_02c083590abb80b45fb1f36c.mp4?x-kcdn-pid=112372",
+              "urlWithoutWatermark": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/cb713bb4b82425eab193735a8a498652_c2pa_d55e2c8dffe9cfd12d4c4107.mp4?x-kcdn-pid=112372",
+              "coverUrl": "https://s15-kling.klingai.com/kimg/EMXN1y8qYwoGdXBsb2FkEg55bGFiLXN0dW50LXNncBpJYzRlMDBkNmUtMjFmYi00M2M3LWFiYzAtNjRhM2YwMjhkMGRlLUUtOWI1YzlDVDh1T05ZaTZpdlMtZHctb3V0cHV0X2ZmLmpwZw.origin?x-kcdn-pid=112372",
+              "coverUrlWithoutWatermark": "https://s15-kling.klingai.com/kimg/EMXN1y8qYwoGdXBsb2FkEg55bGFiLXN0dW50LXNncBpJYmRhYTgwY2MtY2Y5Zi00ZDE0LWE3NTktZjY3MDExN2UzMThlLUUtOWI1YzlDVDh1T05ZaTZpdlMtZHctb3V0cHV0X2ZmLmpwZw.origin?x-kcdn-pid=112372",
+              "url_without_watermark": "https://v15-kling.klingai.com/klingai-stream-sgp/kling/agent/cb713bb4b82425eab193735a8a498652_c2pa_d55e2c8dffe9cfd12d4c4107.mp4?x-kcdn-pid=112372",
+              "cover_url_without_watermark": "https://s15-kling.klingai.com/kimg/EMXN1y8qYwoGdXBsb2FkEg55bGFiLXN0dW50LXNncBpJYmRhYTgwY2MtY2Y5Zi00ZDE0LWE3NTktZjY3MDExN2UzMThlLUUtOWI1YzlDVDh1T05ZaTZpdlMtZHctb3V0cHV0X2ZmLmpwZw.origin?x-kcdn-pid=112372",
+              "content_type": "video",
+              "cover_url": "https://s15-kling.klingai.com/kimg/EMXN1y8qYwoGdXBsb2FkEg55bGFiLXN0dW50LXNncBpJYzRlMDBkNmUtMjFmYi00M2M3LWFiYzAtNjRhM2YwMjhkMGRlLUUtOWI1YzlDVDh1T05ZaTZpdlMtZHctb3V0cHV0X2ZmLmpwZw.origin?x-kcdn-pid=112372"
+            }
+          ],
+          "generation_id": "ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q",
+          "create_time": 1796017174604,
+          "finish_time": 1796017237677
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+Use sua ferramenta de geração de imagem (image_gen) para criar UMA imagem horizontal 16:9 e salve o PNG em /home/nmaldaner/projetos/ciencia-ilustrada/exemplos/estilos/03-ilustracao-parallax/img/c-terra-seca.png
+Use a imagem anexada como referência exata: é a MESMA Terra, mesma posição, mesmo tamanho, mesmo enquadramento, mesmos continentes, mesmo estilo de pintura e mesma luz vinda da esquerda. A única mudança: TODA a água foi retirada. Os oceanos viraram bacias secas expostas — fundo do mar em ocre, areia, marrom-avermelhado e cinza, com cordilheiras submarinas, fossas e planícies visíveis; nada de azul de água. Quase sem nuvens (só fiapos finos). A borda da atmosfera fica mais fina e pálida. FUNDO: preto puro liso #000000, sem estrelas.
+Estilo: ilustração pintada de livro ilustrado de ciência, pincel visível, idêntico à referência. ABSOLUTAMENTE SEM texto, letras, números, logotipos ou molduras.
+Ao terminar, responda só com o caminho do arquivo salvo.

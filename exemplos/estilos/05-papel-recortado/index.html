@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Papel recortado · toda a água da Terra</title>
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Sora"; src: url("assets/fonts/Sora.ttf") format("truetype"); font-weight: 100 800; }
+:root { --fundo: #0e1426; }
+html, body { margin: 0; background: var(--fundo); }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--fundo); }
+#tela { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+/* força o carregamento das fontes usadas no canvas */
+.pre { position: absolute; left: -9999px; top: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+  <canvas id="tela" width="1920" height="1080" data-layout-allow-occlusion></canvas>
+  <span class="pre" style="font-family:Fredoka;font-weight:700">Terra</span>
+  <span class="pre" style="font-family:Sora;font-weight:800">inema</span>
+</div>
+<script>
+// ═══════════════════════════════════════════════════════════════════════════
+// Papel recortado · stop-motion a 12 quadros/s, tudo função do tempo t.
+// Números (únicos permitidos): Terra 12.742 km · toda a água 1.385 km · doce líquida 273 km.
+// Escala real: R_terra = 330 → R_agua = 330·1385/12742 = 35,87 → R_doce = 330·273/12742 = 7,07
+// ═══════════════════════════════════════════════════════════════════════════
+const W = 1920, H = 1080, FPS_PAPEL = 12, DUR = 12;
+const cv = document.getElementById('tela');
+const ctx = cv.getContext('2d');
+
+// ── aleatório com semente ──
+function mulberry(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function hash(i, j) { let h = (i * 374761393 + j * 668265263) | 0; h = (h ^ (h >>> 13)) * 1274126177 | 0; return ((h ^ (h >>> 16)) >>> 0) / 4294967296; }
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const lerp = (a, b, k) => a + (b - a) * k;
+const io = k => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;      // ease in-out
+const oo = k => 1 - Math.pow(1 - k, 3);                                           // ease out
+const fase = (t, a, b) => clamp((t - a) / (b - a));
+
+// ── textura de papel (grão + fibras), gerada uma vez ──
+function texturaPapel(semente, claro) {
+  const c = document.createElement('canvas'); c.width = c.height = 512;
+  const g = c.getContext('2d'); const r = mulberry(semente);
+  const img = g.createImageData(512, 512); const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const v = r();
+    if (v < .5) { d[i] = d[i + 1] = d[i + 2] = 0; d[i + 3] = (.5 - v) * 70; }
+    else { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = (v - .5) * (claro ? 60 : 40); }
+  }
+  g.putImageData(img, 0, 0);
+  // manchas suaves (polpa irregular)
+  for (let k = 0; k < 40; k++) {
+    const x = r() * 512, y = r() * 512, rr = 20 + r() * 70;
+    const gr = g.createRadialGradient(x, y, 0, x, y, rr);
+    const a = .05 + r() * .05; const cor = r() < .5 ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`;
+    gr.addColorStop(0, cor); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.fillRect(x - rr, y - rr, rr * 2, rr * 2);
+  }
+  // fibras
+  for (let k = 0; k < 520; k++) {
+    let x = r() * 512, y = r() * 512, ang = r() * Math.PI * 2;
+    g.beginPath(); g.moveTo(x, y);
+    const n = 4 + (r() * 6 | 0);
+    for (let s = 0; s < n; s++) { ang += (r() - .5) * .9; x += Math.cos(ang) * 4; y += Math.sin(ang) * 4; g.lineTo(x, y); }
+    g.strokeStyle = r() < .55 ? `rgba(255,255,255,${.08 + r() * .14})` : `rgba(0,0,0,${.06 + r() * .1})`;
+    g.lineWidth = .6 + r() * .8; g.stroke();
+  }
+  return c;
+}
+let PAT, PAT2;
+
+// ── formas de papel recortado: contorno irregular pré-calculado ──
+function contorno(semente, n, baixa, rasgo) {      // pontos (unidade) de um blob
+  const r = mulberry(semente); const fs = [];
+  for (let k = 1; k <= 4; k++) fs.push([k + 1, r() * 6.28, (r() * baixa) / k]);
+  const pts = [];
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2;
+    let rad = 1; for (const [f, p, am] of fs) rad += am * Math.sin(f * a + p);
+    rad += (r() - .5) * rasgo;
+    pts.push([Math.cos(a) * rad, Math.sin(a) * rad]);
+  }
+  return pts;
+}
+function caminho(pts, cx, cy, sx, sy, rot = 0) {
+  const c = Math.cos(rot), s = Math.sin(rot);
+  ctx.beginPath();
+  pts.forEach(([x, y], i) => { const X = cx + (x * c - y * s) * sx, Y = cy + (x * s + y * c) * sy; i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y); });
+  ctx.closePath();
+}
+// preencher "papel": cor + sombra projetada real + textura por cima
+let CAM = { x: 0, y: 0, s: 1 };
+function papel(cor, sombra = 1, pat = PAT, alfaTex = .9) {
+  ctx.save();
+  if (sombra > 0) {
+    ctx.shadowColor = `rgba(0,0,0,${.42 + .1 * sombra})`;
+    ctx.shadowBlur = 6 + 10 * sombra; ctx.shadowOffsetX = 3 + 7 * sombra; ctx.shadowOffsetY = 4 + 9 * sombra;
+  }
+  ctx.fillStyle = cor; ctx.fill();
+  ctx.restore();
+  ctx.save(); ctx.globalAlpha = alfaTex; ctx.fillStyle = pat; ctx.fill(); ctx.restore();
+}
+function borda(cor = 'rgba(255,255,255,.22)', lw = 1.6) { ctx.save(); ctx.strokeStyle = cor; ctx.lineWidth = lw; ctx.stroke(); ctx.restore(); }
+
+// ── peças pré-calculadas ──
+const CIRC = contorno(11, 180, .004, .006);
+const CONT = [   // continentes no espaço da Terra (unidade = raio)
+  { x: -.34, y: -.28, sx: .30, sy: .24, rot: .4, cor: '#6fae4f', sem: 21 },
+  { x: -.18, y: .30, sx: .20, sy: .30, rot: -.2, cor: '#d39b5c', sem: 22 },
+  { x: .34, y: -.18, sx: .26, sy: .19, rot: -.6, cor: '#5c9440', sem: 23 },
+  { x: .46, y: .32, sx: .17, sy: .13, rot: .9, cor: '#c98b56', sem: 24 },
+  { x: .02, y: -.02, sx: .10, sy: .08, rot: 0, cor: '#87c065', sem: 25 },
+].map(c => ({ ...c, pts: contorno(c.sem, 110, .55, .05) }));
+const NUVENS = [
+  { x: -.55, y: -.05, s: .17, sem: 31, vel: .028 }, { x: .15, y: -.52, s: .14, sem: 32, vel: .035 },
+  { x: .25, y: .55, s: .16, sem: 33, vel: .03 }, { x: -.1, y: .1, s: .12, sem: 34, vel: .04 },
+].map(n => ({ ...n, pts: contorno(n.sem, 90, .5, .03) }));
+const GELO_N = contorno(41, 90, .3, .07), GELO_S = contorno(42, 90, .3, .07);
+const SOMBRA_TERM = contorno(43, 120, .01, .02);
+const AZUIS = ['#1d5bb5', '#2a7bd8', '#2266c2', '#3b8de2', '#1a52a6', '#2f80da', '#2470cc', '#4596e6', '#1e5fb9'];
+const NF = AZUIS.length;
+// estrelas de papel
+const ESTRELAS = (() => { const r = mulberry(7); const a = []; for (let i = 0; i < 64; i++) a.push({ x: r() * 2600 - 340, y: r() * 1500 - 210, s: 6 + r() * r() * 18, rot: r() * 6, cor: r() < .25 ? '#FACC15' : (r() < .5 ? '#f3ead6' : '#d9e6f2'), prof: .08 + r() * .22, pisca: r() * 6 }); return a; })();
+const NEBULA = [0, 1, 2].map(i => ({ pts: contorno(60 + i, 140, .25, .03), x: [-200, 700, 1500][i], y: [250, 900, 120][i], sx: [700, 900, 600][i], sy: [160, 140, 120][i], rot: [-.25, .15, -.1][i], cor: ['#17203a', '#1a1d3d', '#152542'][i] }));
+// bola de água amassada: vértices em anéis
+const BOLA = (() => { const r = mulberry(91); const an = [0, .38, .72, 1]; const set = 13; const v = [];
+  for (let a = 0; a < an.length; a++) { v.push([]); for (let k = 0; k < set; k++) { const ang = (k + (a % 2) * .5 + (r() - .5) * .35) / set * 6.283; const rad = a === 0 ? 0 : an[a] * (a === 3 ? .95 + r() * .08 : .9 + r() * .2); v[a].push([Math.cos(ang) * rad, Math.sin(ang) * rad, r()]); } }
+  return v; })();
+const ROTULOS = {};
+// ─────────────────────────────────────────────────────────────────────────
+
+// Mundo: Terra em (-150, 20) raio 330; bola de água em (430,-40)
+const E = { x: -150, y: 20, R: 330 }, S = { x: 430, y: -40, R: 330 * 1385 / 12742 }, D = { R: 330 * 273 / 12742, dx: -9, dy: 12 };
+
+function camera(t) {
+  // 0–2.8 Terra no centro · 2.8–3.6 abre para mostrar a direita · 6.9–8.2 mergulha na bola · 9.4+ sobe para o fecho
+  let x = lerp(-150, -135, fase(t, 0, 2.8)), y = lerp(20, 10, fase(t, 0, 2.8)), s = lerp(1.32, 1.26, fase(t, 0, 2.8));
+  const a = io(fase(t, 2.8, 3.8)); x = lerp(x, 140, a); y = lerp(y, -10, a); s = lerp(s, 1.2, a);
+  const b = io(fase(t, 3.8, 6.9)); x = lerp(x, 170, b); s = lerp(s, 1.16, b);           // deriva lenta
+  const c = io(fase(t, 6.9, 8.2)); x = lerp(x, S.x + 6, c); y = lerp(y, S.y, c); s = lerp(s, 5.0, c);
+  const d = io(fase(t, 9.3, 10.3)); y = lerp(y, S.y + 34, d); x = lerp(x, S.x - 24, d); s = lerp(s, 4.6, d);
+  s *= 1 + .015 * fase(t, 10.3, 12);
+  return { x, y, s };
+}
+function mundo(cam, par = 1) {  // transforma do mundo para a tela
+  const s = Math.pow(cam.s, par);
+  ctx.setTransform(s, 0, 0, s, W / 2 - cam.x * s * par, H / 2 - cam.y * s * par);
+}
+const tela = p => ({ x: W / 2 + (p.x - CAM.x) * CAM.s, y: H / 2 + (p.y - CAM.y) * CAM.s });
+
+function tremor(id, f, amp = 1) { return { x: (hash(id, f) - .5) * 2.2 * amp, y: (hash(id + 99, f) - .5) * 2.2 * amp, r: (hash(id + 7, f) - .5) * .008 * amp }; }
+
+// ── fundo ──
+function fundo(t, f) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.fillStyle = '#0e1426'; ctx.fillRect(0, 0, W, H);
+  ctx.save(); ctx.globalAlpha = .55; ctx.fillStyle = PAT2; ctx.fillRect(0, 0, W, H); ctx.restore();
+  // tiras de "nebulosa" (papel escuro sobreposto)
+  NEBULA.forEach((n, i) => {
+    const px = -CAM.x * .05, py = -CAM.y * .05, tr = tremor(200 + i, f, .6);
+    ctx.setTransform(1, 0, 0, 1, px, py);
+    caminho(n.pts, n.x + tr.x + Math.sin(t * .4 + i) * 8, n.y + tr.y, n.sx, n.sy, n.rot);
+    papel(n.cor, .6, PAT2, .7);
+  });
+  // estrelas de papel
+  const zs = Math.pow(CAM.s, .18);
+  ESTRELAS.forEach((e, i) => {
+    const tr = tremor(300 + i, f, .8);
+    const x = W / 2 + (e.x - W / 2 - CAM.x * e.prof) * zs + tr.x, y = H / 2 + (e.y - H / 2 - CAM.y * e.prof) * zs + tr.y;
+    const pul = 1 + .18 * Math.sin(t * 2.2 + e.pisca) * (e.s > 14 ? 1 : .4);
+    ctx.setTransform(1, 0, 0, 1, x, y); ctx.rotate(e.rot + t * .15 + tr.r * 20);
+    estrela(e.s * zs * pul);
+    papel(e.cor, .35, PAT, .8);
+  });
+}
+function estrela(r) { ctx.beginPath(); for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283 - 1.5708, rr = k % 2 ? r * .45 : r; ctx[k ? 'lineTo' : 'moveTo'](Math.cos(a) * rr, Math.sin(a) * rr); } ctx.closePath(); }
+
+// ── tira de oceano (faixa ondulada) ──
+function faixa(i, t, x0, x1) {
+  const R = E.R, top = -R + (2 * R) * i / NF - 6, bot = -R + (2 * R) * (i + 1) / NF + 8;
+  const fz = t * 2.4 + i * 1.3, amp = 6;
+  ctx.beginPath();
+  for (let x = x0; x <= x1 + .1; x += 12) ctx[x === x0 ? 'moveTo' : 'lineTo'](x, top + amp * Math.sin(x * .02 + fz));
+  for (let x = x1; x >= x0 - .1; x -= 12) ctx.lineTo(x, bot + amp * Math.sin(x * .02 + fz + .8));
+  ctx.closePath();
+}
+// tempo de cada faixa saindo
+const SAI0 = 3.0, SAI_PASSO = .2, SAI_DUR = 1.6;
+const pFaixa = (i, t) => fase(t, SAI0 + i * SAI_PASSO, SAI0 + i * SAI_PASSO + SAI_DUR);
+
+function terra(t, f) {
+  const tr = tremor(1, f, .5);
+  mundo(CAM);
+  ctx.translate(E.x + tr.x / CAM.s, E.y + tr.y / CAM.s); ctx.rotate(tr.r);
+  const R = E.R;
+  // anel de atmosfera (papel vegetal azul claro, atrás)
+  caminho(CIRC, 0, 0, R * 1.055, R * 1.055); papel('rgba(140,200,242,.55)', .8, PAT, .6);
+  // fundo do mar (aparece quando a água sai)
+  caminho(CIRC, 0, 0, R, R); papel('#d8b98a', 1.3, PAT, 1);
+  ctx.save(); caminho(CIRC, 0, 0, R, R); ctx.clip();
+  // marcas do fundo do mar (rugas de papel kraft)
+  ctx.save(); ctx.globalAlpha = .35; ctx.strokeStyle = '#b48e5c'; ctx.lineWidth = 4;
+  for (let k = 0; k < 7; k++) { ctx.beginPath(); for (let x = -R; x <= R; x += 20) ctx[x === -R ? 'moveTo' : 'lineTo'](x, -R + k * R / 3.2 + 30 * Math.sin(x * .013 + k)); ctx.stroke(); }
+  ctx.restore();
+  // faixas de oceano, de baixo para cima (a sombra de cada uma cai na de baixo)
+  for (let i = NF - 1; i >= 0; i--) {
+    const p = pFaixa(i, t);
+    const x0 = -R - 10 + (2 * R + 20) * io(clamp(p / .5));
+    if (x0 >= R) continue;
+    faixa(i, t, x0, R + 10); papel(AZUIS[i], .45, PAT, .9); borda('rgba(255,255,255,.18)', 1.5);
+  }
+  // gelo (também é água): encolhe junto
+  const g = 1 - io(fase(t, 4.6, 6.0));
+  if (g > 0) {
+    caminho(GELO_N, 0, -R * .9, R * .42 * g, R * .14 * g); papel('#f4fafd', .6);
+    caminho(GELO_S, 0, R * .92, R * .5 * g, R * .13 * g); papel('#eef6fb', .6);
+  }
+  // continentes (papel rasgado: alma branca + cor por cima)
+  const deriva = Math.sin(t * .35) * .03;
+  CONT.forEach((c, k) => {
+    const tc = tremor(10 + k, f, .7);
+    const cx = (c.x + deriva) * R + tc.x, cy = c.y * R + tc.y;
+    caminho(c.pts, cx, cy, c.sx * R * 1.04, c.sy * R * 1.06, c.rot); papel('#f1e8d4', .9);
+    caminho(c.pts, cx - 2, cy - 2, c.sx * R, c.sy * R, c.rot); papel(c.cor, 0, PAT, 1);
+  });
+  // nuvens (papel branco, sobem mais alto = sombra maior)
+  NUVENS.forEach((n, k) => {
+    const tn = tremor(20 + k, f, 1);
+    let nx = ((n.x + t * n.vel + 1.3) % 2.6) - 1.3;
+    caminho(n.pts, nx * R + tn.x, n.y * R + tn.y, n.s * R * 1.3, n.s * R * .55, 0); papel('#fbfaf4', 1.4, PAT, .55);
+  });
+  // luz: sombra do terminador (papel escuro translúcido) + brilho
+  caminho(SOMBRA_TERM, R * .42, R * .38, R * 1.05, R * 1.05); ctx.save(); ctx.fillStyle = 'rgba(8,12,32,.34)'; ctx.fill(); ctx.restore();
+  const lg = ctx.createRadialGradient(-R * .45, -R * .5, 0, -R * .45, -R * .5, R * .9);
+  lg.addColorStop(0, 'rgba(255,248,225,.28)'); lg.addColorStop(1, 'rgba(255,248,225,0)');
+  ctx.fillStyle = lg; ctx.fillRect(-R, -R, 2 * R, 2 * R);
+  ctx.restore();
+  caminho(CIRC, 0, 0, R, R); borda('rgba(255,255,255,.25)', 2);
+}
+
+// ── fitas de água voando da Terra para a bola ──
+function bez(p0, p1, p2, p3, u) { const v = 1 - u; return [v * v * v * p0[0] + 3 * v * v * u * p1[0] + 3 * v * u * u * p2[0] + u * u * u * p3[0], v * v * v * p0[1] + 3 * v * v * u * p1[1] + 3 * v * u * u * p2[1] + u * u * u * p3[1]]; }
+function fitas(t, f) {
+  mundo(CAM);
+  for (let i = 0; i < NF; i++) {
+    const p = pFaixa(i, t); if (p <= 0 || p >= 1) continue;
+    const yy = E.y - E.R + 2 * E.R * (i + .5) / NF;
+    const xx = E.x + Math.sqrt(Math.max(0, E.R * E.R - (yy - E.y) ** 2)) - 6;
+    const P0 = [xx, yy], P1 = [xx + 150, yy - 120 - i * 14], P2 = [S.x - 170, S.y - 140 + i * 30], P3 = [S.x, S.y];
+    const ub = io(clamp(p / .78)), ua = io(clamp((p - .3) / .7));
+    if (ub - ua < .005) continue;
+    const n = 36, lado1 = [], lado2 = [];
+    for (let k = 0; k <= n; k++) {
+      const u = lerp(ua, ub, k / n), q = bez(P0, P1, P2, P3, u), q2 = bez(P0, P1, P2, P3, Math.min(1, u + .01));
+      let dx = q2[0] - q[0], dy = q2[1] - q[1]; const L = Math.hypot(dx, dy) || 1; dx /= L; dy /= L;
+      const w = (2 * E.R / NF) * .5 * (.35 + .65 * Math.sin(Math.PI * k / n)) * (1 - .55 * u);
+      const ond = 7 * Math.sin(u * 18 + t * 9 + i);
+      lado1.push([q[0] - dy * (w + ond), q[1] + dx * (w + ond)]); lado2.push([q[0] + dy * (w - ond), q[1] - dx * (w - ond)]);
+    }
+    ctx.beginPath(); lado1.forEach(([x, y], k) => ctx[k ? 'lineTo' : 'moveTo'](x, y)); lado2.reverse().forEach(([x, y]) => ctx.lineTo(x, y)); ctx.closePath();
+    papel(AZUIS[i], 1.2, PAT, .9); borda('rgba(255,255,255,.28)', 1.5);
+  }
+  // pedacinhos de gelo voando
+  for (let k = 0; k < 6; k++) {
+    const p = fase(t, 4.7 + k * .17, 5.9 + k * .17); if (p <= 0 || p >= 1) continue;
+    const P0 = [E.x + (k % 2 ? 60 : -40), E.y + (k % 2 ? E.R * .92 : -E.R * .9)], q = bez(P0, [P0[0] + 300, P0[1] - 200], [S.x - 120, S.y - 90], [S.x, S.y], io(p));
+    ctx.save(); ctx.translate(q[0], q[1]); ctx.rotate(p * 9 + k); ctx.beginPath(); ctx.rect(-9, -6, 18, 12); papel('#f4fafd', .8); ctx.restore();
+  }
+}
+
+// ── a bola de água: papel azul amassado ──
+function chegou(t) { let a = 0; for (let i = 0; i < NF; i++) a += clamp((pFaixa(i, t) - .55) / .45); a += fase(t, 5.3, 6.4) * .6; return a / (NF + .6); }
+function bola(t, f) {
+  const k = chegou(t); if (k <= 0) return;
+  const r = S.R * (.25 + .75 * Math.sqrt(k)) * (k >= 1 ? 1 : 1);
+  const tr = tremor(5, f, .6);
+  mundo(CAM);
+  ctx.translate(S.x + tr.x / CAM.s, S.y + tr.y / CAM.s); ctx.rotate(t * .12 + tr.r);
+  // silhueta (sombra projetada)
+  const fr = Math.floor(f / 2);  // o papel "respira" a cada 2 quadros
+  const vert = (a, s) => { const v = BOLA[a][((s % 13) + 13) % 13]; const j = a ? .03 * (hash(a * 31 + s, fr) - .5) : 0; return [v[0] * r * (1 + j), v[1] * r * (1 + j), v[2]]; };
+  ctx.beginPath(); for (let s = 0; s < 13; s++) { const v = vert(3, s); ctx[s ? 'lineTo' : 'moveTo'](v[0], v[1]); } ctx.closePath();
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.6)'; ctx.shadowBlur = 22; ctx.shadowOffsetX = 12; ctx.shadowOffsetY = 18; ctx.fillStyle = '#1d5bb5'; ctx.fill(); ctx.restore();
+  // facetas com luz vinda do alto à esquerda
+  const L = [-.5, -.62, .6];
+  const faceta = (pts, semente) => {
+    const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length / r, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length / r;
+    const nz = Math.sqrt(Math.max(.05, 1 - cx * cx - cy * cy));
+    const tx = cx + (hash(semente, 3) - .5) * .9, ty = cy + (hash(semente, 4) - .5) * .9;
+    let b = (tx * L[0] + ty * L[1] + nz * L[2]) / Math.hypot(tx, ty, nz); b = clamp(.48 + b * .8);
+    const c1 = [12, 48, 128], c2 = [118, 186, 240];
+    ctx.beginPath(); pts.forEach(([x, y], i) => ctx[i ? 'lineTo' : 'moveTo'](x, y)); ctx.closePath();
+    ctx.fillStyle = `rgb(${lerp(c1[0], c2[0], b) | 0},${lerp(c1[1], c2[1], b) | 0},${lerp(c1[2], c2[2], b) | 0})`; ctx.fill();
+    ctx.save(); ctx.globalAlpha = .85; ctx.fillStyle = PAT; ctx.fill(); ctx.restore();
+    ctx.save(); ctx.lineJoin = 'round'; ctx.strokeStyle = b > .55 ? 'rgba(235,248,255,.3)' : 'rgba(5,20,60,.4)'; ctx.lineWidth = Math.max(.5, r * .01); ctx.stroke(); ctx.restore();
+  };
+  for (let a = 0; a < 3; a++) for (let s = 0; s < 13; s++) {
+    const off = a % 2 ? 0 : 0;
+    const p = [vert(a, s), vert(a, s + 1), vert(a + 1, s + 1 + off), vert(a + 1, s + off)];
+    if (a === 0) { faceta([vert(0, 0), vert(1, s), vert(1, s + 1)], 500 + s); continue; }
+    // divide cada quadrilátero em 2 triângulos (dobras)
+    const diag = hash(a * 9 + s, 1) < .5;
+    if (diag) { faceta([p[0], p[1], p[2]], 600 + a * 20 + s); faceta([p[0], p[2], p[3]], 700 + a * 20 + s); }
+    else { faceta([p[0], p[1], p[3]], 600 + a * 20 + s); faceta([p[1], p[2], p[3]], 700 + a * 20 + s); }
+  }
+  // brilho de papel acetinado
+  const hg = ctx.createRadialGradient(-r * .4, -r * .45, 0, -r * .4, -r * .45, r * .7);
+  hg.addColorStop(0, 'rgba(255,255,255,.35)'); hg.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.beginPath(); for (let s = 0; s < 13; s++) { const v = vert(3, s); ctx[s ? 'lineTo' : 'moveTo'](v[0], v[1]); } ctx.closePath();
+  ctx.fillStyle = hg; ctx.fill();
+}
+
+// ── a bolinha de água doce ──
+function doce(t, f) {
+  const p = fase(t, 8.1, 8.45); if (p <= 0) return;
+  // 3 quadros de "carimbo": grande → menor → certo
+  const fq = Math.floor((t - 8.1) * FPS_PAPEL);
+  const esc = [1.6, .8, 1.15, .95, 1][Math.min(4, fq)];
+  const tr = tremor(6, f, .5);
+  mundo(CAM);
+  const x = S.x + D.dx + tr.x / CAM.s * .5, y = S.y + D.dy + tr.y / CAM.s * .5, r = D.R * esc;
+  // anel tracejado de papel ao redor (para achar a bolinha)
+  ctx.save(); ctx.translate(x, y); ctx.rotate(t * .8);
+  ctx.setLineDash([r * .35, r * .25]); ctx.lineWidth = r * .16; ctx.strokeStyle = '#FACC15';
+  ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 8; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 6;
+  ctx.beginPath(); ctx.arc(0, 0, r * 1.75, 0, 6.283); ctx.stroke(); ctx.restore();
+  caminho(CIRC, x, y, r, r); papel('#9fe3ff', 1.1, PAT, .8); borda('rgba(255,255,255,.7)', r * .06);
+  // reflexo
+  ctx.beginPath(); ctx.ellipse(x - r * .35, y - r * .38, r * .32, r * .2, -.6, 0, 6.283); ctx.fillStyle = 'rgba(255,255,255,.75)'; ctx.fill();
+}
+
+// ── etiquetas de papel coladas (espaço de tela) ──
+function etiqueta(id, linhas, x, y, rot, t, t0, t1, opts = {}) {
+  if (t < t0 || (t1 && t > t1 + .5)) return null;
+  const fq = Math.floor((t - t0) * FPS_PAPEL);
+  let esc = [1.28, .94, 1.04, 1][Math.min(3, fq)], cai = 0, gira = 0;
+  if (t1 && t > t1) { const q = Math.floor((t - t1) * FPS_PAPEL); cai = q * q * 14; gira = q * .07; }
+  const tr = tremor(400 + id, Math.floor(t * FPS_PAPEL), 1);
+  ctx.setTransform(1, 0, 0, 1, x + tr.x, y + tr.y + cai); ctx.rotate(rot + tr.r * 2 + gira); ctx.scale(esc, esc);
+  // medir
+  let lw = 0, lh = 0; const pad = opts.pad || 30;
+  linhas.forEach(l => { ctx.font = l.f; const m = ctx.measureText(l.t); lw = Math.max(lw, m.width); lh += l.h; });
+  const w = lw + pad * 2, h = lh + pad * 1.4;
+  if (!ROTULOS[id]) ROTULOS[id] = contorno(800 + id, 60, .004, .012);
+  // papel retangular com borda irregular
+  ctx.beginPath(); const pts = ROTULOS[id]; const n = pts.length;
+  for (let k = 0; k < n; k++) {
+    const u = k / n; let px, py; const jit = (pts[k][0] * 0 + (hash(id, k) - .5)) * 3;
+    if (u < .25) { px = -w / 2 + w * (u / .25); py = -h / 2 + jit; }
+    else if (u < .5) { px = w / 2 + jit; py = -h / 2 + h * ((u - .25) / .25); }
+    else if (u < .75) { px = w / 2 - w * ((u - .5) / .25); py = h / 2 + jit; }
+    else { px = -w / 2 + jit; py = h / 2 - h * ((u - .75) / .25); }
+    ctx[k ? 'lineTo' : 'moveTo'](px, py);
+  }
+  ctx.closePath(); papel(opts.cor || '#f3ead6', 1, PAT, .9);
+  // fita adesiva
+  ctx.save(); ctx.rotate(-.06); ctx.beginPath();
+  const fw = Math.min(150, w * .32); ctx.moveTo(-fw / 2, -h / 2 - 16);
+  for (let k = 0; k <= 6; k++) ctx.lineTo(-fw / 2 + fw * k / 6, -h / 2 - 16 + (k % 2) * 3);
+  ctx.lineTo(fw / 2 + 3, -h / 2 + 18); for (let k = 6; k >= 0; k--) ctx.lineTo(-fw / 2 + fw * k / 6, -h / 2 + 18 + (k % 2) * 3);
+  ctx.closePath(); ctx.fillStyle = 'rgba(245,236,200,.62)'; ctx.fill(); ctx.restore();
+  // texto
+  let yy = -lh / 2 + pad * .2;
+  linhas.forEach(l => { ctx.font = l.f; ctx.fillStyle = l.c || '#0c0c10'; ctx.textBaseline = 'top'; ctx.textAlign = 'center'; ctx.fillText(l.t, 0, yy + (l.dy || 0)); yy += l.h; });
+  return { w: w * esc, h: h * esc };
+}
+// barbante de papel ligando etiqueta ao alvo
+function barbante(x0, y0, x1, y1, t, t0, t1) {
+  if (t < t0 + .12 || (t1 && t > t1)) return;
+  const k = io(clamp((t - t0 - .12) / .5)); const fq = Math.floor(t * FPS_PAPEL);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const xe = lerp(x0, x1, k), ye = lerp(y0, y1, k), mx = (x0 + xe) / 2 + (hash(9, fq) - .5) * 3, my = (y0 + ye) / 2 + 40;
+  ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.5)'; ctx.shadowBlur = 6; ctx.shadowOffsetX = 4; ctx.shadowOffsetY = 6;
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.quadraticCurveTo(mx, my, xe, ye); ctx.strokeStyle = '#f3ead6'; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.stroke();
+  ctx.beginPath(); ctx.arc(xe, ye, 9, 0, 6.283); ctx.fillStyle = '#FACC15'; ctx.fill(); ctx.restore();
+}
+
+// ── fecho: cartão amarelo de papel ──
+const CARTAO = contorno(901, 80, .002, .01);
+function fecho(t, f) {
+  if (t < 9.55) return;
+  const fq = Math.floor((t - 9.55) * FPS_PAPEL);
+  const ys = [1320, 1150, 1000, 905, 862, 848, 852, 850]; const y = ys[Math.min(ys.length - 1, fq)];
+  const tr = tremor(700, f, .8);
+  ctx.setTransform(1, 0, 0, 1, W / 2 + tr.x, y + tr.y); ctx.rotate(-.012 + tr.r);
+  const w = 1240, h = 300;
+  ctx.beginPath(); const n = CARTAO.length;
+  for (let k = 0; k < n; k++) { const u = k / n, j = (hash(901, k) - .5) * 5; let px, py;
+    if (u < .25) { px = -w / 2 + w * u / .25; py = -h / 2 + j; } else if (u < .5) { px = w / 2 + j; py = -h / 2 + h * (u - .25) / .25; }
+    else if (u < .75) { px = w / 2 - w * (u - .5) / .25; py = h / 2 + j; } else { px = -w / 2 + j; py = h / 2 - h * (u - .75) / .25; }
+    ctx[k ? 'lineTo' : 'moveTo'](px, py); }
+  ctx.closePath(); papel('#FACC15', 1.5, PAT, .8);
+  ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillStyle = '#0c0c10';
+  ctx.font = '700 66px Fredoka'; ctx.fillText('Sua pergunta de ciência', 0, -78);
+  ctx.fillText('vira desenho animado', 0, 0);
+  // tira preta colada com o CTA
+  if (fq >= 6) {
+    const e = [1.3, .95, 1][Math.min(2, fq - 6)];
+    ctx.save(); ctx.translate(0, 92); ctx.rotate(.02); ctx.scale(e, e);
+    ctx.beginPath(); const bw = 640, bh = 76; ctx.moveTo(-bw / 2, -bh / 2);
+    for (let k = 0; k <= 10; k++) ctx.lineTo(-bw / 2 + bw * k / 10, -bh / 2 + (hash(950, k) - .5) * 5);
+    ctx.lineTo(bw / 2 + 4, bh / 2); for (let k = 10; k >= 0; k--) ctx.lineTo(-bw / 2 + bw * k / 10, bh / 2 + (hash(960, k) - .5) * 5);
+    ctx.closePath(); papel('#0c0c10', .8, PAT, .5);
+    ctx.font = '800 48px Sora'; ctx.fillStyle = '#FACC15'; ctx.fillText('grátis no inema.club', 0, 3); ctx.restore();
+  }
+}
+
+// ── luz de estúdio: vinheta + pequena oscilação de exposição por quadro (stop-motion) ──
+function luz(f) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  const g = ctx.createRadialGradient(W * .4, H * .38, H * .2, W * .5, H * .5, H * 1.05);
+  g.addColorStop(0, 'rgba(255,236,190,.06)'); g.addColorStop(.6, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.5)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const fl = (hash(77, f) - .5) * .05;
+  ctx.fillStyle = fl > 0 ? `rgba(255,245,220,${fl * .6})` : `rgba(0,0,0,${-fl})`; ctx.fillRect(0, 0, W, H);
+}
+
+// ═════════ quadro ═════════
+function renderAt(tReal) {
+  if (!PAT) return;
+  const f = Math.floor(Math.min(DUR - 1e-4, Math.max(0, tReal)) * FPS_PAPEL);   // passo segurado: 12 q/s
+  const t = f / FPS_PAPEL;
+  CAM = camera(t);
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
+  fundo(t, f);
+  fitas(t, f);
+  terra(t, f);
+  bola(t, f);
+  doce(t, f);
+  // rótulos
+  const eT = tela({ x: E.x + E.R * .62, y: E.y - E.R * .72 });
+  const tagT = { x: Math.min(eT.x + 230, 1560), y: Math.max(eT.y - 70, 120) };
+  barbante(tagT.x - 120, tagT.y + 40, eT.x, eT.y, t, .9, 6.0);
+  etiqueta(1, [{ t: 'Terra · 12.742 km', f: '700 56px Fredoka', h: 66 }], tagT.x, tagT.y, -.04, t, .9, 6.0);
+  const sT = tela({ x: S.x - S.R * .2, y: S.y + S.R * .85 });
+  const tagS = { x: sT.x - 120, y: Math.min(sT.y + 170, 880) };
+  barbante(tagS.x + 40, tagS.y - 50, sT.x, sT.y, t, 6.35, 9.3);
+  etiqueta(2, [{ t: 'toda a água', f: '700 54px Fredoka', h: 62 }, { t: '1.385 km', f: '700 44px Fredoka', h: 50, c: '#1d5bb5' }], tagS.x, tagS.y, .035, t, 6.35, 9.3);
+  const dT = tela({ x: S.x + D.dx + D.R * 1.4, y: S.y + D.dy });
+  const tagD = { x: Math.min(dT.x + 400, 1580), y: dT.y - 110 };
+  barbante(tagD.x - 220, tagD.y + 50, dT.x, dT.y, t, 8.45, null);
+  etiqueta(3, [{ t: 'água doce líquida', f: '700 50px Fredoka', h: 58 }, { t: '273 km', f: '700 44px Fredoka', h: 52, c: '#1d5bb5' }, { t: 'menos de 1%', f: '800 40px Sora', h: 48, c: '#0c0c10' }], tagD.x, tagD.y, -.03, t, 8.45, null);
+  fecho(t, f);
+  etiqueta(9, [{ t: 'Fonte: USGS', f: '700 32px Fredoka', h: 38 }], 175, 1020, .02, t, .3, null, { pad: 20 });
+  luz(f);
+}
+
+// ═════════ preparação (fontes + texturas) e protocolo de busca ═════════
+window.__timelines = window.__timelines || {};
+const proxy = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(proxy, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => renderAt(proxy.t) }, 0);
+window.__timelines['main'] = tl;
+window.addEventListener('hf-seek', e => renderAt(e.detail.time));
+window.__hf = window.__hf || {}; window.__hf.buildReady = window.__hf.buildReady || {};
+window.__hf.buildReady.papel = Promise.all([
+  document.fonts.load('700 56px Fredoka'), document.fonts.load('800 48px Sora'),
+]).then(() => {
+  const c1 = texturaPapel(3, true), c2 = texturaPapel(4, false);
+  PAT = ctx.createPattern(c1, 'repeat'); PAT2 = ctx.createPattern(c2, 'repeat');
+  renderAt(0);
+});
+</script>
+</body>
+</html>

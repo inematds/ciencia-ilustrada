@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Água da Terra · parallax</title>
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Sora"; src: url("assets/fonts/Sora.ttf") format("truetype"); font-weight: 100 800; }
+@font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+:root {
+  --preto: #0c0c10;
+  --amarelo: #FACC15;
+  --branco: #F6F3EA;
+  --agua: #7CC4FF;
+  --tinta: rgba(8, 10, 22, 0.62);
+}
+html, body { margin: 0; background: var(--preto); }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--preto); }
+.abs { position: absolute; left: 0; top: 0; }
+#fundo { width: 1920px; height: 1080px; transform-origin: 50% 50%; }
+#fundo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+canvas { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#cam { width: 1920px; height: 1080px; transform-origin: 0 0; }
+.ancora { position: absolute; transform-origin: 50% 50%; }
+.ancora img, .ancora .sombra { position: absolute; inset: 0; width: 100%; height: 100%; }
+#terra { left: 285.6px; top: 105.6px; width: 828.8px; height: 828.8px; }
+#terra .sombra { border-radius: 50%; inset: 5.36%; width: auto; height: auto; }
+#agua-anc { left: 1079.8px; top: 249.8px; width: 360.4px; height: 360.4px; transform: scale(0.25); }
+#agua-cresce, #agua-gira { position: absolute; inset: 0; }
+#agua-anc .anel { position: absolute; inset: 0; border-radius: 50%; border: 6px solid rgba(190, 230, 255, 0.9); opacity: 0; }
+#doce-anc { left: 1216.2px; top: 389.4px; width: 63.4px; height: 63.4px; transform: scale(0.25); }
+#doce { position: absolute; inset: 0; border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffffff 0 12%, #bff3ff 26%, #3fd0ff 58%, #0e7fd0 100%);
+  box-shadow: 0 0 18px 6px rgba(140, 235, 255, 0.85), 0 0 60px 20px rgba(80, 200, 255, 0.35); }
+#doce-aro { position: absolute; inset: -10px; opacity: 0; border-radius: 50%; border: 4px solid rgba(250, 204, 21, 0.95); box-shadow: 0 0 16px rgba(250,204,21,0.6); }
+#doce-anc .ping { position: absolute; inset: -6px; border-radius: 50%; border: 4px solid rgba(250, 204, 21, 0.95); opacity: 0; }
+#luz { width: 1920px; height: 1080px; pointer-events: none; mix-blend-mode: screen;
+  background: radial-gradient(ellipse 900px 700px at -6% 30%, rgba(255, 196, 110, 0.32), rgba(255, 170, 80, 0) 70%); }
+#vinheta { width: 1920px; height: 1080px; background: radial-gradient(ellipse 75% 70% at 50% 50%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.62) 100%); }
+#grao { width: 1920px; height: 1080px; opacity: 0.09; mix-blend-mode: overlay; image-rendering: pixelated; }
+
+.rot { position: absolute; left: 0; top: 0; will-change: transform; }
+.rot .c { font-family: "Fredoka", sans-serif; font-weight: 700; color: var(--branco); white-space: nowrap;
+  text-shadow: 0 2px 0 rgba(0,0,0,0.5), 0 6px 22px rgba(0,0,0,0.65); }
+.pil { display: inline-block; padding: 14px 26px 16px; border-radius: 18px; background: var(--tinta);
+  border: 2px solid rgba(255, 255, 255, 0.14); }
+.rot .k { font-size: 52px; line-height: 1.05; }
+.rot .n { color: var(--amarelo); }
+.rot .s { font-size: 40px; color: var(--agua); }
+.rot .m { display: block; font-size: 46px; color: var(--amarelo); margin-top: 6px; }
+#fio { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; overflow: visible; }
+
+#fecho { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px;
+  background: linear-gradient(180deg, rgba(12,12,16,0) 30%, rgba(12,12,16,0.78) 72%, rgba(12,12,16,0.9) 100%); }
+#cta { position: absolute; left: 0; width: 1920px; top: 700px; text-align: center; }
+#cta .l1 { display: block; font-family: "Sora", sans-serif; font-weight: 700; font-size: 66px; color: var(--branco); letter-spacing: -0.5px;
+  text-shadow: 0 4px 24px rgba(0,0,0,0.6); }
+#cta .l2 { display: inline-block; margin-top: 26px; font-family: "Sora", sans-serif; font-weight: 800; font-size: 58px; color: #1a1206;
+  background: var(--amarelo); padding: 10px 34px 14px; border-radius: 999px; }
+#fonte { position: absolute; right: 110px; bottom: 74px; font-family: "Sora", sans-serif; font-weight: 600; font-size: 32px;
+  color: rgba(246, 243, 234, 0.78); text-shadow: 0 2px 10px rgba(0,0,0,0.7); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12.8" data-width="1920" data-height="1080">
+
+  <!-- camada 1: fundo pintado (parallax lento) -->
+  <div id="fundo" class="abs"><img src="assets/fundo.jpg" alt="" /></div>
+  <!-- camada 2: estrelas próximas (canvas, parallax médio) -->
+  <canvas id="estrelas" width="1920" height="1080"></canvas>
+
+  <!-- camada 3: câmera com os objetos pintados -->
+  <div id="cam" class="abs">
+    <div id="terra" class="ancora">
+      <img id="terra-azul" src="assets/terra.png" alt="" />
+      <img id="terra-seca" src="assets/terra-seca.png" alt="" />
+      <div id="terra-luz" class="sombra"></div>
+    </div>
+    <div id="agua-anc" class="ancora">
+      <div id="agua-cresce">
+        <div id="agua-gira"><img src="assets/agua.png" alt="" style="position:absolute;inset:0;width:100%;height:100%" /></div>
+      </div>
+      <div class="anel" id="anel-1"></div>
+    </div>
+    <div id="doce-anc" class="ancora">
+      <div id="doce"></div>
+      <div id="doce-aro"></div>
+      <div class="ping" id="ping-1"></div>
+      <div class="ping" id="ping-2"></div>
+    </div>
+  </div>
+
+  <!-- camada 4: a água saindo da Terra + poeira (canvas em tela) -->
+  <canvas id="fluxo" width="1920" height="1080"></canvas>
+  <div id="luz" class="abs"></div>
+  <div id="vinheta" class="abs"></div>
+  <canvas id="grao" width="384" height="216"></canvas>
+
+  <!-- camada 5: rótulos em código -->
+  <svg id="fio" viewBox="0 0 1920 1080"><line id="fio-doce" x1="0" y1="0" x2="0" y2="0" stroke="#FACC15" stroke-width="3" stroke-linecap="round" opacity="0" /></svg>
+  <div id="r-terra" class="rot"><div class="c pil" id="r-terra-c"><span class="k">Terra · <span class="n">12.742 km</span></span></div></div>
+  <div id="r-agua" class="rot"><div class="c pil" id="r-agua-c"><span class="k">toda a água · <span class="n">1.385 km</span></span></div></div>
+  <div id="r-agua2" class="rot"><div class="c pil" id="r-agua2-c"><span class="k">toda a água · <span class="n">1.385 km</span></span></div></div>
+  <div id="r-doce" class="rot"><div class="c pil" id="r-doce-c"><span class="k">água doce líquida · <span class="n">273 km</span></span><span class="m">menos de 1%</span></div></div>
+
+  <div id="fecho"></div>
+  <div id="cta"><span class="l1" id="cta1">Sua pergunta de ciência vira desenho animado</span><span class="l2" id="cta2">grátis no inema.club</span></div>
+  <div id="fonte">Fonte: USGS</div>
+</div>
+
+<script>
+(() => {
+  const D = 12.8;
+  // ── mundo (px no plano da câmera, escala 1) ──
+  const TERRA = { x: 700, y: 520, r: 370 };
+  const AGUA = { x: 1260, y: 430, r: 370 * 1385 / 12742 };     // 10,87% do diâmetro da Terra
+  const DOCE = { x: 1247.9, y: 421.1, r: 370 * 273 / 12742 };  // 2,14% do diâmetro da Terra
+
+  // PRNG com semente
+  function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, k) => a + (b - a) * k;
+  const ease = (k) => k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+  const sine = (k) => -(Math.cos(Math.PI * k) - 1) / 2;
+  const smooth = (a, b, t) => { const k = clamp((t - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+
+  // ── câmera: ponto do mundo p vai para o ponto da tela q com escala s ──
+  const K = [
+    { t: 0.0, s: 1.10, px: 840, py: 520, qx: 960, qy: 540, e: sine },
+    { t: 2.6, s: 1.00, px: 900, py: 505, qx: 960, qy: 540, e: sine },
+    { t: 6.4, s: 1.13, px: 1000, py: 482, qx: 960, qy: 540, e: ease },
+    { t: 7.9, s: 4.00, px: AGUA.x, py: AGUA.y, qx: 820, qy: 520, e: sine },
+    { t: 10.0, s: 4.10, px: AGUA.x, py: AGUA.y, qx: 850, qy: 500, e: sine },
+    { t: 12.8, s: 4.40, px: AGUA.x, py: AGUA.y, qx: 960, qy: 380, e: sine },
+  ];
+  function camera(t) {
+    let i = 0; while (i < K.length - 2 && t > K[i + 1].t) i++;
+    const a = K[i], b = K[i + 1], k = b.e(clamp((t - a.t) / (b.t - a.t), 0, 1));
+    const s = Math.exp(lerp(Math.log(a.s), Math.log(b.s), k));
+    const px = lerp(a.px, b.px, k), py = lerp(a.py, b.py, k);
+    const qx = lerp(a.qx, b.qx, k) + Math.sin(t * 0.9) * 6, qy = lerp(a.qy, b.qy, k) + Math.sin(t * 0.7 + 1) * 5;
+    return { s, tx: qx - s * px, ty: qy - s * py };
+  }
+  const tela = (c, x, y) => [c.tx + c.s * x, c.ty + c.s * y];
+
+  // ── partículas ──
+  const rnd = mulberry32(7);
+  const gotas = [];
+  for (let i = 0; i < 1400; i++) {
+    const ang = rnd() * Math.PI * 2, rr = Math.sqrt(rnd()) * TERRA.r * 0.92;
+    const t0 = 2.45 + Math.pow(rnd(), 1.2) * 2.4, dur = 0.9 + rnd() * 0.9;
+    const ea = rnd() * Math.PI * 2, er = Math.sqrt(rnd()) * AGUA.r * 0.7;
+    gotas.push({ sx: TERRA.x + Math.cos(ang) * rr, sy: TERRA.y + Math.sin(ang) * rr,
+      ex: AGUA.x + Math.cos(ea) * er, ey: AGUA.y + Math.sin(ea) * er,
+      cx: lerp(TERRA.x, AGUA.x, 0.55) + (rnd() - 0.5) * 260, cy: TERRA.y - 240 - rnd() * 260,
+      t0, dur, tam: 1.2 + rnd() * 2.6, cor: rnd() });
+  }
+  const poeira = [];
+  for (let i = 0; i < 110; i++) poeira.push({ x: rnd() * 2100, y: rnd() * 1260, z: 0.25 + rnd() * 0.75, vx: 6 + rnd() * 14, vy: -3 - rnd() * 6,
+    tam: 0.8 + rnd() * 2.4, f: rnd() * 6.28 });
+  const estrelas = [];
+  for (let i = 0; i < 420; i++) estrelas.push({ x: rnd() * 1920, y: rnd() * 1080, tam: 0.4 + Math.pow(rnd(), 3) * 2.2, f: rnd() * 6.28, v: 0.8 + rnd() * 2.5 });
+
+  const $ = (id) => document.getElementById(id);
+  const cam = $("cam"), fundo = $("fundo"), terra = $("terra"), terraLuz = $("terra-luz"), aguaGira = $("agua-gira");
+  const cE = $("estrelas").getContext("2d"), cF = $("fluxo").getContext("2d"), cG = $("grao").getContext("2d");
+  const grao = cG.createImageData(384, 216);
+  const fio = $("fio-doce");
+  const rT = $("r-terra"), rA = $("r-agua"), rA2 = $("r-agua2"), rD = $("r-doce");
+
+  function renderAt(t) {
+    t = clamp(t, 0, D);
+    const c = camera(t);
+    cam.style.transform = `translate(${c.tx}px, ${c.ty}px) scale(${c.s})`;
+    // fundo: parallax bem lento (5% do deslocamento da câmera)
+    fundo.style.transform = `translate(${(c.tx + 60) * 0.035}px, ${(c.ty + 40) * 0.035}px) scale(${1.18 + Math.log(c.s) * 0.06})`;
+    // Terra: profundidade de campo quando a câmera entra na água
+    terra.style.filter = `blur(${smooth(6.4, 7.9, t) * 5}px) brightness(${1 - smooth(6.4, 7.9, t) * 0.25})`;
+    // luz que passeia na Terra (reflexo do sol deslizando)
+    const lx = 30 + Math.sin(t * 0.35) * 6, ly = 32 + Math.cos(t * 0.3) * 4;
+    terraLuz.style.background = `radial-gradient(circle at ${lx}% ${ly}%, rgba(255,226,170,0.30), rgba(255,210,150,0) 38%),
+      radial-gradient(circle at 78% 70%, rgba(6,8,30,0) 30%, rgba(6,8,30,0.35) 75%)`;
+    // água: gira devagar e ondula
+    const w = 1 + Math.sin(t * 2.3) * 0.012, h = 1 - Math.sin(t * 2.3) * 0.012;
+    aguaGira.style.transform = `rotate(${t * 9}deg) scale(${w}, ${h})`;
+
+    // estrelas próximas: parallax médio + cintilar
+    cE.clearRect(0, 0, 1920, 1080);
+    const ox = c.tx * 0.08, oy = c.ty * 0.08;
+    for (const e of estrelas) {
+      const x = ((e.x + ox) % 1920 + 1920) % 1920, y = ((e.y + oy) % 1080 + 1080) % 1080;
+      const a = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * e.v + e.f));
+      cE.fillStyle = `rgba(235,240,255,${a * 0.8})`;
+      cE.beginPath(); cE.arc(x, y, e.tam, 0, 6.283); cE.fill();
+    }
+
+    // fluxo de água (Terra → esfera)
+    cF.clearRect(0, 0, 1920, 1080);
+    cF.globalCompositeOperation = "lighter";
+    for (const g of gotas) {
+      const k = (t - g.t0) / g.dur;
+      if (k <= 0 || k >= 1) continue;
+      const kk = ease(k);
+      const bx = (u) => (1 - u) * (1 - u) * g.sx + 2 * (1 - u) * u * g.cx + u * u * g.ex;
+      const by = (u) => (1 - u) * (1 - u) * g.sy + 2 * (1 - u) * u * g.cy + u * u * g.ey;
+      const [x, y] = tela(c, bx(kk), by(kk));
+      const [x0, y0] = tela(c, bx(Math.max(0, kk - 0.06)), by(Math.max(0, kk - 0.06)));
+      const al = Math.sin(Math.PI * k) * 0.9;
+      const col = g.cor < 0.6 ? `rgba(90,170,255,${al})` : g.cor < 0.9 ? `rgba(150,215,255,${al})` : `rgba(240,250,255,${al})`;
+      cF.strokeStyle = col; cF.lineWidth = g.tam * c.s; cF.lineCap = "round";
+      cF.beginPath(); cF.moveTo(x0, y0); cF.lineTo(x, y); cF.stroke();
+    }
+    // brilho de acreção na esfera de água enquanto chega água
+    const acr = smooth(2.8, 3.6, t) * (1 - smooth(5.2, 6.2, t));
+    if (acr > 0) {
+      const [ax, ay] = tela(c, AGUA.x, AGUA.y), R = AGUA.r * c.s * 2.4;
+      const gr = cF.createRadialGradient(ax, ay, 0, ax, ay, R);
+      gr.addColorStop(0, `rgba(140,210,255,${0.55 * acr})`); gr.addColorStop(1, "rgba(140,210,255,0)");
+      cF.fillStyle = gr; cF.beginPath(); cF.arc(ax, ay, R, 0, 6.283); cF.fill();
+    }
+    // poeira dourada (camada mais próxima)
+    for (const p of poeira) {
+      const x = (((p.x + p.vx * t * p.z + c.tx * 0.22 * p.z) % 2100) + 2100) % 2100 - 90;
+      const y = (((p.y + p.vy * t * p.z + c.ty * 0.22 * p.z) % 1260) + 1260) % 1260 - 90;
+      const a = (0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + p.f))) * p.z;
+      cF.fillStyle = `rgba(255,214,150,${a})`;
+      cF.beginPath(); cF.arc(x, y, p.tam * (0.6 + p.z), 0, 6.283); cF.fill();
+    }
+    cF.globalCompositeOperation = "source-over";
+
+    // grão de filme, semente por quadro
+    const rg = mulberry32(Math.floor(t * 30) + 11), dd = grao.data;
+    for (let i = 0; i < dd.length; i += 4) { const v = rg() * 255; dd[i] = dd[i + 1] = dd[i + 2] = v; dd[i + 3] = 255; }
+    cG.putImageData(grao, 0, 0);
+
+    // rótulos presos aos objetos (posição em tela, sem escala)
+    const [ex, ey] = tela(c, TERRA.x - TERRA.r * 0.62, TERRA.y - TERRA.r * 0.84);
+    rT.style.transform = `translate(${Math.max(200, ex - 300)}px, ${Math.max(118, ey - 70)}px)`;
+    const [wx, wy] = tela(c, AGUA.x, AGUA.y - AGUA.r);
+    rA.style.transform = `translate(${wx - 250}px, ${wy - 110}px)`;
+    const [w2x, w2y] = tela(c, AGUA.x + AGUA.r * 1.08, AGUA.y - AGUA.r * 0.55);
+    rA2.style.transform = `translate(${w2x + 30}px, ${w2y - 60}px)`;
+    const [dx, dy] = tela(c, DOCE.x, DOCE.y);
+    const [lx2, ly2] = tela(c, AGUA.x + AGUA.r * 1.08, AGUA.y + AGUA.r * 0.35);
+    rD.style.transform = `translate(${lx2 + 30}px, ${ly2}px)`;
+    fio.setAttribute("x1", dx + DOCE.r * c.s * 0.9); fio.setAttribute("y1", dy + DOCE.r * c.s * 0.4);
+    fio.setAttribute("x2", lx2 + 30); fio.setAttribute("y2", ly2 + 40);
+  }
+
+  // ── linha do tempo GSAP: aparições, opacidades e escalas (o resto sai de renderAt(t)) ──
+  const tl = gsap.timeline({ paused: true });
+  const clock = { t: 0 };
+  tl.to(clock, { t: D, duration: D, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+    // Terra
+  tl.fromTo("#r-terra-c", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 0.15);
+  tl.to("#r-terra-c", { opacity: 0, y: -16, duration: 0.5, ease: "power2.in" }, 3.2);
+  // a água sai: Terra seca por baixo, esfera cresce
+  tl.fromTo("#terra-seca", { opacity: 0 }, { opacity: 1, duration: 2.4, ease: "sine.inOut" }, 2.6);
+  tl.fromTo("#agua-cresce", { scale: 0 }, { scale: 1, duration: 2.4, ease: "power2.out" }, 2.7);
+  tl.fromTo("#anel-1", { scale: 1, opacity: 0 }, { scale: 2.2, opacity: 0, duration: 0.9, ease: "power2.out",
+    keyframes: { opacity: [0, 0.9, 0] } }, 5.0);
+  tl.fromTo("#r-agua-c", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power3.out" }, 4.6);
+  tl.to("#r-agua-c", { opacity: 0, duration: 0.35, ease: "power2.in" }, 6.75);
+  // mergulho: aparece a água doce
+  tl.fromTo("#r-agua2-c", { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 7.5);
+  tl.fromTo("#doce", { scale: 0 }, { scale: 1, duration: 0.7, ease: "back.out(2.2)" }, 7.75);
+  tl.fromTo("#doce-aro", { scale: 2.5, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.5, ease: "power3.out" }, 7.85);
+  tl.fromTo("#ping-1", { scale: 0.8, opacity: 0.95 }, { scale: 3.2, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, 7.9);
+  tl.fromTo("#ping-2", { scale: 0.8, opacity: 0.95 }, { scale: 3.2, opacity: 0, duration: 1.1, ease: "power2.out", immediateRender: false }, 8.5);
+  tl.fromTo("#fio-doce", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 7.95);
+  tl.fromTo("#r-doce-c", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 8.0);
+  // fecho
+  tl.to(["#r-agua2-c", "#r-doce-c", "#fio-doce"], { opacity: 0, duration: 0.4, ease: "power2.in" }, 10.2);
+  tl.fromTo("#fecho", { opacity: 0 }, { opacity: 1, duration: 0.8, ease: "sine.inOut" }, 9.9);
+  tl.fromTo("#cta1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 10.1);
+  tl.fromTo("#cta2", { opacity: 0, y: 30, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.8)" }, 10.35);
+  tl.fromTo("#fonte", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.2);
+
+  window.addEventListener("hf-seek", (e) => renderAt(e.detail.time));
+  renderAt(0);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>

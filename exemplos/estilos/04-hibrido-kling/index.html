@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Água da Terra · híbrido Kling</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Sora"; src: url("assets/Sora.ttf") format("truetype"); font-weight: 100 800; }
+@font-face { font-family: "Fredoka"; src: url("assets/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+:root { --amarelo: #FACC15; --preto: #0c0c10; --texto: #f4f1e6; --agua: #38bdf8; --agua-clara: #a5f3fc; }
+html, body { margin: 0; background: #000; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #020308; font-family: "Sora", sans-serif; color: var(--texto); }
+.cheio { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+#cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+video.cheio { object-fit: cover; }
+svg.cheio { overflow: visible; }
+.rotulo { position: absolute; font-weight: 700; font-size: 44px; line-height: 1.1; letter-spacing: -0.01em; text-shadow: 0 2px 18px rgba(0,0,0,.85); white-space: nowrap; opacity: 0; }
+.rotulo small { display: block; font-weight: 400; font-size: 32px; color: rgba(244,241,230,.82); margin-top: 8px; letter-spacing: 0; }
+.rotulo b { color: var(--amarelo); font-weight: 800; }
+.chip { display: inline-block; font-size: 32px; font-weight: 700; color: var(--preto); background: var(--amarelo); padding: 6px 18px 8px; border-radius: 999px; margin-top: 14px; }
+#fonte { position: absolute; right: 44px; bottom: 30px; font-size: 32px; color: rgba(244,241,230,.78); text-shadow: 0 2px 10px #000; opacity: 0; }
+#vinheta { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 45% 50%, transparent 55%, rgba(0,0,0,.65) 100%); }
+#grao { position: absolute; inset: -20px; pointer-events: none; opacity: .07; mix-blend-mode: overlay; }
+#fecho { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; opacity: 0; }
+#fecho h2 { font-size: 76px; line-height: 1.08; margin: 0; font-weight: 800; letter-spacing: -0.02em; max-width: 1400px; text-shadow: 0 4px 30px rgba(0,0,0,.9); }
+#fecho h2 span { color: var(--amarelo); }
+#fecho p { margin: 34px 0 0; font-size: 44px; font-weight: 700; color: var(--preto); background: var(--amarelo); padding: 12px 34px 16px; border-radius: 999px; }
+#fecho-fundo { opacity: 0; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12.3" data-width="1920" data-height="1080">
+
+  <div id="cam">
+    <!-- clipe 1 (Kling): a Terra viva -->
+    <video id="v1" class="clip cheio" src="clipes/c1.mp4" muted playsinline data-start="0" data-duration="3.1" data-track-index="0"></video>
+    <!-- clipe 2 (Kling): a água sai em fios e vira a esfera -->
+    <video id="v2" class="clip cheio" src="clipes/c2.mp4" muted playsinline data-start="2.4" data-duration="4.25" data-playback-rate="1.25" data-track-index="1"></video>
+    <!-- último quadro do clipe 2: segura o fundo durante o zoom (o movimento vem da câmera e da camada em código) -->
+    <img id="v2fim" class="clip cheio" src="clipes/c2-ultimo.png" alt="" data-start="6.6" data-duration="4.2" data-track-index="3" />
+    <!-- a esfera do Kling recortada e sem desfoque: fica nítida enquanto o fundo desfoca -->
+    <img id="v2esf" class="clip cheio" src="clipes/c2-ultimo.png" alt="" style="clip-path: circle(37px at 1350px 539px)" data-start="6.6" data-duration="4.2" data-track-index="4" />
+
+    <!-- camada em código, em coordenadas do mundo (escala certa: 12.742 → 1.385 → 273 km) -->
+    <svg id="mundo" class="cheio" viewBox="0 0 1920 1080" aria-hidden="true">
+      <defs>
+        <radialGradient id="g-agua" cx="38%" cy="34%" r="70%">
+          <stop offset="0%" stop-color="#e0fbff" />
+          <stop offset="22%" stop-color="#7dd3fc" />
+          <stop offset="62%" stop-color="#0284c7" />
+          <stop offset="100%" stop-color="#0c2a4a" />
+        </radialGradient>
+        <radialGradient id="g-doce" cx="40%" cy="35%" r="70%">
+          <stop offset="0%" stop-color="#ffffff" />
+          <stop offset="45%" stop-color="#bef264" />
+          <stop offset="100%" stop-color="#15803d" />
+        </radialGradient>
+        <radialGradient id="g-halo" r="50%">
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity=".55" />
+          <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0" />
+        </radialGradient>
+        <filter id="f-blur"><feGaussianBlur stdDeviation="1.2" /></filter>
+      </defs>
+      <!-- régua da Terra -->
+      <g id="regua-terra" opacity="0">
+        <line id="regua-linha" x1="0" y1="0" x2="0" y2="0" stroke="#FACC15" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        <circle id="regua-a" r="6" fill="#FACC15" /><circle id="regua-b" r="6" fill="#FACC15" />
+      </g>
+      <!-- esfera de água em código (tamanho exato) -->
+      <g id="esfera" opacity="0">
+        <circle id="esfera-halo" r="60" fill="url(#g-halo)" />
+        <circle id="esfera-corpo" r="34" fill="url(#g-agua)" opacity=".12" />
+        <circle id="esfera-aro" r="34" fill="none" stroke="#e0fbff" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".9" />
+        <path id="esfera-onda" d="" fill="none" stroke="#7dd3fc" stroke-width="1.5" stroke-opacity=".55" vector-effect="non-scaling-stroke" />
+        <circle id="esfera-brilho" r="7" fill="#fff" opacity=".3" filter="url(#f-blur)" />
+      </g>
+      <!-- água doce: bolinha dentro -->
+      <g id="doce" opacity="0">
+        <circle id="doce-anel" r="12" fill="none" stroke="#FACC15" stroke-width="3" vector-effect="non-scaling-stroke" />
+        <circle id="doce-corpo" r="6.7" fill="url(#g-doce)" />
+      </g>
+      <g id="particulas"></g>
+    </svg>
+  </div>
+
+  <!-- fecho: clipe 1 de novo, lento e desfocado, atrás do texto -->
+  <video id="v3" class="clip cheio" src="clipes/c1.mp4" muted playsinline data-start="10.1" data-duration="2.2" data-media-start="1.0" data-playback-rate="0.7" data-track-index="2"></video>
+
+  <div id="vinheta"></div>
+  <svg id="grao" class="cheio" viewBox="0 0 1960 1120" aria-hidden="true"><filter id="ruido"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="1" /></filter><rect width="1960" height="1120" filter="url(#ruido)" /></svg>
+
+  <div id="r-terra" class="rotulo" style="left:1110px; top:390px; font-size:56px">Terra<br><b>12.742 km</b><small>de diâmetro</small></div>
+  <div id="r-agua" class="rotulo" style="left:1290px; top:360px">toda a água<br><b>1.385 km</b></div>
+  <div id="r-agua2" class="rotulo" style="left:1010px; top:250px">toda a água · <b>1.385 km</b><small>oceanos, gelo, rios, subsolo, ar</small></div>
+  <div id="r-doce" class="rotulo" style="left:1010px; top:560px">água doce líquida · <b>273 km</b><br><span class="chip">menos de 1%</span></div>
+
+  <div id="fecho">
+    <h2>Sua pergunta de ciência<br>vira <span>desenho animado</span></h2>
+    <p>grátis no inema.club</p>
+  </div>
+
+  <div id="fonte">Fonte: USGS</div>
+</div>
+
+<script src="cena.js"></script>
+</body>
+</html>

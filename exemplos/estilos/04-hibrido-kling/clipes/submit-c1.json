@@ -1,0 +1,18 @@
+[kling] image_to_video -> model=kling-video-v3_0_turbo (from who_am_i)
+[kling] who_am_i argument declaration: prompt(required), duration(default 5, allowed 3|4|5|6|7|8|9|10|11|12|13|14|15), resolution(default 1080p, allowed 720p|1080p), imageCount(default 1, allowed 1|2|3|4)
+[kling] who_am_i input declaration: first_image(required)
+[kling] Submit arguments: [{"name":"prompt","value":"Locked-off static camera, no zoom, no pan, no camera movement. The planet Earth stays exactly the same size and position. Only subtle natural motion: clouds drift and swirl slowly, the ocean sun glint shimmers softly, the Earth rotates very slightly, faint stars twinkle. Calm, majestic, cinematic, realistic."},{"name":"duration","value":"5"},{"name":"resolution","value":"1080p"},{"name":"imageCount","value":"1"}]
+[kling] Submit inputs: [{"name":"first_image","inputType":"URL","url":"https://s15-kling.klingai.com/kimg/EMXN1y8qSQoGdXBsb2FkEg55bGFiLXN0dW50LXNncBovYWdlbnRfdXBsb2FkLzE3OTYwMTcxNjEvWWRVc3J2NkVkYi9rMS10ZXJyYS5wbmc.origin?x-kcdn-pid=112372"}]
+{
+  "ok": true,
+  "status": 200,
+  "body": {
+    "generationId": "ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q",
+    "status": "QUEUING",
+    "model": "kling-video-v3_0_turbo",
+    "creditsConsumed": 50,
+    "message": "Generation submitted. Poll query_tasks with this generationId to get the result.",
+    "credits_consumed": 50,
+    "generation_id": "ASt59-8-Vs0nA9PwLoTuOjloyJ1jdGPDxV4-Pbq10_wr3rfuAknO1Mb79i1xuRtL3L1_0f7Q"
+  }
+}

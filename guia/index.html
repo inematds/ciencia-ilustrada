@@ -363,6 +363,10 @@
   .demo{margin:28px 0 0}
   .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
   .demo figcaption,.cap{color:var(--mut);font-size:.9rem;margin-top:10px}
+  .grade-img{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+  .grade-img figure{margin:0}
+  .grade-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+  .grade-img figcaption{color:var(--mut);font-size:.88rem;margin-top:6px}
   .folha{margin:26px 0 0}
   .folha img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
   .jl-media{min-width:0}
@@ -392,7 +396,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Seções">
-    <a href="#demo">Demo</a><a href="#roadmap">Roadmap</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
+    <a href="#demo">Demo</a><a href="#estilos">Estilos</a><a href="#roadmap">Roadmap</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a>
   </nav>
   <span class="lang" aria-label="Idioma">
     <a class="on" href="./" aria-current="true">PT</a>
@@ -457,6 +461,39 @@
     <img src="../exemplos/agua/final/folha-final.jpg" alt="Folha de contato do vídeo: um quadro de cada uma das 7 cenas, da capa com o mascote ao fecho" loading="lazy" width="1920" height="600">
     <figcaption class="cap">A folha de contato: um quadro do meio de cada cena, tirado do vídeo pronto. É ela que você olha no último portão.</figcaption>
   </figure>
+</div></section>
+
+<!-- ========== ESTILOS ========== -->
+<section id="estilos"><div class="wrap">
+  <p class="kicker">Outros visuais</p>
+  <h2>A mesma cena em 6 estilos de vídeo e 5 de imagem</h2>
+  <p class="sub">O visual da demo acima é simples. Para você escolher outro, fizemos a mesma cena (toda a água da Terra numa esfera ao lado do planeta, na proporção certa) em 6 estilos de vídeo de 12 s e mais 5 só em imagem. Os números e os rótulos são sempre desenhados em código, por cima, para não errar dado.</p>
+  <figure class="demo">
+    <video src="../exemplos/estilos/comparacao-6-estilos.mp4" controls muted loop playsinline preload="metadata" poster="../exemplos/estilos/comparacao-poster.jpg" width="1920" height="1080" aria-label="Os 6 estilos de vídeo lado a lado, em grade de 3 por 2, mostrando a mesma cena"></video>
+    <figcaption>Os 6 estilos lado a lado, 12 s. Clique no nome de cada um na tabela para ver a amostra em tela cheia.</figcaption>
+  </figure>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>#</th><th>Estilo</th><th>Como é feito</th><th>O que achamos</th><th>Custo</th></tr></thead>
+    <tbody>
+      <tr><th>04</th><td><a href="../exemplos/estilos/04-hibrido-kling/amostra.mp4">Codex + Kling</a></td><td>clipes de vídeo de IA a partir de imagens do Codex, números em código</td><td><b>o mais bonito</b>: Terra fotográfica e água em gotas de verdade</td><td>75 créditos do Kling (2 clipes)</td></tr>
+      <tr><th>03</th><td><a href="../exemplos/estilos/03-ilustracao-parallax/amostra.mp4">Ilustração pintada + parallax</a></td><td>4 pinturas do Codex em camadas, câmera 2.5D</td><td><b>o mais “documentário”</b>: a Terra seca enquanto a água sai</td><td>grátis</td></tr>
+      <tr><th>01</th><td><a href="../exemplos/estilos/01-vetor-camadas/amostra.mp4">Vetor em camadas</a></td><td>só código: SVG, luz, partículas</td><td>o melhor só em código: continentes reais, dia e noite, partículas</td><td>grátis</td></tr>
+      <tr><th>02</th><td><a href="../exemplos/estilos/02-globo-3d/amostra.mp4">Globo 3D</a></td><td>Three.js, texturas geradas em código</td><td>3D de verdade, mas os continentes são inventados</td><td>grátis</td></tr>
+      <tr><th>05</th><td><a href="../exemplos/estilos/05-papel-recortado/amostra.mp4">Papel recortado</a></td><td>código: textura de papel, sombra, 12 quadros/s</td><td>charmoso, fecho em cartão amarelo; a bola de água parece pedra</td><td>grátis</td></tr>
+      <tr><th>06</th><td><a href="../exemplos/estilos/06-giz-desenhado/amostra.mp4">Giz na lousa</a></td><td>código: traço que se desenha, pó de giz</td><td>didático, mas o fecho é lento: a frase ainda está sendo escrita</td><td>grátis</td></tr>
+      <tr><th>07–11</th><td>Só imagem (abaixo)</td><td>Codex image_gen, uma imagem por estilo</td><td>viram vídeo pelo caminho do 04</td><td>grátis; cerca de 75 créditos do Kling a cada 10 s de vídeo</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grade-img">
+    <figure><img src="../exemplos/estilos/imagens/07-cartoon-cinematic.jpg" alt="Terra em 3D de desenho animado de cinema, com mascote verde olhando a esfera de água" loading="lazy" width="1280" height="720"><figcaption>07 · Cartoon 3D cinematográfico: o melhor para mascote.</figcaption></figure>
+    <figure><img src="../exemplos/estilos/imagens/08-voxel-mascot.jpg" alt="Terra feita de cubinhos, com mascote em cubinhos apontando a esfera de água" loading="lazy" width="1280" height="720"><figcaption>08 · Voxel com mascote: forte e com identidade.</figcaption></figure>
+    <figure><img src="../exemplos/estilos/imagens/09-clay.jpg" alt="Terra de massinha, com mascote de massinha segurando um copinho" loading="lazy" width="1280" height="720"><figcaption>09 · Massinha: perto do mascote atual, bem melhor.</figcaption></figure>
+    <figure><img src="../exemplos/estilos/imagens/10-diorama.jpg" alt="Terra como maquete sobre uma mesa de madeira, com luz de abajur" loading="lazy" width="1280" height="720"><figcaption>10 · Diorama em miniatura: o efeito de maquete ficou fraco.</figcaption></figure>
+    <figure><img src="../exemplos/estilos/imagens/11-motion-graphics.jpg" alt="Terra em 3D com linhas de grade e esfera de vidro azul, fundo grafite" loading="lazy" width="1280" height="720"><figcaption>11 · Motion graphics 3D: o que mais combina com o padrão INEMA.</figcaption></figure>
+  </div>
+  <p class="sub">Cada pasta em <code>exemplos/estilos/</code> tem a amostra, a folha de quadros e um <code>NOTAS.md</code> com como foi feito e os comandos para refazer. Feito em 30/11/2026.</p>
 </div></section>
 
 <!-- ========== PARA QUEM ========== -->

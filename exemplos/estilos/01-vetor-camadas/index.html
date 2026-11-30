@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Toda a água da Terra</title>
+<script src="lib/gsap.min.js"></script>
+<script src="assets/terra-aneis.js"></script>
+<style>
+@font-face { font-family: "Sora"; src: url("assets/fonts/Sora.ttf") format("truetype"); font-weight: 100 800; }
+@font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+html, body { margin: 0; background: #05070f; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: #05070f; font-family: "Sora", sans-serif; color: #f4f1e6; }
+#tela { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.rot { position: absolute; left: 0; top: 0; will-change: transform; }
+.rot .in { opacity: 0; text-shadow: 0 2px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); white-space: nowrap; }
+.rot .t1 { font-weight: 700; font-size: 60px; letter-spacing: -0.5px; line-height: 1.05; }
+.rot .t2 { font-weight: 600; font-size: 46px; color: #FACC15; line-height: 1.15; }
+.rot .t3 { font-weight: 500; font-size: 36px; color: #dfe9f2; line-height: 1.2; }
+#fecho { position: absolute; left: 960px; top: 340px; width: 920px; }
+#fecho .linha { font-weight: 700; font-size: 64px; line-height: 1.12; letter-spacing: -1px; }
+#fecho .linha span, #fecho .cta span { display: inline-block; opacity: 0; }
+#fecho .cta { margin-top: 30px; font-weight: 700; font-size: 56px; color: #FACC15; }
+#fecho .linha, #fecho .cta { text-shadow: 0 3px 24px rgba(0,0,0,.8); }
+#fonte { position: absolute; left: 64px; bottom: 44px; font-size: 32px; font-weight: 500; color: rgba(244,241,230,.78); text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+  <canvas id="tela" width="1920" height="1080"></canvas>
+
+  <div id="rot-terra" class="rot"><div class="in"><div class="t1">Terra</div><div class="t2">12.742 km</div></div></div>
+  <div id="rot-agua" class="rot"><div class="in"><div class="t1">toda a água</div><div class="t2">1.385 km</div></div></div>
+  <div id="rot-doce" class="rot"><div class="in"><div class="t1" style="font-size:50px">água doce líquida</div><div class="t2">273 km — menos de 1%</div></div></div>
+
+  <div id="fecho">
+    <div class="linha"><span>Sua</span> <span>pergunta</span> <span>de</span> <span>ciência</span></div>
+    <div class="linha"><span>vira</span> <span>desenho</span> <span>animado</span></div>
+    <div class="cta"><span>grátis</span> <span>no</span> <span>inema.club</span></div>
+  </div>
+  <div id="fonte">Fonte: USGS</div>
+</div>
+
+<script>
+(function () {
+'use strict';
+const W = 1920, H = 1080, DUR = 12;
+const DEG = Math.PI / 180;
+// ───────── números do brief (os únicos) ─────────
+const D_TERRA = 12742, D_AGUA = 1385, D_DOCE = 273;
+const RE = 360;                              // raio da Terra no mundo (px a zoom 1)
+const RW = RE * D_AGUA / D_TERRA;            // ≈ 39,1
+const RF = RE * D_DOCE / D_TERRA;            // ≈ 7,7
+const WC = { x: 545, y: 20 };                // centro da esfera de água (mundo)
+const FC = { x: WC.x + RW * 0.16, y: WC.y + RW * 0.10 }; // bolinha de água doce, dentro da esfera
+
+// ───────── utilidades determinísticas ─────────
+function mulberry32(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+const lerp = (a, b, k) => a + (b - a) * k;
+const sstep = (a, b, x) => { const k = clamp((x - a) / (b - a), 0, 1); return k * k * (3 - 2 * k); };
+const eio = (k) => k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+const eout = (k) => 1 - Math.pow(1 - k, 3);
+const eback = (k) => { const c = 1.9; return 1 + (c + 1) * Math.pow(k - 1, 3) + c * Math.pow(k - 1, 2); };
+const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+const mix3 = (a, b, k) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k), lerp(a[2], b[2], k)];
+
+// ruído de valor 3D (sem costura na esfera)
+const PERM = new Uint8Array(512); { const r = mulberry32(7); const p = [...Array(256).keys()]; for (let i = 255; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } for (let i = 0; i < 512; i++) PERM[i] = p[i & 255]; }
+const VAL = new Float32Array(256); { const r = mulberry32(11); for (let i = 0; i < 256; i++) VAL[i] = r(); }
+function vnoise(x, y, z) {
+  const xi = Math.floor(x), yi = Math.floor(y), zi = Math.floor(z);
+  const xf = x - xi, yf = y - yi, zf = z - zi;
+  const u = xf * xf * (3 - 2 * xf), v = yf * yf * (3 - 2 * yf), w = zf * zf * (3 - 2 * zf);
+  const X = xi & 255, Y = yi & 255, Z = zi & 255;
+  const h = (a, b, c) => VAL[PERM[PERM[PERM[a] + b] + c & 255] ];
+  const X1 = (X + 1) & 255, Y1 = (Y + 1) & 255, Z1 = (Z + 1) & 255;
+  const x00 = lerp(h(X, Y, Z), h(X1, Y, Z), u), x10 = lerp(h(X, Y1, Z), h(X1, Y1, Z), u);
+  const x01 = lerp(h(X, Y, Z1), h(X1, Y, Z1), u), x11 = lerp(h(X, Y1, Z1), h(X1, Y1, Z1), u);
+  return lerp(lerp(x00, x10, v), lerp(x01, x11, v), w);
+}
+function fbm(x, y, z, oct) { let s = 0, a = .5, f = 1, n = 0; for (let i = 0; i < oct; i++) { s += a * vnoise(x * f, y * f, z * f); n += a; a *= .5; f *= 2.03; } return s / n; }
+
+// ───────── mapa da Terra (equirretangular), montado uma vez ─────────
+const MW = 2048, MH = 1024;
+const LAND = new Float32Array(MW * MH);
+{
+  const c = document.createElement('canvas'); c.width = MW; c.height = MH;
+  const g = c.getContext('2d'); g.fillStyle = '#fff';
+  for (const poly of (window.TERRA_ANEIS || [])) {
+    g.beginPath();
+    for (const ring of poly) {
+      for (let k = 0; k < ring.length; k += 2) {
+        const x = (ring[k] + 180) / 360 * MW, y = (90 - ring[k + 1]) / 180 * MH;
+        if (k === 0) g.moveTo(x, y); else g.lineTo(x, y);
+      }
+      g.closePath();
+    }
+    g.fill('evenodd');
+  }
+  const d = g.getImageData(0, 0, MW, MH).data;
+  for (let i = 0; i < MW * MH; i++) LAND[i] = d[i * 4 + 3] / 255;
+}
+// distância da costa (borrão em baixa resolução, com volta na longitude)
+const NW = 512, NH = 256;
+function blurMap(src, rad, passes) {
+  let a = Float32Array.from(src), b = new Float32Array(src.length);
+  for (let p = 0; p < passes; p++) {
+    for (let y = 0; y < NH; y++) { let s = 0; for (let k = -rad; k <= rad; k++) s += a[y * NW + ((k + NW) % NW)]; for (let x = 0; x < NW; x++) { b[y * NW + x] = s / (2 * rad + 1); s += a[y * NW + ((x + rad + 1) % NW)] - a[y * NW + ((x - rad + NW) % NW)]; } }
+    for (let x = 0; x < NW; x++) { for (let y = 0; y < NH; y++) { let s = 0, n = 0; for (let k = -rad; k <= rad; k++) { const yy = y + k; if (yy >= 0 && yy < NH) { s += b[yy * NW + x]; n++; } } a[y * NW + x] = s / n; } }
+  }
+  return a;
+}
+const small = new Float32Array(NW * NH);
+for (let y = 0; y < NH; y++) for (let x = 0; x < NW; x++) { let s = 0; for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) s += LAND[(y * 4 + j) * MW + x * 4 + i]; small[y * NW + x] = s / 16; }
+const NEAR = blurMap(small, 3, 2), NEAR2 = blurMap(small, 12, 3);
+
+// ruído de clima em meia resolução
+const QW = 1024, QH = 512;
+const MOIST = new Float32Array(QW * QH), DETAIL = new Float32Array(QW * QH), CITY = new Float32Array(QW * QH);
+for (let y = 0; y < QH; y++) {
+  const lat = (90 - (y + .5) / QH * 180) * DEG, cl = Math.cos(lat), sl = Math.sin(lat);
+  for (let x = 0; x < QW; x++) {
+    const lon = ((x + .5) / QW * 360 - 180) * DEG;
+    const px = cl * Math.sin(lon), py = sl, pz = cl * Math.cos(lon);
+    MOIST[y * QW + x] = fbm(px * 2.6 + 3, py * 2.6, pz * 2.6, 4);
+    DETAIL[y * QW + x] = fbm(px * 7 + 9, py * 7, pz * 7, 3);
+    CITY[y * QW + x] = vnoise(px * 60, py * 60 + 5, pz * 60);
+  }
+}
+// cores (paleta vetorial: classes discretas + leve variação)
+const C = {
+  deep: hex('#0a2a5e'), mid: hex('#12549a'), shallow: hex('#1fa6c2'), indigo: hex('#1b3486'), teal: hex('#178f9e'),
+  bedDeep: hex('#3a3340'), bedShelf: hex('#6e5d58'), bedRidge: hex('#4a3f48'),
+  ice: hex('#eef5f9'), iceB: hex('#c9dcea'), sand: hex('#dcb57a'), sand2: hex('#c8955a'), rain: hex('#1f6a37'), rain2: hex('#2c7e40'),
+  savana: hex('#a6a24e'), temp: hex('#5f9039'), temp2: hex('#77a34a'), boreal: hex('#355a3a'), tundra: hex('#8c8a6a'), mont: hex('#8a6a4c'),
+};
+const OCE = new Uint8ClampedArray(MW * MH * 3), BED = new Uint8ClampedArray(MW * MH * 3), TER = new Uint8ClampedArray(MW * MH * 3), LUZ = new Float32Array(QW * QH);
+function nearAt(arr, u, v) { const x = clamp(Math.floor(u * NW), 0, NW - 1), y = clamp(Math.floor(v * NH), 0, NH - 1); return arr[y * NW + x]; }
+for (let y = 0; y < MH; y++) {
+  const latd = 90 - (y + .5) / MH * 180, al = Math.abs(latd);
+  for (let x = 0; x < MW; x++) {
+    const lond = (x + .5) / MW * 360 - 180, i = y * MW + x, q = (y >> 1) * QW + (x >> 1);
+    const u = x / MW, v = y / MH;
+    const m = MOIST[q], h = DETAIL[q], n1 = nearAt(NEAR, u, v), n2 = nearAt(NEAR2, u, v);
+    // oceano: profundo → médio → raso perto da costa, com manchas de índigo e verde-água
+    let o = mix3(C.deep, C.mid, sstep(.05, .55, n2));
+    o = mix3(o, C.indigo, clamp((m - .45) * 1.6, 0, .45));
+    o = mix3(o, C.teal, clamp((h - .55) * 1.4, 0, .3) * sstep(.1, .5, n2));
+    o = mix3(o, C.shallow, sstep(.28, .7, n1) * .85);
+    // fundo do mar exposto
+    let b = mix3(C.bedDeep, C.bedShelf, sstep(.2, .7, n1));
+    b = mix3(b, C.bedRidge, sstep(.55, .7, h) * .6);
+    // terra por faixas de clima
+    let t;
+    const al = Math.abs(latd) + (DETAIL[q] - .5) * 22 + (MOIST[q] - .5) * 14; // faixas de clima com borda orgânica
+    const greenland = latd > 59 && lond > -74 && lond < -12;
+    if (Math.abs(latd) > 75 || latd < -60 || greenland) t = h > .55 ? C.iceB : C.ice;
+    else if (h > .67 && al < 70) t = C.mont;
+    else if (al > 64) t = C.tundra;
+    else if (al > 50) t = C.boreal;
+    else if (al > 14 && al < 36 && m < .52) t = h > .52 ? C.sand2 : C.sand;
+    else if (al <= 14 && m > .40) t = h > .5 ? C.rain2 : C.rain;
+    else if (al < 24) t = C.savana;
+    else t = h > .5 ? C.temp2 : C.temp;
+    const tv = .94 + (h - .5) * .22;
+    for (let c = 0; c < 3; c++) { OCE[i * 3 + c] = o[c]; BED[i * 3 + c] = b[c]; TER[i * 3 + c] = t[c] * tv; }
+    if (!(x & 1) && !(y & 1)) LUZ[q] = (LAND[i] > .5 && al < 62 && latd > -45 && CITY[q] > .70 && m > .35) ? Math.min(1, (CITY[q] - .70) * 6) : 0;
+  }
+}
+// nuvens (mapa próprio, gira mais rápido que a Terra)
+const CW = 1024, CH = 512, NUV = new Float32Array(CW * CH);
+for (let y = 0; y < CH; y++) {
+  const latr = (90 - (y + .5) / CH * 180) * DEG, cl = Math.cos(latr), sl = Math.sin(latr), al = Math.abs(latr / DEG);
+  const band = .08 * Math.exp(-Math.pow((al - 58) / 12, 2)) + .06 * Math.exp(-Math.pow(al / 8, 2)) - .06 * Math.exp(-Math.pow((al - 25) / 8, 2));
+  for (let x = 0; x < CW; x++) {
+    const lon = ((x + .5) / CW * 360 - 180) * DEG;
+    let px = cl * Math.sin(lon), py = sl, pz = cl * Math.cos(lon);
+    const wx = fbm(px * 2 + 1, py * 2, pz * 2, 2) - .5, wy = fbm(px * 2 + 5, py * 2 + 3, pz * 2, 2) - .5;
+    const c = fbm(px * 3.2 + wx * 2.2, py * 4.2 + wy * 2.2, pz * 3.2, 5) + band;
+    NUV[y * CW + x] = sstep(.555, .615, c) * .78 + sstep(.615, .72, c) * .2;
+  }
+}
+
+// ───────── estrelas, poeira, partículas (sementes fixas) ─────────
+function mkStars(n, seed, spread) { const r = mulberry32(seed), a = []; for (let i = 0; i < n; i++) a.push({ x: (r() - .5) * spread, y: (r() - .5) * spread * .62, s: Math.pow(r(), 3) * 2.2 + .5, b: .35 + r() * .65, f: .8 + r() * 3.2, p: r() * 6.28, hue: r() }); return a; }
+const STARS = [
+  { list: mkStars(900, 21, 3200), par: .05, zf: .02 },
+  { list: mkStars(380, 22, 3600), par: .16, zf: .07 },
+  { list: mkStars(110, 23, 4200), par: .34, zf: .16 },
+];
+const DUST = (() => { const r = mulberry32(31), a = []; for (let i = 0; i < 34; i++) a.push({ x: (r() - .5) * 4200, y: (r() - .5) * 1800, s: 6 + r() * 26, a: .05 + r() * .09, vx: (r() - .5) * 18, vy: (r() - .5) * 10 }); return a; })();
+const NP = 1700;
+const PARTS = (() => {
+  const r = mulberry32(41), a = [];
+  for (let i = 0; i < NP; i++) {
+    const ts = 3.0 + 2.75 * Math.pow(r(), .85), dur = 1.05 + r() * .75;
+    const ang = r() * 6.2832, rho = Math.sqrt(r()) * .96;
+    const ox = Math.cos(ang) * rho * RE, oy = Math.sin(ang) * rho * RE;
+    const ta = r() * 6.2832, tr = Math.sqrt(r()) * .8;
+    a.push({ ts, dur, ox, oy, ta, tr, lift: 90 + r() * 240, side: (r() - .5) * 160, sz: .9 + r() * 1.6, warm: r() });
+  }
+  return a;
+})();
+const BUB = (() => { const r = mulberry32(51), a = []; for (let i = 0; i < 26; i++) a.push({ x: (r() - .5) * 1.5, ph: r(), sp: .1 + r() * .14, s: .012 + r() * .03 }); return a; })();
+const GRAIN = (() => { const out = []; for (let g = 0; g < 4; g++) { const c = document.createElement('canvas'); c.width = 640; c.height = 360; const x = c.getContext('2d'); const im = x.createImageData(640, 360); const r = mulberry32(61 + g); for (let i = 0; i < 640 * 360; i++) { const v = r() * 255; im.data[i * 4] = v; im.data[i * 4 + 1] = v; im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } x.putImageData(im, 0, 0); out.push(c); } return out; })();
+
+// ───────── câmera (chaves + flutuação contínua) ─────────
+const KEYS = [ // t, cx, cy, zoom
+  [0.0, -10, 14, 0.84],
+  [3.0, 40, 6, 1.0],
+  [4.7, 255, 10, 1.36],
+  [6.3, 300, 14, 1.52],
+  [7.7, WC.x + 8, WC.y + 2, 5.5],
+  [9.0, WC.x + 14, WC.y + 4, 5.95],
+  [10.4, WC.x + 400 / 6.45, WC.y + 6, 6.45],
+  [12.0, WC.x + 400 / 6.7 + 4, WC.y + 7, 6.7],
+];
+function camAt(t) {
+  // Catmull-Rom (Hermite) em cx, cy, log(zoom): nunca para
+  let i = 0; while (i < KEYS.length - 2 && t > KEYS[i + 1][0]) i++;
+  const k0 = KEYS[Math.max(0, i - 1)], k1 = KEYS[i], k2 = KEYS[i + 1], k3 = KEYS[Math.min(KEYS.length - 1, i + 2)];
+  const s = clamp((t - k1[0]) / (k2[0] - k1[0]), 0, 1);
+  const val = (j, f) => {
+    const p0 = f(k0[j]), p1 = f(k1[j]), p2 = f(k2[j]), p3 = f(k3[j]);
+    const m1 = (p2 - p0) / ((k2[0] - k0[0]) || 1) * (k2[0] - k1[0]), m2 = (p3 - p1) / ((k3[0] - k1[0]) || 1) * (k2[0] - k1[0]);
+    const s2 = s * s, s3 = s2 * s;
+    return (2 * s3 - 3 * s2 + 1) * p1 + (s3 - 2 * s2 + s) * m1 + (-2 * s3 + 3 * s2) * p2 + (s3 - s2) * m2;
+  };
+  const id = (x) => x;
+  const z = Math.exp(val(3, Math.log));
+  return {
+    x: val(1, id) + Math.sin(t * .7) * 3 / z, y: val(2, id) + Math.sin(t * .53 + 1) * 2.4 / z,
+    z: z * (1 + .006 * Math.sin(t * 1.1)), roll: .8 * DEG * Math.sin(t * .37),
+  };
+}
+let CAM;
+function w2s(x, y) { const dx = (x - CAM.x) * CAM.z, dy = (y - CAM.y) * CAM.z, c = Math.cos(CAM.roll), s = Math.sin(CAM.roll); return [dx * c - dy * s + W / 2, dx * s + dy * c + H / 2]; }
+
+// ───────── a Terra, pixel a pixel (só no retângulo visível) ─────────
+const cv = document.getElementById('tela'), ctx = cv.getContext('2d');
+const eCan = document.createElement('canvas'); eCan.width = W; eCan.height = H; const eCtx = eCan.getContext('2d');
+const eImg = eCtx.createImageData(W, H), eBuf = new Uint32Array(eImg.data.buffer);
+const SUN = (() => { const v = [-.62, -.40, .67]; const l = Math.hypot(...v); return v.map((a) => a / l); })(); // de cima à esquerda (y de tela p/ baixo)
+const HV = (() => { const v = [SUN[0], SUN[1], SUN[2] + 1]; const l = Math.hypot(...v); return v.map((a) => a / l); })();
+const TILT = 23.4 * DEG;
+function sampleBil(arr, w, h, u, v) { // u com volta, v preso
+  const x = u * w - .5, y = clamp(v * h - .5, 0, h - 1.001); const xi = Math.floor(x), yi = Math.floor(y), fx = x - xi, fy = y - yi;
+  const x0 = ((xi % w) + w) % w, x1 = (x0 + 1) % w, r0 = yi * w, r1 = Math.min(h - 1, yi + 1) * w;
+  return lerp(lerp(arr[r0 + x0], arr[r0 + x1], fx), lerp(arr[r1 + x0], arr[r1 + x1], fx), fy);
+}
+function drawEarth(t, dry, cloudK) {
+  const [sx, sy] = w2s(0, 0), rS = RE * CAM.z;
+  const x0 = Math.max(0, Math.floor(sx - rS - 1)), x1 = Math.min(W - 1, Math.ceil(sx + rS + 1));
+  const y0 = Math.max(0, Math.floor(sy - rS - 1)), y1 = Math.min(H - 1, Math.ceil(sy + rS + 1));
+  eBuf.fill(0); eCtx.clearRect(0, 0, W, H);
+  if (x0 > x1 || y0 > y1) return { sx, sy, rS, vis: false };
+  const lon0 = (-28 - t * 3.2) * DEG, lonC = lon0 + t * 1.4 * DEG + 2.6;
+  const tl = TILT + CAM.roll, ct = Math.cos(tl), st = Math.sin(tl);
+  const inv = 1 / rS, TWO_PI = Math.PI * 2;
+  const zl = clamp(2.4 - CAM.z, 0, 1); // luzes da noite só de longe (de perto o mapa vira bloco)
+  for (let py = y0; py <= y1; py++) {
+    const dy = (py + .5 - sy) * inv; const dy2 = dy * dy; if (dy2 > 1.0) continue;
+    const half = Math.sqrt(1 - dy2) * rS;
+    const xa = Math.max(x0, Math.floor(sx - half - 1)), xb = Math.min(x1, Math.ceil(sx + half + 1));
+    let row = py * W;
+    for (let px = xa; px <= xb; px++) {
+      const dx = (px + .5 - sx) * inv, d2 = dx * dx + dy2;
+      if (d2 >= 1) continue;
+      const d = Math.sqrt(d2), edge = clamp((1 - d) * rS, 0, 1);
+      const nz = Math.sqrt(1 - d2);
+      // iluminação no espaço de tela
+      const ndl = dx * SUN[0] + dy * SUN[1] + nz * SUN[2];
+      const lit = sstep(-.10, .32, ndl);
+      // para o corpo: desfaz inclinação (giro no plano da tela) e acha lon/lat
+      const bx = dx * ct + dy * st, by = -dx * st + dy * ct;
+      const lat = Math.asin(clamp(-by, -1, 1));
+      const lonL = Math.atan2(bx, nz);
+      let u = (lonL + lon0 + Math.PI) / TWO_PI; u -= Math.floor(u);
+      const v = .5 - lat / Math.PI;
+      const cov = sampleBil(LAND, MW, MH, u, v);
+      const tx = Math.min(MW - 1, (u * MW) | 0), ty = Math.min(MH - 1, (v * MH) | 0), ti = (ty * MW + tx) * 3;
+      const oc = 1 - cov;
+      let r = TER[ti] * cov + lerp(OCE[ti], BED[ti], dry) * oc;
+      let g = TER[ti + 1] * cov + lerp(OCE[ti + 1], BED[ti + 1], dry) * oc;
+      let b = TER[ti + 2] * cov + lerp(OCE[ti + 2], BED[ti + 2], dry) * oc;
+      // nuvens + sombra da nuvem
+      let uc = (lonL + lonC + Math.PI) / TWO_PI; uc -= Math.floor(uc);
+      const cl = sampleBil(NUV, CW, CH, uc, v) * cloudK;
+      const cs = sampleBil(NUV, CW, CH, uc + .006, v - .004) * cloudK * .45;
+      r *= 1 - cs; g *= 1 - cs; b *= 1 - cs;
+      r = lerp(r, 248, cl); g = lerp(g, 250, cl); b = lerp(b, 255, cl);
+      // luz: difusa em faixas suaves + ambiente azul + calor no terminador
+      const band = Math.exp(-Math.pow((ndl - .04) / .09, 2));
+      const L = .07 + .93 * (lit * .82 + Math.round(lit * 4) / 4 * .18);
+      r = r * L + 255 * band * .20 * (1 - cl * .5) + 6; g = g * L + 120 * band * .20 + 10; b = b * L + 60 * band * .12 + 22;
+      // brilho do sol no mar
+      if (oc > .2 && dry < .9) { const nh = dx * HV[0] + dy * HV[1] + nz * HV[2]; const sp = Math.pow(Math.max(nh, 0), 70) * oc * (1 - cl) * (1 - dry) * 170; r += sp; g += sp * .95; b += sp * .85; }
+      // luzes das cidades no lado da noite
+      if (lit < .25 && cov > .5) { const lz = sampleBil(LUZ, QW, QH, u, v); if (lz > .01) { const k = lz * .75 * (1 - lit * 4) * (1 - cl) * zl; r += 255 * k; g += 185 * k; b += 85 * k; } }
+      // borda: atmosfera azul por cima (limbo)
+      const rim = Math.pow(1 - nz, 2.4) * (.35 + .65 * lit);
+      r = lerp(r, 110, rim * .7); g = lerp(g, 185, rim * .7); b = lerp(b, 255, rim * .8);
+      const a = edge * 255;
+      eBuf[row + px] = (a << 24) | (clamp(b, 0, 255) << 16) | (clamp(g, 0, 255) << 8) | clamp(r, 0, 255);
+    }
+  }
+  eCtx.putImageData(eImg, 0, 0, x0, y0, x1 - x0 + 1, y1 - y0 + 1);
+  return { sx, sy, rS, vis: true };
+}
+
+// ───────── desenho de um quadro ─────────
+const el = (id) => document.getElementById(id);
+const ROT = { terra: el('rot-terra'), agua: el('rot-agua'), doce: el('rot-doce') };
+const FECHO = [...document.querySelectorAll('#fecho span')];
+function fadeWin(t, a, b, c, d) { return sstep(a, b, t) * (1 - sstep(c, d, t)); }
+function place(node, x, y, k, slide) {
+  node.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+  const inn = node.firstElementChild; inn.style.opacity = k.toFixed(3); inn.style.transform = `translateY(${((1 - k) * slide).toFixed(1)}px)`;
+}
+function leader(x0, y0, x1, y1, k) {
+  if (k <= 0.01) return;
+  const p = eout(k);
+  ctx.save(); ctx.globalAlpha = .85 * k; ctx.strokeStyle = '#f4f1e6'; ctx.lineWidth = 2.5; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, p), lerp(y0, y1, p)); ctx.stroke();
+  ctx.fillStyle = '#FACC15'; ctx.beginPath(); ctx.arc(x1, y1, 6 * p, 0, 6.2832); ctx.fill();
+  ctx.restore();
+}
+
+function waterSphere(t, sx, sy, r, form) {
+  if (r < .4) return;
+  const amp = .045 * (1 - form) + .005;
+  ctx.save();
+  // halo
+  ctx.globalCompositeOperation = 'lighter';
+  let g = ctx.createRadialGradient(sx, sy, r * .85, sx, sy, r * 1.9);
+  g.addColorStop(0, 'rgba(70,170,255,.38)'); g.addColorStop(1, 'rgba(70,170,255,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, r * 1.9, 0, 6.2832); ctx.fill();
+  ctx.globalCompositeOperation = 'source-over';
+  // corpo ondulado
+  ctx.beginPath();
+  for (let i = 0; i <= 120; i++) {
+    const a = i / 120 * 6.2832;
+    const rr = r * (1 + amp * (Math.sin(a * 5 + t * 3.1) * .6 + Math.sin(a * 9 - t * 4.3) * .4));
+    const x = sx + Math.cos(a) * rr, y = sy + Math.sin(a) * rr; if (i) ctx.lineTo(x, y); else ctx.moveTo(x, y);
+  }
+  ctx.closePath();
+  g = ctx.createRadialGradient(sx - r * .38, sy - r * .4, r * .04, sx, sy, r * 1.12);
+  g.addColorStop(0, '#c9f4ff'); g.addColorStop(.22, '#63c8f6'); g.addColorStop(.6, '#1f7ed0'); g.addColorStop(1, '#0a2c6c');
+  ctx.fillStyle = g; ctx.fill();
+  ctx.clip();
+  // sombra do lado oposto ao sol
+  g = ctx.createRadialGradient(sx + r * .65, sy + r * .55, r * .1, sx + r * .5, sy + r * .45, r * 1.3);
+  g.addColorStop(0, 'rgba(3,12,40,.62)'); g.addColorStop(1, 'rgba(3,12,40,0)');
+  ctx.fillStyle = g; ctx.fillRect(sx - r * 1.2, sy - r * 1.2, r * 2.4, r * 2.4);
+  // cáusticas: faixas de luz que ondulam
+  ctx.globalCompositeOperation = 'lighter';
+  for (let k = 0; k < 6; k++) {
+    ctx.beginPath();
+    const yy = sy - r + (k + .5) / 6 * 2 * r + Math.sin(t * .9 + k) * r * .05;
+    for (let i = 0; i <= 40; i++) { const xx = sx - r + i / 40 * 2 * r; const y2 = yy + Math.sin(i * .5 + t * 2.2 + k * 1.7) * r * .05 + Math.sin(i * .21 - t * 1.3) * r * .04; if (i) ctx.lineTo(xx, y2); else ctx.moveTo(xx, y2); }
+    ctx.strokeStyle = `rgba(170,235,255,${.07 + .04 * Math.sin(t * 1.7 + k)})`; ctx.lineWidth = r * (.035 + .02 * (k % 2)); ctx.stroke();
+  }
+  // bolhas subindo
+  for (const bb of BUB) {
+    const ph = (bb.ph + t * bb.sp) % 1; const bx = sx + bb.x * r * .6 + Math.sin(ph * 9 + bb.x * 4) * r * .03, by = sy + r * .8 - ph * r * 1.6;
+    ctx.strokeStyle = `rgba(210,245,255,${.35 * Math.sin(ph * Math.PI)})`; ctx.lineWidth = Math.max(1, r * .006);
+    ctx.beginPath(); ctx.arc(bx, by, Math.max(.6, bb.s * r), 0, 6.2832); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.restore();
+  ctx.save();
+  // aro de luz e brilho especular
+  ctx.globalCompositeOperation = 'lighter';
+  ctx.strokeStyle = 'rgba(150,225,255,.32)'; ctx.lineWidth = Math.max(1, r * .03);
+  ctx.beginPath(); ctx.arc(sx, sy, r * .975, Math.PI * .75, Math.PI * 1.85); ctx.stroke();
+  ctx.translate(sx - r * .38, sy - r * .44); ctx.rotate(-.62); ctx.scale(1, .55);
+  g = ctx.createRadialGradient(0, 0, 0, 0, 0, r * .26); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * .26, 0, 6.2832); ctx.fill();
+  ctx.restore();
+}
+
+function freshBead(t, sx, sy, r, k) {
+  if (k <= 0) return;
+  const rr = r * eback(clamp(k, 0, 1));
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  let g = ctx.createRadialGradient(sx, sy, 0, sx, sy, rr * 3.4);
+  g.addColorStop(0, 'rgba(150,255,235,.55)'); g.addColorStop(1, 'rgba(150,255,235,0)');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, rr * 3.4, 0, 6.2832); ctx.fill();
+  // anéis de pulso
+  for (let j = 0; j < 2; j++) {
+    const ph = ((t - 6.8) / 1.3 + j * .5) % 1; if (t < 6.8 || ph < 0) continue;
+    ctx.strokeStyle = `rgba(170,255,240,${.5 * (1 - ph) * k})`; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(sx, sy, rr * (1.2 + ph * 2.6), 0, 6.2832); ctx.stroke();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+  g = ctx.createRadialGradient(sx - rr * .35, sy - rr * .35, rr * .05, sx, sy, rr);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.35, '#b9fff1'); g.addColorStop(1, '#2fc9b8');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.arc(sx, sy, rr, 0, 6.2832); ctx.fill();
+  ctx.restore();
+}
+
+function partPos(p, s, earthAt, wsx, wsy, wr) {
+  // bézier quadrática: oceano → arco por cima → dentro da esfera
+  const ax = p.ox, ay = p.oy, bx = WC.x + Math.cos(p.ta) * p.tr * RW, by = WC.y + Math.sin(p.ta) * p.tr * RW;
+  const cx = (ax + bx) / 2 + p.side, cy = Math.min(ay, by) - p.lift;
+  const x = (1 - s) * (1 - s) * ax + 2 * (1 - s) * s * cx + s * s * bx, y = (1 - s) * (1 - s) * ay + 2 * (1 - s) * s * cy + s * s * by;
+  return w2s(x, y);
+}
+function isOcean(p) {
+  // decide pela semente e pelo instante de nascimento (nunca pelo quadro atual)
+  const dx = p.ox / RE, dy = p.oy / RE, d2 = dx * dx + dy * dy; if (d2 >= 1) return false;
+  const nz = Math.sqrt(1 - d2), ct = Math.cos(TILT), st = Math.sin(TILT);
+  const bx = dx * ct + dy * st, by = -dx * st + dy * ct;
+  const lat = Math.asin(clamp(-by, -1, 1)), lon0 = (-28 - p.ts * 3.2) * DEG;
+  let u = (Math.atan2(bx, nz) + lon0 + Math.PI) / (Math.PI * 2); u -= Math.floor(u);
+  return sampleBil(LAND, MW, MH, u, .5 - lat / Math.PI) < .3;
+}
+for (const p of PARTS) p.ok = isOcean(p);
+
+function frame(t) {
+  t = clamp(t, 0, DUR);
+  CAM = camAt(t);
+  const z = CAM.z;
+  // fundo: degradê do espaço + névoa colorida em parallax
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+  let g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, '#0b1230'); g.addColorStop(.55, '#05070f'); g.addColorStop(1, '#0a0716');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const neb = [[-700, -300, 900, '60,70,190', .22], [900, 380, 1100, '120,40,150', .16], [1700, -420, 800, '30,120,170', .14]];
+  ctx.globalCompositeOperation = 'lighter';
+  for (const [nx, ny, nr, col, na] of neb) {
+    const k = .1, zz = Math.pow(z, .08);
+    const x = (nx - CAM.x * k) * zz + W / 2 + Math.sin(t * .2 + nx) * 30, y = (ny - CAM.y * k) * zz + H / 2;
+    g = ctx.createRadialGradient(x, y, 0, x, y, nr * zz); g.addColorStop(0, `rgba(${col},${na})`); g.addColorStop(1, `rgba(${col},0)`);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  }
+  // luz do sol fora de quadro (canto superior esquerdo)
+  g = ctx.createRadialGradient(-120, -160, 0, -120, -160, 1300); g.addColorStop(0, 'rgba(255,214,150,.20)'); g.addColorStop(1, 'rgba(255,214,150,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // estrelas em 3 camadas, com cintilância
+  for (const L of STARS) {
+    const zz = Math.pow(z, L.zf);
+    for (const s of L.list) {
+      let x = (s.x - CAM.x * L.par) * zz + W / 2, y = (s.y - CAM.y * L.par) * zz + H / 2;
+      x = ((x % 3400) + 3400) % 3400 - 740; if (x < -10 || x > W + 10 || y < -10 || y > H + 10) continue;
+      const tw = .55 + .45 * Math.sin(t * s.f + s.p), a = s.b * tw;
+      const col = s.hue < .15 ? '255,210,170' : s.hue > .85 ? '170,200,255' : '255,255,255';
+      ctx.fillStyle = `rgba(${col},${a.toFixed(3)})`;
+      const rr = s.s * Math.sqrt(zz);
+      ctx.beginPath(); ctx.arc(x, y, rr, 0, 6.2832); ctx.fill();
+      if (s.s > 2.1) { ctx.strokeStyle = `rgba(${col},${(a * .35).toFixed(3)})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x - rr * 5, y); ctx.lineTo(x + rr * 5, y); ctx.moveTo(x, y - rr * 5); ctx.lineTo(x, y + rr * 5); ctx.stroke(); }
+    }
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  // a Terra
+  const dry = eio(sstep(3.1, 6.4, t));
+  const E = drawEarth(t, dry, 1 - .35 * dry);
+  if (E.vis) {
+    // atmosfera por fora
+    ctx.globalCompositeOperation = 'lighter';
+    g = ctx.createRadialGradient(E.sx, E.sy, E.rS * .96, E.sx, E.sy, E.rS * 1.10);
+    g.addColorStop(0, 'rgba(110,180,255,.55)'); g.addColorStop(.35, 'rgba(80,150,255,.22)'); g.addColorStop(1, 'rgba(80,150,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(E.sx, E.sy, E.rS * 1.1, 0, 6.2832); ctx.fill();
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.drawImage(eCan, 0, 0);
+  }
+
+  // esfera de água: volume acumulado → raio = raiz cúbica
+  const vol = sstep(3.35, 6.2, t);
+  const rWnow = RW * Math.cbrt(vol);
+  const [wsx, wsy] = w2s(WC.x, WC.y);
+  // partículas de água voando
+  if (t > 2.9 && t < 7.4) {
+    ctx.globalCompositeOperation = 'lighter'; ctx.lineCap = 'round';
+    for (const p of PARTS) {
+      if (!p.ok) continue;
+      const s0 = (t - p.ts) / p.dur; if (s0 <= 0 || s0 >= 1) continue;
+      const s = eio(s0), s2 = eio(Math.max(0, s0 - .07));
+      const [x, y] = partPos(p, s), [xb, yb] = partPos(p, s2);
+      const fade = Math.min(1, s0 * 6) * Math.min(1, (1 - s0) * 5);
+      const col = p.warm > .7 ? '190,240,255' : '110,200,255';
+      ctx.strokeStyle = `rgba(${col},${(.45 * fade).toFixed(3)})`; ctx.lineWidth = Math.max(1, p.sz * z * .9);
+      ctx.beginPath(); ctx.moveTo(xb, yb); ctx.lineTo(x, y); ctx.stroke();
+      ctx.fillStyle = `rgba(225,250,255,${(.9 * fade).toFixed(3)})`;
+      ctx.beginPath(); ctx.arc(x, y, Math.max(1, p.sz * z * .75), 0, 6.2832); ctx.fill();
+    }
+    ctx.globalCompositeOperation = 'source-over';
+  }
+  waterSphere(t, wsx, wsy, rWnow * z, vol);
+  // água doce, dentro da esfera
+  const fk = sstep(6.55, 7.1, t);
+  const [fsx, fsy] = w2s(FC.x, FC.y);
+  freshBead(t, fsx, fsy, RF * z, fk);
+  // onda que leva ao fecho
+  if (t > 8.85 && t < 10.4) {
+    const k = (t - 8.85) / 1.55, R = eout(k) * 1500;
+    ctx.save(); ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = `rgba(150,255,235,${(.45 * (1 - k)).toFixed(3)})`; ctx.lineWidth = 10 * (1 - k) + 2;
+    ctx.beginPath(); ctx.arc(fsx, fsy, R, 0, 6.2832); ctx.stroke(); ctx.restore();
+  }
+  // poeira em primeiro plano (parallax maior que a câmera)
+  ctx.globalCompositeOperation = 'lighter';
+  for (const d of DUST) {
+    const k = 1.5, x = ((d.x + d.vx * t - CAM.x * k) % 4200 + 4200) % 4200 - 1140, y = d.y + d.vy * t - CAM.y * k * .5 + H / 2;
+    if (x < -60 || x > W + 60 || y < -60 || y > H + 60) continue;
+    g = ctx.createRadialGradient(x, y, 0, x, y, d.s); g.addColorStop(0, `rgba(200,225,255,${d.a})`); g.addColorStop(1, 'rgba(200,225,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, d.s, 0, 6.2832); ctx.fill();
+  }
+  ctx.globalCompositeOperation = 'source-over';
+
+  // véu escuro à direita para o fecho
+  const fv = sstep(8.95, 9.9, t);
+  if (fv > 0) { g = ctx.createLinearGradient(820, 0, 1920, 0); g.addColorStop(0, 'rgba(5,7,15,0)'); g.addColorStop(.35, `rgba(5,7,15,${.55 * fv})`); g.addColorStop(1, `rgba(5,7,15,${.75 * fv})`); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H); }
+
+  // rótulos (posição presa ao objeto; opacidade pelo tempo)
+  const kT = fadeWin(t, .45, 1.15, 3.9, 4.5);
+  const ta = w2s(-RE * .98, -RE * .12);
+  place(ROT.terra, Math.max(60, ta[0] - 400), ta[1] - 150, kT, 26);
+  leader(Math.max(60, ta[0] - 400) + 250, ta[1] - 30, ta[0] - 8, ta[1] - 8, kT);
+  const kA = fadeWin(t, 5.3, 5.95, 8.8, 9.2);
+  const rr = rWnow * z;
+  const ax = wsx + rr * .72 + 70, ay = wsy - rr * .72 - 190;
+  place(ROT.agua, ax, ay, kA, 26);
+  leader(ax - 10, ay + 120, wsx + rr * .70, wsy - rr * .70, kA);
+  const kD = fadeWin(t, 6.95, 7.5, 8.8, 9.2);
+  const dx = wsx + rr * 1.02 + 70, dy = fsy + 40;
+  place(ROT.doce, dx, dy, kD, 26);
+  leader(dx - 12, dy + 40, fsx + RF * z * 1.1, fsy + RF * z * .4, kD);
+  // fecho palavra a palavra
+  FECHO.forEach((s, i) => { const k = eout(sstep(9.0 + i * .05, 9.4 + i * .05, t)); s.style.opacity = k.toFixed(3); s.style.transform = `translateY(${((1 - k) * 40).toFixed(1)}px)`; });
+
+  // vinheta + grão
+  g = ctx.createRadialGradient(W / 2, H / 2, H * .45, W / 2, H / 2, H * 1.05); g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,.55)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  const fi = Math.floor(t * 30);
+  ctx.globalAlpha = .045; ctx.globalCompositeOperation = 'overlay';
+  ctx.drawImage(GRAIN[fi % 4], -(fi * 37 % 160), -(fi * 23 % 90), W + 320, H + 180);
+  ctx.globalAlpha = 1; ctx.globalCompositeOperation = 'source-over';
+}
+
+window.addEventListener('hf-seek', (e) => frame(e.detail.time));
+const clock = { t: 0 };
+const tl = gsap.timeline({ paused: true });
+tl.to(clock, { t: DUR, duration: DUR, ease: 'none', onUpdate: () => frame(clock.t) }, 0);
+frame(0);
+window.__ciFrame = frame;
+window.__timelines = window.__timelines || {};
+window.__timelines['main'] = tl;
+})();
+</script>
+</body>
+</html>

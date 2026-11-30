@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Giz na lousa</title>
+<script src="assets/lib/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Caveat"; src: url("assets/fonts/caveat-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+:root {
+  --lousa: #1d2a24; --lousa-2: #26362e; --giz: #f2efe4; --giz-azul: #8ccfff; --giz-azul-2: #5fa8e6;
+  --giz-verde: #a8e0a0; --giz-bege: #e9d6a8; --giz-amarelo: #FACC15; --giz-rosa: #f4a6a6;
+}
+html, body { margin: 0; background: #0c0c10; }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--lousa); }
+#root svg { position: absolute; inset: 0; width: 1920px; height: 1080px; }
+.mao { font-family: "Caveat", cursive; font-weight: 700; }
+.mao:not([fill]) { fill: var(--giz); }
+.traco { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.traco:not([stroke]) { stroke: var(--giz); }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+
+  <div id="lousa" class="clip" data-start="0" data-duration="12" data-track-index="0" data-track-kind="graphics" data-layout-allow-overflow data-layout-allow-overlap>
+  <svg viewBox="0 0 1920 1080" aria-hidden="true">
+    <defs>
+      <!-- giz: borda tremida (boil) + grão que fura o traço -->
+      <filter id="giz" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence id="boil" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="1" result="w" />
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="1.1" numOctaves="1" seed="7" result="g" />
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.35" result="ga" />
+        <feComposite in="d" in2="ga" operator="in" />
+      </filter>
+      <!-- mesmo giz para o que é visto com zoom de ~4× (grão 4× mais fino) -->
+      <filter id="gizfino" x="-10%" y="-10%" width="120%" height="120%">
+        <feTurbulence id="boil2" type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="1" result="w" />
+        <feDisplacementMap in="SourceGraphic" in2="w" scale="1.3" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feTurbulence type="fractalNoise" baseFrequency="4.4" numOctaves="1" seed="7" result="g" />
+        <feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -3.2 0 0 0 2.35" result="ga" />
+        <feComposite in="d" in2="ga" operator="in" />
+      </filter>
+      <!-- textura da ardósia -->
+      <filter id="ardosia" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="3" seed="11" result="n" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.85  0 0 0 0 0.95  0 0 0 0 0.9  0.9 0 0 0 -0.38" />
+      </filter>
+      <filter id="manchas" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="38" /></filter>
+      <filter id="borrao" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14" /></filter>
+      <radialGradient id="luz" cx="0.35" cy="0.3" r="0.85">
+        <stop offset="0" stop-color="#3a5246" stop-opacity="0.55" />
+        <stop offset="0.55" stop-color="#1d2a24" stop-opacity="0" />
+      </radialGradient>
+      <radialGradient id="vinheta" cx="0.5" cy="0.5" r="0.75">
+        <stop offset="0.6" stop-color="#000" stop-opacity="0" />
+        <stop offset="1" stop-color="#000" stop-opacity="0.55" />
+      </radialGradient>
+      <!-- hachuras de giz colorido -->
+      <pattern id="h-azul" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <line x1="0" y1="0" x2="0" y2="11" stroke="#8ccfff" stroke-width="3.2" />
+      </pattern>
+      <pattern id="h-azul-x" width="17" height="17" patternUnits="userSpaceOnUse" patternTransform="rotate(-38)">
+        <line x1="0" y1="0" x2="0" y2="17" stroke="#5fa8e6" stroke-width="2.2" />
+      </pattern>
+      <pattern id="h-verde" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-50)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#a8e0a0" stroke-width="3" />
+      </pattern>
+      <pattern id="h-bege" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(70)">
+        <line x1="0" y1="0" x2="0" y2="9" stroke="#e9d6a8" stroke-width="3" />
+      </pattern>
+      <pattern id="h-azul-f" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+        <line x1="0" y1="0" x2="0" y2="2.4" stroke="#8ccfff" stroke-width="0.75" />
+      </pattern>
+      <pattern id="h-agua-doce" width="1.6" height="1.6" patternUnits="userSpaceOnUse" patternTransform="rotate(-40)">
+        <line x1="0" y1="0" x2="0" y2="1.6" stroke="#d6f3ff" stroke-width="0.7" />
+      </pattern>
+      <clipPath id="c-terra"><circle cx="620" cy="500" r="320" /></clipPath>
+      <clipPath id="c-agua"><circle cx="1380" cy="500" r="34.8" /></clipPath>
+      <mask id="m-oceano" maskUnits="userSpaceOnUse" x="250" y="130" width="740" height="740">
+        <path id="rabisco-oceano" d="" fill="none" stroke="#fff" stroke-width="96" stroke-linecap="round" stroke-linejoin="round" />
+      </mask>
+      <mask id="m-terra" maskUnits="userSpaceOnUse" x="250" y="130" width="740" height="740">
+        <path id="rabisco-terra" d="" fill="none" stroke="#fff" stroke-width="80" stroke-linecap="round" stroke-linejoin="round" />
+      </mask>
+      <mask id="m-agua" maskUnits="userSpaceOnUse" x="1330" y="450" width="100" height="100">
+        <path id="rabisco-agua" d="" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" />
+      </mask>
+    </defs>
+
+    <!-- ═════ fundo: ardósia (fica na tela; manchas andam com paralaxe) ═════ -->
+    <rect width="1920" height="1080" fill="var(--lousa)" />
+    <rect id="luz-lousa" x="-300" y="-200" width="2520" height="1480" fill="url(#luz)" />
+    <g id="manchas-g" opacity="0.9">
+      <ellipse cx="300" cy="260" rx="420" ry="120" fill="#cfe3d6" opacity="0.07" filter="url(#manchas)" transform="rotate(-12 300 260)" />
+      <ellipse cx="1500" cy="820" rx="520" ry="140" fill="#cfe3d6" opacity="0.06" filter="url(#manchas)" transform="rotate(8 1500 820)" />
+      <ellipse cx="1180" cy="200" rx="300" ry="90" fill="#cfe3d6" opacity="0.05" filter="url(#manchas)" />
+      <ellipse cx="700" cy="1350" rx="600" ry="150" fill="#cfe3d6" opacity="0.07" filter="url(#manchas)" transform="rotate(-6 700 1350)" />
+      <ellipse cx="1400" cy="1560" rx="500" ry="120" fill="#cfe3d6" opacity="0.06" filter="url(#manchas)" transform="rotate(10 1400 1560)" />
+      <!-- arcos de apagador antigos -->
+      <path d="M-100 620 C 300 520 700 560 1000 700" fill="none" stroke="#dce9df" stroke-width="70" opacity="0.035" filter="url(#borrao)" />
+      <path d="M900 1000 C 1300 900 1700 960 2100 1080" fill="none" stroke="#dce9df" stroke-width="90" opacity="0.03" filter="url(#borrao)" />
+      <path d="M100 1500 C 600 1380 1200 1460 1900 1360" fill="none" stroke="#dce9df" stroke-width="80" opacity="0.035" filter="url(#borrao)" />
+      <!-- restos de giz de outras aulas -->
+      <text x="1560" y="180" class="mao" font-size="44" opacity="0.07" transform="rotate(-4 1560 180)">E = mc²</text>
+      <text x="140" y="1010" class="mao" font-size="40" opacity="0.06">H₂O</text>
+      <text x="1650" y="1300" class="mao" font-size="46" opacity="0.06" transform="rotate(5 1650 1300)">π r²</text>
+    </g>
+    <rect width="1920" height="1080" filter="url(#ardosia)" opacity="0.5" />
+
+    <!-- ═════ o mundo desenhado (câmera) ═════ -->
+    <g id="cam">
+
+      <!-- ── TERRA ── -->
+      <g id="terra" filter="url(#giz)">
+        <circle id="terra-sombra" cx="634" cy="514" r="320" fill="#000" opacity="0" />
+        <g clip-path="url(#c-terra)">
+          <g id="oceano" mask="url(#m-oceano)">
+            <circle cx="620" cy="500" r="320" fill="url(#h-azul)" opacity="0.9" />
+            <circle cx="620" cy="500" r="320" fill="url(#h-azul-x)" opacity="0.6" />
+          </g>
+          <g id="continentes" mask="url(#m-terra)">
+            <path d="M420 250 C 470 205 560 215 585 265 C 610 310 575 350 600 395 C 625 440 590 500 540 505 C 490 510 470 460 440 430 C 400 390 370 300 420 250 Z" fill="url(#h-verde)" />
+            <path d="M560 560 C 610 540 660 575 655 630 C 650 690 610 760 575 790 C 545 815 520 770 525 720 C 530 670 515 590 560 560 Z" fill="url(#h-verde)" />
+            <path d="M680 230 C 740 200 830 215 860 260 C 890 305 850 340 800 345 C 760 350 700 330 680 300 C 665 275 660 245 680 230 Z" fill="url(#h-bege)" />
+            <path d="M740 380 C 790 360 860 380 875 430 C 890 485 860 560 810 580 C 770 595 735 560 730 510 C 725 460 700 400 740 380 Z" fill="url(#h-bege)" />
+            <path d="M820 640 C 860 625 905 650 900 690 C 895 725 855 740 830 725 C 805 710 795 655 820 640 Z" fill="url(#h-verde)" />
+          </g>
+          <!-- contornos dos continentes (desenham-se) -->
+          <g id="contornos" class="traco" stroke-width="4.5">
+            <path class="desenha" d="M420 250 C 470 205 560 215 585 265 C 610 310 575 350 600 395 C 625 440 590 500 540 505 C 490 510 470 460 440 430 C 400 390 370 300 420 250 Z" stroke="#c9f0c2" />
+            <path class="desenha" d="M560 560 C 610 540 660 575 655 630 C 650 690 610 760 575 790 C 545 815 520 770 525 720 C 530 670 515 590 560 560 Z" stroke="#c9f0c2" />
+            <path class="desenha" d="M680 230 C 740 200 830 215 860 260 C 890 305 850 340 800 345 C 760 350 700 330 680 300 C 665 275 660 245 680 230 Z" stroke="#f3e5c0" />
+            <path class="desenha" d="M740 380 C 790 360 860 380 875 430 C 890 485 860 560 810 580 C 770 595 735 560 730 510 C 725 460 700 400 740 380 Z" stroke="#f3e5c0" />
+            <path class="desenha" d="M820 640 C 860 625 905 650 900 690 C 895 725 855 740 830 725 C 805 710 795 655 820 640 Z" stroke="#c9f0c2" />
+          </g>
+          <!-- nuvens de giz que passam -->
+          <g id="nuvens" class="traco" stroke-width="5" opacity="0">
+            <path d="M330 330 C 370 310 420 330 460 318 C 500 306 540 330 580 322" />
+            <path d="M600 470 C 640 452 700 470 740 458 C 780 446 830 466 870 455" />
+            <path d="M380 640 C 420 625 470 642 520 630" />
+            <path d="M700 780 C 740 765 790 782 830 772" />
+          </g>
+          <!-- terminador (sombra do lado da noite, hachura cruzada) -->
+          <path id="noite" d="M760 160 C 980 260 1000 760 760 860 L 1000 900 L 1000 120 Z" fill="#0c140f" opacity="0.38" />
+        </g>
+        <circle id="terra-contorno" class="traco desenha" cx="620" cy="500" r="320" stroke-width="7" transform="rotate(-90 620 500)" />
+        <!-- mancha de apagador que fica onde a água estava -->
+        <circle id="mancha-oceano" cx="620" cy="500" r="300" fill="#bcd8ff" opacity="0" filter="url(#manchas)" />
+      </g>
+
+      <!-- título e cota da Terra -->
+      <g filter="url(#giz)">
+        <text id="t-terra" class="mao escreve" x="620" y="128" font-size="78" text-anchor="middle">Terra · 12.742 km</text>
+        <g id="cota-terra" class="traco" stroke-width="4">
+          <path class="desenha" d="M300 860 L 940 860" />
+          <path class="desenha" d="M300 838 L 300 882 M940 838 L 940 882" />
+          <path class="desenha" d="M322 846 L 300 860 L 322 874 M918 846 L 940 860 L 918 874" />
+          <path class="desenha" d="M300 500 L 300 830 M940 500 L 940 830" stroke-dasharray="6 14" opacity="0.5" />
+        </g>
+        <text id="t-cota-terra" class="mao escreve" x="620" y="930" font-size="60" text-anchor="middle" fill="#f2efe4">12.742 km</text>
+      </g>
+
+      <!-- seta curva: a água sai da Terra -->
+      <g filter="url(#giz)" id="seta-g">
+        <path id="seta" class="traco desenha" d="M900 330 Q 1150 210 1345 470" stroke="#8ccfff" stroke-width="6" stroke-dasharray="1 0" />
+        <path id="seta-ponta" class="traco desenha" d="M1322 438 L 1347 474 L 1306 466" stroke="#8ccfff" stroke-width="6" />
+      </g>
+      <g id="corrente"></g>
+
+      <!-- ── ESFERA DE TODA A ÁGUA (1.385 km = 10,9% da Terra) ── -->
+      <g id="agua" filter="url(#gizfino)">
+        <g clip-path="url(#c-agua)">
+          <g mask="url(#m-agua)">
+            <g id="agua-hachura">
+              <rect x="1320" y="440" width="140" height="120" fill="url(#h-azul-f)" />
+            </g>
+            <circle cx="1380" cy="500" r="34.8" fill="#5fa8e6" opacity="0.25" />
+          </g>
+          <g id="ondas" class="traco" stroke="#d6f3ff" stroke-width="0.8" opacity="0">
+            <path d="M1330 492 q 5 -3 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0" />
+            <path d="M1330 512 q 5 -3 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0 t 10 0" />
+          </g>
+          <path d="M1394 470 C 1414 482 1418 510 1404 528 L 1420 540 L 1420 460 Z" fill="#0c140f" opacity="0.35" />
+        </g>
+        <circle id="agua-contorno" class="traco desenha" cx="1380" cy="500" r="34.8" stroke="#8ccfff" stroke-width="2.4" transform="rotate(-90 1380 500)" />
+        <path id="agua-brilho" class="traco desenha" d="M1362 482 C 1366 476 1372 472 1378 471" stroke="#f2efe4" stroke-width="1.4" />
+      </g>
+      <!-- rótulo grande da água (fase 2) -->
+      <g filter="url(#giz)" id="rot-agua">
+        <text id="t-agua" class="mao escreve" x="1380" y="610" font-size="56" text-anchor="middle" fill="#8ccfff">toda a água · 1.385 km</text>
+      </g>
+      <!-- cota da esfera (lida com zoom) -->
+      <g filter="url(#gizfino)">
+        <g id="cota-agua" class="traco" stroke-width="1" stroke="#f2efe4">
+          <path class="desenha" d="M1345.2 457 L 1414.8 457" />
+          <path class="desenha" d="M1345.2 452 L 1345.2 462 M1414.8 452 L 1414.8 462" />
+          <path class="desenha" d="M1350 454.5 L 1345.2 457 L 1350 459.5 M1410 454.5 L 1414.8 457 L 1410 459.5" />
+        </g>
+        <text id="t-cota-agua" class="mao escreve" x="1380" y="450" font-size="10" text-anchor="middle">1.385 km</text>
+      </g>
+
+      <!-- ── ÁGUA DOCE LÍQUIDA (273 km = 2,1% da Terra) ── -->
+      <g id="doce" filter="url(#gizfino)">
+        <circle id="doce-bola" cx="1391" cy="510" r="6.86" fill="url(#h-agua-doce)" opacity="0" />
+        <circle id="doce-contorno" class="traco desenha" cx="1391" cy="510" r="6.86" stroke="#ffffff" stroke-width="0.9" transform="rotate(-90 1391 510)" />
+        <circle id="doce-laco" class="traco desenha" cx="1391" cy="510" r="11.5" stroke="#FACC15" stroke-width="1.1" transform="rotate(-120 1391 510)" stroke-dasharray="1 0" />
+        <g id="cota-doce" class="traco" stroke-width="0.6" stroke="#f2efe4">
+          <path class="desenha" d="M1384.14 525 L 1397.86 525" />
+          <path class="desenha" d="M1384.14 522.5 L 1384.14 527.5 M1397.86 522.5 L 1397.86 527.5" />
+        </g>
+        <path id="seta-doce" class="traco desenha" d="M1431 497 C 1420 496 1410 499 1403 505" stroke="#FACC15" stroke-width="1.1" />
+        <path id="seta-doce-ponta" class="traco desenha" d="M1404.5 500.5 L 1402.5 505.5 L 1407.8 505.6" stroke="#FACC15" stroke-width="1.1" />
+        <text id="t-doce" class="mao escreve" x="1434" y="497" font-size="10.5">água doce líquida · 273 km</text>
+        <text id="t-doce-2" class="mao escreve" x="1434" y="512" font-size="12.5" fill="#FACC15">menos de 1%</text>
+        <path id="sub-doce" class="traco desenha" d="M1434 515.5 C 1450 514 1468 516 1488 514.5" stroke="#FACC15" stroke-width="0.9" />
+      </g>
+
+      <!-- ── FECHO (mais abaixo na mesma lousa) ── -->
+      <g id="fecho" filter="url(#giz)">
+        <text id="f1" class="mao escreve" x="960" y="1835" font-size="96" text-anchor="middle">Sua pergunta de ciência</text>
+        <text id="f2" class="mao escreve" x="960" y="1945" font-size="96" text-anchor="middle">vira desenho animado</text>
+        <text id="f3" class="mao escreve" x="960" y="2070" font-size="84" text-anchor="middle" fill="#FACC15">grátis no inema.club</text>
+        <path id="f-sub" class="traco desenha" d="M640 2092 C 800 2084 1050 2098 1282 2086" stroke="#FACC15" stroke-width="6" />
+        <!-- rabisco: Terra pequena e a gota -->
+        <circle id="f-terra-mar" cx="420" cy="1890" r="68" fill="url(#h-azul)" opacity="0" />
+        <path id="f-terra-c" d="M385 1850 C 410 1835 440 1850 435 1875 C 430 1900 400 1910 385 1890 C 372 1875 370 1858 385 1850 Z M440 1915 C 460 1905 478 1925 468 1945 C 458 1960 438 1950 440 1915 Z" fill="url(#h-verde)" opacity="0" />
+        <circle id="f-terra" class="traco desenha" cx="420" cy="1890" r="70" stroke-width="5" stroke="#c9f0c2" transform="rotate(-90 420 1890)" />
+        <path id="f-gota" class="traco desenha" d="M1500 1840 C 1530 1880 1550 1905 1550 1930 C 1550 1958 1527 1978 1500 1978 C 1473 1978 1450 1958 1450 1930 C 1450 1905 1470 1880 1500 1840 Z" stroke="#8ccfff" stroke-width="5" />
+        <path id="f-q" class="traco desenha" d="M1490 1905 C 1490 1895 1510 1895 1510 1907 C 1510 1918 1500 1918 1500 1930 M1500 1946 L 1500 1948" stroke="#8ccfff" stroke-width="4" />
+      </g>
+      <g id="poeira-mundo"></g>
+    </g>
+
+    <!-- ═════ na tela (não andam com a câmera) ═════ -->
+    <g id="apagador-g" opacity="0">
+      <path id="apagador" d="M-400 560 C 400 470 1300 640 2320 520" fill="none" stroke="#34493f" stroke-width="1250" stroke-linecap="round" />
+      <g class="traco" stroke="#58736a" stroke-width="7" opacity="0.55" filter="url(#borrao)">
+        <path d="M-300 180 C 500 100 1300 260 2300 140" /><path d="M-300 330 C 500 250 1300 420 2300 300" />
+        <path d="M-300 520 C 500 440 1300 600 2300 480" /><path d="M-300 720 C 500 640 1300 800 2300 680" />
+        <path d="M-300 900 C 500 820 1300 980 2300 860" />
+      </g>
+    </g>
+    <g id="poeira-tela"></g>
+    <rect width="1920" height="1080" fill="url(#vinheta)" />
+    <g filter="url(#giz)">
+      <text id="fonte" x="1872" y="1040" class="mao" font-size="36" text-anchor="end" opacity="0">Fonte: USGS</text>
+    </g>
+  </svg>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  window.__timelines = window.__timelines || {};
+  const NS = "http://www.w3.org/2000/svg";
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => Array.from(document.querySelectorAll(s));
+  // PRNG com semente (determinístico)
+  let seed = 20261130;
+  const rnd = () => ((seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296);
+
+  // rabiscos de preenchimento (zigue-zague) que a máscara usa para "hachurar"
+  function zigue(x0, y0, x1, y1, passo, incl) {
+    let d = `M${x0} ${y0}`, y = y0, lado = 0;
+    while (y < y1) { const x = lado ? x0 : x1; y += passo; d += ` L${x} ${y + (lado ? incl : -incl)}`; lado ^= 1; }
+    return d;
+  }
+  $("#rabisco-oceano").setAttribute("d", zigue(270, 150, 970, 880, 70, 18));
+  $("#rabisco-terra").setAttribute("d", zigue(370, 190, 920, 830, 58, 10));
+  $("#rabisco-agua").setAttribute("d", zigue(1342, 462, 1418, 540, 8, 2));
+
+  // prepara todo traço "desenha" (stroke-dashoffset)
+  const len = new Map();
+  $$(".desenha").forEach((el) => {
+    const L = Math.ceil(el.getTotalLength()) + 2;
+    len.set(el, L);
+    el.style.strokeDasharray = `${L} ${L}`;
+    el.style.strokeDashoffset = L;
+  });
+  ["#rabisco-oceano", "#rabisco-terra", "#rabisco-agua"].forEach((s) => {
+    const el = $(s), L = Math.ceil(el.getTotalLength()) + 2;
+    el.style.strokeDasharray = `${L} ${L}`; el.style.strokeDashoffset = L; len.set(el, L);
+  });
+  $$(".escreve").forEach((el) => { el.style.clipPath = "inset(-30% 100% -30% -2%)"; });
+
+  const tl = gsap.timeline({ paused: true });
+  const desenha = (sel, t, dur, ease = "power1.inOut") => {
+    $$(sel).forEach((el, i) => tl.to(el, { strokeDashoffset: 0, duration: dur, ease }, t + i * 0.08));
+  };
+  const escreve = (sel, t, dur) => tl.to(sel, { clipPath: "inset(-30% -2% -30% -2%)", duration: dur, ease: "none" }, t);
+
+  // ── poeira de giz ──
+  const tela = $("#poeira-tela");
+  for (let i = 0; i < 46; i++) {
+    const c = document.createElementNS(NS, "circle");
+    const x = 80 + rnd() * 1760, y = -20 + rnd() * 700, r = 1 + rnd() * 2.6;
+    c.setAttribute("cx", x); c.setAttribute("cy", y); c.setAttribute("r", r);
+    c.setAttribute("fill", "#f2efe4"); c.setAttribute("opacity", 0);
+    tela.appendChild(c);
+    const t0 = rnd() * 3, vida = 3.5 + rnd() * 3;
+    for (let t = t0; t < 12; t += vida) {
+      tl.fromTo(c, { attr: { cy: y, cx: x }, opacity: 0 },
+        { attr: { cy: y + 260 + rnd() * 220, cx: x + (rnd() - 0.5) * 60 }, opacity: 0, duration: vida, ease: "none",
+          keyframes: { opacity: [0, 0.22 + rnd() * 0.3, 0.18, 0] } }, t);
+    }
+  }
+  // estouro de pó onde o giz escreve (coordenadas do mundo)
+  const mundo = $("#poeira-mundo");
+  function estouro(x, y, t, n, esc = 1) {
+    for (let i = 0; i < n; i++) {
+      const c = document.createElementNS(NS, "circle");
+      const cx = x + (rnd() - 0.5) * 60 * esc, cy = y + (rnd() - 0.5) * 20 * esc;
+      c.setAttribute("cx", cx); c.setAttribute("cy", cy); c.setAttribute("r", (1 + rnd() * 2.2) * esc);
+      c.setAttribute("fill", "#f2efe4"); c.setAttribute("opacity", 0); mundo.appendChild(c);
+      const d = 1.2 + rnd() * 1.4, tt = t + rnd() * 0.8;
+      tl.to(c, { keyframes: { opacity: [0, 0.6, 0.3, 0] }, attr: { cy: cy + (60 + rnd() * 90) * esc, cx: cx + (rnd() - 0.5) * 30 * esc }, duration: d, ease: "power1.in" }, tt);
+    }
+  }
+
+  // ── câmera: um proxy {x,y,s} sempre em movimento ──
+  const cam = { x: 640, y: 520, s: 1.07 };
+  const camEl = $("#cam"), manchas = $("#manchas-g");
+  const aplica = () => {
+    const tx = 960 - cam.x * cam.s, ty = 540 - cam.y * cam.s;
+    camEl.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)}) scale(${cam.s.toFixed(4)})`);
+    const ps = 1 + (cam.s - 1) * 0.12;
+    manchas.setAttribute("transform", `translate(${(960 - (cam.x - 640) * 0.35).toFixed(1)} ${(540 - (cam.y - 520) * 0.35).toFixed(1)}) scale(${ps.toFixed(4)}) translate(-960 -540)`);
+  };
+  aplica();
+  const camTo = (t, dur, x, y, s, ease) => tl.to(cam, { x, y, s, duration: dur, ease, onUpdate: aplica }, t);
+  camTo(0, 3.5, 625, 515, 1.0, "sine.inOut");
+  camTo(3.5, 3.0, 940, 512, 1.04, "sine.inOut");
+  camTo(6.4, 1.15, 1386, 503, 4.25, "power3.inOut");
+  camTo(7.55, 1.75, 1392, 506, 4.6, "sine.inOut");
+  camTo(9.3, 1.3, 960, 1905, 1.0, "power3.inOut");
+  camTo(10.6, 1.4, 960, 1915, 1.045, "sine.out");
+
+  // boil do giz (borda tremida, 8 trocas por segundo, sempre viva)
+  tl.to("#boil", { attr: { seed: 96 }, duration: 12, ease: "steps(96)" }, 0);
+  tl.to("#boil2", { attr: { seed: 96 }, duration: 12, ease: "steps(96)" }, 0);
+  // luz da sala passeando e nuvens
+  tl.fromTo("#luz-lousa", { x: -80, y: -30 }, { x: 120, y: 40, duration: 12, ease: "sine.inOut" }, 0);
+  tl.fromTo("#nuvens", { x: -60 }, { x: 70, duration: 12, ease: "none" }, 0);
+  tl.fromTo("#agua-hachura", { x: -8 }, { x: 10, duration: 12, ease: "sine.inOut" }, 0);
+  tl.fromTo("#ondas", { x: -6 }, { x: 6, duration: 4, ease: "sine.inOut", repeat: 2, yoyo: true }, 0);
+  tl.to("#fonte", { opacity: 0.85, duration: 0.6 }, 0.4);
+
+  // ═════ 1. Terra se desenha (0–3.5) ═════
+  desenha("#terra-contorno", 0.1, 1.0, "power2.inOut");
+  estouro(620, 180, 0.15, 8);
+  tl.to("#rabisco-oceano", { strokeDashoffset: 0, duration: 1.3, ease: "none" }, 0.7);
+  desenha("#contornos .desenha", 1.0, 0.7);
+  tl.to("#rabisco-terra", { strokeDashoffset: 0, duration: 1.1, ease: "none" }, 1.3);
+  tl.to("#nuvens", { opacity: 0.55, duration: 0.8 }, 1.9);
+  escreve("#t-terra", 0.9, 1.1); estouro(620, 128, 1.0, 10);
+  desenha("#cota-terra .desenha", 2.0, 0.55);
+  escreve("#t-cota-terra", 2.4, 0.7); estouro(620, 920, 2.4, 8);
+
+  // ═════ 2. a água sai e vira a esfera (3.5–6.5) ═════
+  desenha("#seta", 3.5, 0.9, "power1.inOut");
+  desenha("#seta-ponta", 4.35, 0.25);
+  // corrente de pó azul ao longo da seta (Bezier quadrática)
+  const corr = $("#corrente");
+  const P0 = [880, 360], P1 = [1150, 210], P2 = [1372, 488];
+  for (let i = 0; i < 34; i++) {
+    const c = document.createElementNS(NS, "circle");
+    c.setAttribute("r", 2 + rnd() * 3.5); c.setAttribute("fill", rnd() < 0.7 ? "#8ccfff" : "#d6f3ff");
+    c.setAttribute("opacity", 0); c.setAttribute("filter", "url(#giz)"); corr.appendChild(c);
+    const o = { t: 0 }, dx = (rnd() - 0.5) * 50, dy = (rnd() - 0.5) * 50, t0 = 3.6 + i * 0.065;
+    const pos = () => {
+      const t = o.t, u = 1 - t, k = Math.sin(Math.PI * t);
+      c.setAttribute("cx", (u * u * P0[0] + 2 * u * t * P1[0] + t * t * P2[0] + dx * k).toFixed(1));
+      c.setAttribute("cy", (u * u * P0[1] + 2 * u * t * P1[1] + t * t * P2[1] + dy * k).toFixed(1));
+    };
+    pos();
+    tl.to(o, { t: 1, duration: 1.1, ease: "power1.in", onUpdate: pos }, t0);
+    tl.to(c, { keyframes: { opacity: [0, 0.95, 0.9, 0] }, duration: 1.1, ease: "none" }, t0);
+  }
+  // o oceano da Terra é apagado (fica a mancha do apagador)
+  tl.to("#oceano", { opacity: 0, duration: 1.6, ease: "power1.in" }, 3.7);
+  tl.to("#mancha-oceano", { opacity: 0.06, duration: 1.4 }, 3.9);
+  // a esfera se desenha e se enche de hachura
+  desenha("#agua-contorno", 4.4, 0.7, "power2.out");
+  tl.to("#rabisco-agua", { strokeDashoffset: 0, duration: 1.2, ease: "none" }, 4.6);
+  tl.to("#ondas", { opacity: 0.7, duration: 0.6 }, 5.4);
+  desenha("#agua-brilho", 5.6, 0.3);
+  estouro(1380, 540, 4.6, 10);
+  escreve("#t-agua", 5.1, 1.0); estouro(1380, 600, 5.1, 10);
+  desenha("#cota-agua .desenha", 5.7, 0.45);
+  // ao entrar no zoom, o rótulo grande sai (apagado) e a cota ganha número pequeno
+  tl.to("#rot-agua", { opacity: 0, x: 30, duration: 0.5, ease: "power1.in" }, 6.5);
+  tl.to(["#seta-g", "#corrente"], { opacity: 0, duration: 0.45, ease: "power1.in" }, 6.45);
+  escreve("#t-cota-agua", 7.1, 0.5);
+
+  // ═════ 3. a bolinha de água doce (6.5–9.3) ═════
+  desenha("#doce-contorno", 7.15, 0.45, "power2.out");
+  tl.to("#doce-bola", { opacity: 1, duration: 0.4 }, 7.45);
+  desenha("#doce-laco", 7.6, 0.5);
+  desenha("#cota-doce .desenha", 7.7, 0.3);
+  desenha("#seta-doce", 7.8, 0.3); desenha("#seta-doce-ponta", 8.1, 0.15);
+  escreve("#t-doce", 7.85, 0.7); estouro(1460, 494, 7.9, 8, 0.22);
+  escreve("#t-doce-2", 8.5, 0.4);
+  desenha("#sub-doce", 8.85, 0.25);
+  tl.fromTo("#doce-laco", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.12, duration: 0.35, yoyo: true, repeat: 1, ease: "sine.inOut" }, 8.4);
+
+  // ═════ 4. apagador passa e a câmera desce para o fecho (9.3–12) ═════
+  tl.fromTo("#apagador-g", { opacity: 0, x: -2300 }, { opacity: 1, x: 0, duration: 0.55, ease: "power2.in" }, 9.3);
+  tl.to("#apagador-g", { opacity: 0, x: 2500, duration: 0.75, ease: "power2.out" }, 9.85);
+  escreve("#f1", 9.9, 0.8); estouro(960, 1830, 10.0, 10);
+  escreve("#f2", 10.45, 0.75);
+  desenha("#f-terra", 10.2, 0.6); tl.to(["#f-terra-mar", "#f-terra-c"], { opacity: 0.9, duration: 0.5 }, 10.6); desenha("#f-gota", 10.4, 0.6); desenha("#f-q", 10.9, 0.4);
+  escreve("#f3", 11.0, 0.6); estouro(960, 2060, 11.0, 12);
+  desenha("#f-sub", 11.5, 0.35);
+
+  window.__timelines["main"] = tl;
+})();
+</script>
+</body>
+</html>

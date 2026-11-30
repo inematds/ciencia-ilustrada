@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>Globo 3D</title>
+<script src="lib/gsap.min.js"></script>
+<style>
+@font-face { font-family: "Sora"; src: url("assets/fonts/Sora.ttf") format("truetype"); font-weight: 100 800; }
+@font-face { font-family: "Fredoka"; src: url("assets/fonts/fredoka-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+:root { --amarelo: #FACC15; --preto: #0c0c10; --tinta: #F4F1E6; --agua: #7cc8ff; --doce: #8ff5e4; }
+html, body { margin: 0; width: 1920px; height: 1080px; overflow: hidden; background: var(--preto); }
+#root { position: relative; width: 1920px; height: 1080px; overflow: hidden; background: var(--preto); font-family: "Sora", sans-serif; color: var(--tinta); }
+#gl { position: absolute; inset: 0; width: 1920px; height: 1080px; display: block; }
+#vinheta { position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 75% 70% at 50% 48%, rgba(0,0,0,0) 55%, rgba(4,4,8,.55) 100%); }
+
+/* rótulo preso a um ponto 3D: o JS move o .ancora (transform), o GSAP anima só os filhos */
+.rotulo { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.ancora { position: absolute; left: 0; top: 0; width: 0; height: 0; will-change: transform; }
+.ponto { position: absolute; left: -9px; top: -9px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--amarelo); box-shadow: 0 0 18px rgba(250,204,21,.85); }
+.linha { position: absolute; top: -1.5px; height: 3px; background: var(--amarelo); border-radius: 2px; }
+.esq .linha { right: 0; width: 90px; transform-origin: right center; }
+.dir .linha { left: 0; transform-origin: left center; }
+.txt { position: absolute; top: 0; white-space: nowrap; text-shadow: 0 3px 18px rgba(0,0,0,.85), 0 0 2px rgba(0,0,0,.9); }
+.esq .txt { right: 112px; text-align: right; }
+.txt .nome { display: block; font-weight: 700; font-size: 66px; line-height: 1.02; letter-spacing: -0.01em; }
+.txt .num { display: block; font-weight: 600; font-size: 48px; line-height: 1.15; color: var(--amarelo); }
+.txt .num small { font-size: 40px; color: var(--tinta); font-weight: 500; }
+.txt .sub { display: block; font-weight: 500; font-size: 40px; line-height: 1.2; color: var(--tinta); opacity: .92; }
+.in { position: absolute; left: 0; top: 0; }
+
+#fonte { position: absolute; right: 56px; bottom: 40px; font-size: 32px; font-weight: 500; color: rgba(244,241,230,.72);
+  text-shadow: 0 2px 10px rgba(0,0,0,.9); }
+
+#fecho { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; }
+#fecho .escuro { position: absolute; left: 0; right: 0; bottom: 0; height: 520px;
+  background: linear-gradient(to top, rgba(8,8,12,.92) 0%, rgba(8,8,12,.6) 55%, rgba(8,8,12,0) 100%); }
+#fecho .l1, #fecho .l2 { position: absolute; left: 0; width: 1920px; text-align: center; }
+#fecho .l1 { top: 772px; font-size: 68px; font-weight: 700; letter-spacing: -0.015em; }
+#fecho .l2 { top: 872px; font-size: 56px; font-weight: 600; }
+#fecho .l2 .marca { display: inline-block; padding: 2px 18px 6px; color: var(--preto); background: var(--amarelo); border-radius: 10px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="12" data-width="1920" data-height="1080">
+
+  <canvas id="gl" width="1920" height="1080"></canvas>
+  <div id="vinheta"></div>
+
+  <div id="rot-terra" class="clip rotulo esq" data-start="0.3" data-duration="3.9" data-track-index="1" data-layout-allow-overflow>
+    <div class="ancora" id="anc-terra">
+      <div class="in" id="in-terra">
+        <div class="linha" id="lin-terra"></div>
+        <div class="ponto" id="pt-terra"></div>
+        <div class="txt" id="tx-terra"><span class="nome">Terra</span><span class="num">12.742 km</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rot-agua" class="clip rotulo dir" data-start="5.2" data-duration="2.6" data-track-index="2" data-layout-allow-overflow>
+    <div class="ancora" id="anc-agua">
+      <div class="in" id="in-agua">
+        <div class="linha" id="lin-agua" style="width:96px"></div>
+        <div class="ponto" id="pt-agua"></div>
+        <div class="txt" id="tx-agua" style="left:118px"><span class="nome">toda a água</span><span class="num">1.385 km</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="rot-doce" class="clip rotulo dir" data-start="7.5" data-duration="2.3" data-track-index="1" data-layout-allow-overflow>
+    <div class="ancora" id="anc-doce">
+      <div class="in" id="in-doce">
+        <div class="linha" id="lin-doce" style="width:380px"></div>
+        <div class="ponto" id="pt-doce" style="background:var(--doce);box-shadow:0 0 18px rgba(143,245,228,.9)"></div>
+        <div class="txt" id="tx-doce" style="left:402px"><span class="nome">água doce líquida</span><span class="num">273 km <small>— menos de 1%</small></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fecho" class="clip" data-start="9.45" data-duration="2.55" data-track-index="3">
+    <div class="escuro" id="fe-escuro"></div>
+    <div class="l1" id="fe-l1">Sua pergunta de ciência vira desenho animado</div>
+    <div class="l2" id="fe-l2"><span class="marca">grátis no inema.club</span></div>
+  </div>
+
+  <div id="fonte" class="clip" data-start="0" data-duration="12" data-track-index="4">Fonte: USGS</div>
+</div>
+
+<script>
+  // a cena 3D só desenha depois que a textura procedural foi assada
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = window.__hf.buildReady || {};
+  window.__hf.buildReady.globo = new Promise(function (r) { window.__globoPronto = r; });
+
+  window.__timelines = window.__timelines || {};
+  var tl = gsap.timeline({ paused: true });
+  // Terra
+  tl.fromTo("#pt-terra", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 0.35);
+  tl.fromTo("#lin-terra", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 0.5);
+  tl.fromTo("#tx-terra", { opacity: 0, x: 40, yPercent: -50 }, { opacity: 1, x: 0, yPercent: -50, duration: 0.55, ease: "power3.out" }, 0.65);
+  tl.to("#in-terra", { opacity: 0, duration: 0.45, ease: "power2.in" }, 3.65);
+  // toda a água
+  tl.fromTo("#pt-agua", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 5.25);
+  tl.fromTo("#lin-agua", { scaleX: 0 }, { scaleX: 1, duration: 0.4, ease: "power3.out" }, 5.35);
+  tl.fromTo("#tx-agua", { opacity: 0, x: -40, yPercent: -50 }, { opacity: 1, x: 0, yPercent: -50, duration: 0.5, ease: "power3.out" }, 5.5);
+  tl.to("#in-agua", { opacity: 0, duration: 0.4, ease: "power2.in" }, 7.3);
+  // água doce
+  tl.fromTo("#pt-doce", { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.5)" }, 7.55);
+  tl.fromTo("#lin-doce", { scaleX: 0 }, { scaleX: 1, duration: 0.5, ease: "power3.out" }, 7.65);
+  tl.fromTo("#tx-doce", { opacity: 0, x: -40, yPercent: -50 }, { opacity: 1, x: 0, yPercent: -50, duration: 0.5, ease: "power3.out" }, 7.9);
+  tl.to("#in-doce", { opacity: 0, duration: 0.4, ease: "power2.in" }, 9.35);
+  // fecho
+  tl.fromTo("#fe-escuro", { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "power2.out" }, 9.45);
+  tl.fromTo("#fe-l1", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" }, 9.5);
+  tl.fromTo("#fe-l2", { opacity: 0, y: 30, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "back.out(1.6)" }, 9.8);
+  tl.to("#fe-l2", { scale: 1.035, duration: 1.4, ease: "sine.inOut" }, 10.5);
+  tl.fromTo("#fonte", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.2);
+  window.__timelines["main"] = tl;
+</script>
+<script type="module" src="globo.js"></script>
+</body>
+</html>

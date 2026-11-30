@@ -363,6 +363,10 @@
   .demo{margin:28px 0 0}
   .demo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;border:1px solid var(--line);background:var(--bg2)}
   .demo figcaption,.cap{color:var(--mut);font-size:.9rem;margin-top:10px}
+  .grade-img{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px;margin-top:22px}
+  .grade-img figure{margin:0}
+  .grade-img img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid var(--line)}
+  .grade-img figcaption{color:var(--mut);font-size:.88rem;margin-top:6px}
   .folha{margin:26px 0 0}
   .folha img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
   .jl-media{min-width:0}
@@ -392,7 +396,7 @@
     <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
   </span>
   <nav class="menu" aria-label="Secciones">
-    <a href="#demo">Demo</a><a href="#roadmap">Roadmap</a><a href="#importantes">Preguntas clave</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a>
+    <a href="#demo">Demo</a><a href="#estilos">Estilos</a><a href="#roadmap">Roadmap</a><a href="#importantes">Preguntas clave</a><a href="#comecar">En la práctica</a><a href="#prova">Medido</a>
   </nav>
   <span class="lang" aria-label="Idioma">
     <a href="../">PT</a>
@@ -457,6 +461,39 @@
     <img src="../../exemplos/agua/final/folha-final.jpg" alt="Hoja de contactos del video: un cuadro de cada una de las 7 escenas, desde la portada con la mascota hasta el cierre" loading="lazy" width="1920" height="600">
     <figcaption class="cap">La hoja de contactos: un cuadro de la mitad de cada escena, sacado del video terminado. Es lo que miras en el último control.</figcaption>
   </figure>
+</div></section>
+
+<!-- ========== ESTILOS ========== -->
+<section id="estilos"><div class="wrap">
+  <p class="kicker">Otros estilos visuales</p>
+  <h2>La misma escena en 6 estilos de video y 5 de imagen</h2>
+  <p class="sub">El estilo visual de la demo de arriba es sencillo. Para que puedas elegir otro, hicimos la misma escena (toda el agua de la Tierra en una esfera junto al planeta, en la proporción correcta) en 6 estilos de video de 12 s y otros 5 solo en imagen. Los números y las etiquetas siempre se dibujan con código, por encima, para no equivocar ningún dato.</p>
+  <figure class="demo">
+    <video src="../../exemplos/estilos/comparacao-6-estilos.mp4" controls muted loop playsinline preload="metadata" poster="../../exemplos/estilos/comparacao-poster.jpg" width="1920" height="1080" aria-label="Los 6 estilos de video uno al lado del otro, en una cuadrícula de 3 por 2, mostrando la misma escena"></video>
+    <figcaption>Los 6 estilos uno al lado del otro, 12 s. Haz clic en el nombre de cada uno en la tabla para ver la muestra en pantalla completa.</figcaption>
+  </figure>
+  <div class="tabela-wrap">
+  <table class="tabela">
+    <thead><tr><th>#</th><th>Estilo</th><th>Cómo se hace</th><th>Qué nos pareció</th><th>Costo</th></tr></thead>
+    <tbody>
+      <tr><th>04</th><td><a href="../../exemplos/estilos/04-hibrido-kling/amostra.mp4">Codex + Kling</a></td><td>clips de video de IA a partir de imágenes de Codex, números con código</td><td><b>el más bonito</b>: Tierra fotográfica y agua en gotas de verdad</td><td>75 créditos de Kling (2 clips)</td></tr>
+      <tr><th>03</th><td><a href="../../exemplos/estilos/03-ilustracao-parallax/amostra.mp4">Ilustración pintada + parallax</a></td><td>4 pinturas de Codex en capas, cámara 2.5D</td><td><b>el más “documental”</b>: la Tierra se seca mientras el agua sale</td><td>gratis</td></tr>
+      <tr><th>01</th><td><a href="../../exemplos/estilos/01-vetor-camadas/amostra.mp4">Vector en capas</a></td><td>solo código: SVG, luz, partículas</td><td>el mejor hecho solo con código: continentes reales, día y noche, partículas</td><td>gratis</td></tr>
+      <tr><th>02</th><td><a href="../../exemplos/estilos/02-globo-3d/amostra.mp4">Globo 3D</a></td><td>Three.js, texturas generadas con código</td><td>3D de verdad, pero los continentes son inventados</td><td>gratis</td></tr>
+      <tr><th>05</th><td><a href="../../exemplos/estilos/05-papel-recortado/amostra.mp4">Papel recortado</a></td><td>código: textura de papel, sombra, 12 fotogramas/s</td><td>encantador, cierre en una tarjeta amarilla; la bola de agua parece piedra</td><td>gratis</td></tr>
+      <tr><th>06</th><td><a href="../../exemplos/estilos/06-giz-desenhado/amostra.mp4">Tiza en la pizarra</a></td><td>código: trazo que se dibuja, polvo de tiza</td><td>didáctico, pero el cierre es lento: la frase todavía se está escribiendo</td><td>gratis</td></tr>
+      <tr><th>07–11</th><td>Solo imagen (abajo)</td><td>Codex image_gen, una imagen por estilo</td><td>se convierten en video por el método del 04</td><td>gratis; cerca de 75 créditos de Kling por cada 10 s de video</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="grade-img">
+    <figure><img src="../../exemplos/estilos/imagens/07-cartoon-cinematic.jpg" alt="Tierra en 3D de dibujo animado de cine, con una mascota verde mirando la esfera de agua" loading="lazy" width="1280" height="720"><figcaption>07 · Cartoon 3D cinematográfico: el mejor para una mascota.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/08-voxel-mascot.jpg" alt="Tierra hecha de cubitos, con una mascota de cubitos señalando la esfera de agua" loading="lazy" width="1280" height="720"><figcaption>08 · Vóxel con mascota: potente y con identidad.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/09-clay.jpg" alt="Tierra de plastilina, con una mascota de plastilina sosteniendo un vasito" loading="lazy" width="1280" height="720"><figcaption>09 · Plastilina: cercano a la mascota actual, mucho mejor.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/10-diorama.jpg" alt="Tierra como maqueta sobre una mesa de madera, con luz de lámpara de mesa" loading="lazy" width="1280" height="720"><figcaption>10 · Diorama en miniatura: el efecto de maqueta quedó débil.</figcaption></figure>
+    <figure><img src="../../exemplos/estilos/imagens/11-motion-graphics.jpg" alt="Tierra en 3D con líneas de cuadrícula y esfera de vidrio azul, fondo grafito" loading="lazy" width="1280" height="720"><figcaption>11 · Motion graphics 3D: el que mejor combina con el estándar INEMA.</figcaption></figure>
+  </div>
+  <p class="sub">Cada carpeta en <code>exemplos/estilos/</code> tiene la muestra, la hoja de fotogramas y un <code>NOTAS.md</code> que explica cómo se hizo e incluye los comandos para rehacerlo. Hecho el 30/11/2026.</p>
 </div></section>
 
 <!-- ========== PARA QUEM ========== -->
